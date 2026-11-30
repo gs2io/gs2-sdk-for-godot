@@ -392,6 +392,8 @@ func create_room_from_backend(request: Gs2ChatCreateRoomFromBackendRequest) -> G
         body["password"] = request.password
     if request.white_list_user_ids != null:
         body["whiteListUserIds"] = request.white_list_user_ids
+    if request.verify_actions != null:
+        body["verifyActions"] = request.verify_actions.map(func(v): return null if v == null else v.to_dict())
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:
@@ -468,6 +470,8 @@ func update_room_from_backend(request: Gs2ChatUpdateRoomFromBackendRequest) -> G
         body["whiteListUserIds"] = request.white_list_user_ids
     if request.user_id != null:
         body["userId"] = request.user_id
+    if request.verify_actions != null:
+        body["verifyActions"] = request.verify_actions.map(func(v): return null if v == null else v.to_dict())
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:

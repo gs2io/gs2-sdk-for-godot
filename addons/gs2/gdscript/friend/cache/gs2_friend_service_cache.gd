@@ -293,6 +293,24 @@ static func put_cache(
             Gs2FriendDeleteProfileByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "verifyFollow":
+        Gs2FriendVerifyFollowMethodCache.put_cache(
+            Gs2FriendVerifyFollowResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2FriendVerifyFollowRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "verifyFollowByUserId":
+        Gs2FriendVerifyFollowByUserIdMethodCache.put_cache(
+            Gs2FriendVerifyFollowByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2FriendVerifyFollowByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "describeFriends":
         Gs2FriendDescribeFriendsMethodCache.put_cache(
             Gs2FriendDescribeFriendsResult.from_dict(_parse(result_payload)),
@@ -309,6 +327,42 @@ static func put_cache(
             user_id,
             null,
             Gs2FriendDescribeFriendsByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "verifyFriend":
+        Gs2FriendVerifyFriendMethodCache.put_cache(
+            Gs2FriendVerifyFriendResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2FriendVerifyFriendRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "verifyFriendByUserId":
+        Gs2FriendVerifyFriendByUserIdMethodCache.put_cache(
+            Gs2FriendVerifyFriendByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2FriendVerifyFriendByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "verifyFriendCount":
+        Gs2FriendVerifyFriendCountMethodCache.put_cache(
+            Gs2FriendVerifyFriendCountResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2FriendVerifyFriendCountRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "verifyFriendCountByUserId":
+        Gs2FriendVerifyFriendCountByUserIdMethodCache.put_cache(
+            Gs2FriendVerifyFriendCountByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2FriendVerifyFriendCountByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
     if method == "describeBlackList":

@@ -133,6 +133,28 @@ func set_with_signature(
     return Gs2AsyncResult.new(domain, null)
 
 
+func set_with_verify(
+    request: Gs2FormationSetPropertyFormWithVerifyRequest
+) -> Gs2AsyncResult:
+    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
+    request = request.with_namespace_name(namespace_name)
+    request = request.with_access_token(null if access_token == null else access_token.token)
+    request = request.with_property_form_model_name(property_form_model_name)
+    request = request.with_property_id(property_id)
+    var async_result = await Gs2FormationSetPropertyFormWithVerifyMethodCache.invoke(
+        _gs2.cache,
+        user_id,
+        (null if access_token == null else access_token.time_offset),
+        request,
+        func(): return await _client.set_property_form_with_verify(request)
+    )
+    if async_result.error != null:
+        return async_result
+    var result = async_result.result
+    var domain = self
+    return Gs2AsyncResult.new(domain, null)
+
+
 func delete(
     request: Gs2FormationDeletePropertyFormRequest
 ) -> Gs2AsyncResult:

@@ -31,6 +31,8 @@ var complete_matchmaking_trigger_script_id = null
 var enable_collaborate_season_rating = null
 var collaborate_season_rating_namespace_id = null
 var collaborate_season_rating_ttl = null
+var enable_collaborate_chat = null
+var collaborate_chat_namespace_id = null
 var change_rating_script = null
 var join_notification = null
 var leave_notification = null
@@ -119,6 +121,16 @@ func with_collaborate_season_rating_ttl(v) -> Gs2MatchmakingCreateNamespaceReque
     return self
 
 
+func with_enable_collaborate_chat(v) -> Gs2MatchmakingCreateNamespaceRequest:
+    enable_collaborate_chat = v
+    return self
+
+
+func with_collaborate_chat_namespace_id(v) -> Gs2MatchmakingCreateNamespaceRequest:
+    collaborate_chat_namespace_id = v
+    return self
+
+
 func with_change_rating_script(v) -> Gs2MatchmakingCreateNamespaceRequest:
     change_rating_script = v
     return self
@@ -169,6 +181,8 @@ static func from_dict(data) -> Gs2MatchmakingCreateNamespaceRequest:
     ret.enable_collaborate_season_rating = null if data.get("enableCollaborateSeasonRating") == null else str(data.get("enableCollaborateSeasonRating"))
     ret.collaborate_season_rating_namespace_id = null if data.get("collaborateSeasonRatingNamespaceId") == null else str(data.get("collaborateSeasonRatingNamespaceId"))
     ret.collaborate_season_rating_ttl = null if data.get("collaborateSeasonRatingTtl") == null else int(data.get("collaborateSeasonRatingTtl"))
+    ret.enable_collaborate_chat = null if data.get("enableCollaborateChat") == null else str(data.get("enableCollaborateChat"))
+    ret.collaborate_chat_namespace_id = null if data.get("collaborateChatNamespaceId") == null else str(data.get("collaborateChatNamespaceId"))
     ret.change_rating_script = null if data.get("changeRatingScript") == null else Gs2MatchmakingScriptSetting.from_dict(data.get("changeRatingScript"))
     ret.join_notification = null if data.get("joinNotification") == null else Gs2MatchmakingNotificationSetting.from_dict(data.get("joinNotification"))
     ret.leave_notification = null if data.get("leaveNotification") == null else Gs2MatchmakingNotificationSetting.from_dict(data.get("leaveNotification"))
@@ -196,6 +210,8 @@ func to_dict() -> Dictionary:
     ret["enableCollaborateSeasonRating"] = enable_collaborate_season_rating
     ret["collaborateSeasonRatingNamespaceId"] = collaborate_season_rating_namespace_id
     ret["collaborateSeasonRatingTtl"] = collaborate_season_rating_ttl
+    ret["enableCollaborateChat"] = enable_collaborate_chat
+    ret["collaborateChatNamespaceId"] = collaborate_chat_namespace_id
     ret["changeRatingScript"] = null if change_rating_script == null else change_rating_script.to_dict()
     ret["joinNotification"] = null if join_notification == null else join_notification.to_dict()
     ret["leaveNotification"] = null if leave_notification == null else leave_notification.to_dict()

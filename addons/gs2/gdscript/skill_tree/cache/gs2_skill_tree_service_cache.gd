@@ -354,6 +354,24 @@ static func put_cache(
             Gs2SkillTreeGetStatusByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "verifyStatus":
+        Gs2SkillTreeVerifyStatusMethodCache.put_cache(
+            Gs2SkillTreeVerifyStatusResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2SkillTreeVerifyStatusRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "verifyStatusByUserId":
+        Gs2SkillTreeVerifyStatusByUserIdMethodCache.put_cache(
+            Gs2SkillTreeVerifyStatusByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2SkillTreeVerifyStatusByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "reset":
         Gs2SkillTreeResetMethodCache.put_cache(
             Gs2SkillTreeResetResult.from_dict(_parse(result_payload)),

@@ -18,11 +18,15 @@ extends RefCounted
 static func consume_action_to_request(action: Gs2ConsumeAction):
     if action.action == "Gs2AdReward:ConsumePointByUserId":
         return Gs2AdRewardConsumePointByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2AdReward:VerifyPointByUserId":
+        return Gs2AdRewardVerifyPointByUserIdRequest.from_dict(JSON.parse_string(action.request))
     push_error("unknown action %s" % str(action.action))
     return null
 
 
 static func verify_action_to_request(action: Gs2VerifyAction):
+    if action.action == "Gs2AdReward:VerifyPointByUserId":
+        return Gs2AdRewardVerifyPointByUserIdRequest.from_dict(JSON.parse_string(action.request))
     push_error("unknown action %s" % str(action.action))
     return null
 

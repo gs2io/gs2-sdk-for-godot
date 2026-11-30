@@ -35,4 +35,13 @@ static func execute(
             access_token,
             request
         )
+    if Gs2DictionaryVerifyEntryCountByUserIdSpeculativeExecutor.action() == verify_action.action:
+        var request = Gs2DictionaryVerifyEntryCountByUserIdRequest.from_dict(JSON.parse_string(verify_action.request))
+        if rate_value != 1:
+            request = Gs2DictionaryEntryVerifyEntryCountByUserIdExecutable.rate(request, rate_value)
+        return await Gs2DictionaryVerifyEntryCountByUserIdSpeculativeExecutor.execute(
+            gs2,
+            access_token,
+            request
+        )
     return Gs2AsyncResult.new(null, null)

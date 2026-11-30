@@ -281,6 +281,150 @@ func update_profile_by_stamp_sheet(request: Gs2FriendUpdateProfileByStampSheetRe
     return Gs2AsyncResult.new(Gs2FriendUpdateProfileByStampSheetResult.from_dict(response.body), null)
 
 
+func verify_follow(request: Gs2FriendVerifyFollowRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.access_token != null:
+        body["accessToken"] = request.access_token
+    if request.target_user_id != null:
+        body["targetUserId"] = request.target_user_id
+    if request.verify_type != null:
+        body["verifyType"] = request.verify_type
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.access_token != null:
+        body["xGs2AccessToken"] = request.access_token
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("friend", "follow", "verifyFollow", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2FriendVerifyFollowResult.from_dict(response.body), null)
+
+
+func verify_follow_by_user_id(request: Gs2FriendVerifyFollowByUserIdRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.user_id != null:
+        body["userId"] = request.user_id
+    if request.target_user_id != null:
+        body["targetUserId"] = request.target_user_id
+    if request.verify_type != null:
+        body["verifyType"] = request.verify_type
+    if request.time_offset_token != null:
+        body["timeOffsetToken"] = request.time_offset_token
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("friend", "follow", "verifyFollowByUserId", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2FriendVerifyFollowByUserIdResult.from_dict(response.body), null)
+
+
+func verify_friend(request: Gs2FriendVerifyFriendRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.access_token != null:
+        body["accessToken"] = request.access_token
+    if request.target_user_id != null:
+        body["targetUserId"] = request.target_user_id
+    if request.verify_type != null:
+        body["verifyType"] = request.verify_type
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.access_token != null:
+        body["xGs2AccessToken"] = request.access_token
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("friend", "friend", "verifyFriend", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2FriendVerifyFriendResult.from_dict(response.body), null)
+
+
+func verify_friend_by_user_id(request: Gs2FriendVerifyFriendByUserIdRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.user_id != null:
+        body["userId"] = request.user_id
+    if request.target_user_id != null:
+        body["targetUserId"] = request.target_user_id
+    if request.verify_type != null:
+        body["verifyType"] = request.verify_type
+    if request.time_offset_token != null:
+        body["timeOffsetToken"] = request.time_offset_token
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("friend", "friend", "verifyFriendByUserId", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2FriendVerifyFriendByUserIdResult.from_dict(response.body), null)
+
+
+func verify_friend_count(request: Gs2FriendVerifyFriendCountRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.access_token != null:
+        body["accessToken"] = request.access_token
+    if request.verify_type != null:
+        body["verifyType"] = request.verify_type
+    if request.count != null:
+        body["count"] = request.count
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.access_token != null:
+        body["xGs2AccessToken"] = request.access_token
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("friend", "friend", "verifyFriendCount", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2FriendVerifyFriendCountResult.from_dict(response.body), null)
+
+
+func verify_friend_count_by_user_id(request: Gs2FriendVerifyFriendCountByUserIdRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.user_id != null:
+        body["userId"] = request.user_id
+    if request.verify_type != null:
+        body["verifyType"] = request.verify_type
+    if request.count != null:
+        body["count"] = request.count
+    if request.time_offset_token != null:
+        body["timeOffsetToken"] = request.time_offset_token
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("friend", "friend", "verifyFriendCountByUserId", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2FriendVerifyFriendCountByUserIdResult.from_dict(response.body), null)
+
+
 func get_follow(request: Gs2FriendGetFollowRequest) -> Gs2AsyncResult:
     var body = {}
     if request.namespace_name != null:

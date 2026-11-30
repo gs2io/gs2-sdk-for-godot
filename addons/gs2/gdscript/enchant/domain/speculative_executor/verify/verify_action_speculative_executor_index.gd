@@ -26,6 +26,15 @@ static func execute(
     action_string = action_string.replace("{ownerId}", "" if gs2.rest_session.owner_id == null else gs2.rest_session.owner_id)
     action_string = action_string.replace("{userId}", "" if access_token == null or access_token.user_id == null else access_token.user_id)
     verify_action.action = action_string
+    if Gs2EnchantVerifyBalanceParameterStatusByUserIdSpeculativeExecutor.action() == verify_action.action:
+        var request = Gs2EnchantVerifyBalanceParameterStatusByUserIdRequest.from_dict(JSON.parse_string(verify_action.request))
+        if rate_value != 1:
+            request = Gs2EnchantBalanceParameterStatusVerifyBalanceParameterStatusByUserIdExecutable.rate(request, rate_value)
+        return await Gs2EnchantVerifyBalanceParameterStatusByUserIdSpeculativeExecutor.execute(
+            gs2,
+            access_token,
+            request
+        )
     if Gs2EnchantVerifyRarityParameterStatusByUserIdSpeculativeExecutor.action() == verify_action.action:
         var request = Gs2EnchantVerifyRarityParameterStatusByUserIdRequest.from_dict(JSON.parse_string(verify_action.request))
         if rate_value != 1:

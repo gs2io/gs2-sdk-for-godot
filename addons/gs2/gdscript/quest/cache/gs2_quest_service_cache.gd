@@ -467,6 +467,24 @@ static func put_cache(
             Gs2QuestGetCompletedQuestListByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "verifyCompletedQuestList":
+        Gs2QuestVerifyCompletedQuestListMethodCache.put_cache(
+            Gs2QuestVerifyCompletedQuestListResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2QuestVerifyCompletedQuestListRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "verifyCompletedQuestListByUserId":
+        Gs2QuestVerifyCompletedQuestListByUserIdMethodCache.put_cache(
+            Gs2QuestVerifyCompletedQuestListByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2QuestVerifyCompletedQuestListByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "deleteCompletedQuestListByUserId":
         Gs2QuestDeleteCompletedQuestListByUserIdMethodCache.put_cache(
             Gs2QuestDeleteCompletedQuestListByUserIdResult.from_dict(_parse(result_payload)),

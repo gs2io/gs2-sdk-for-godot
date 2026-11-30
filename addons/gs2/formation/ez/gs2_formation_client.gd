@@ -160,6 +160,21 @@ func set_form(game_session, namespace_name, mold_model_name, index, slots, key_i
     return Gs2AsyncResult.new(null if async_result.result == null else Gs2FormationEzSetFormResult.from_model(async_result.result), null)
 
 
+func set_form_with_verify(game_session, namespace_name, mold_model_name, index, slots) -> Gs2AsyncResult:
+    var request_action = func():
+        var request = Gs2FormationSetFormWithVerifyRequest.new()
+        request.namespace_name = namespace_name
+        request.mold_model_name = mold_model_name
+        request.access_token = game_session.access_token.token
+        request.index = index
+        request.slots = null if slots == null else slots.map(func(v): return null if v == null else v.to_model())
+        return await _rest_client.set_form_with_verify(request)
+    var async_result = await _connection.run(game_session, request_action)
+    if async_result.error != null:
+        return Gs2AsyncResult.new(null, async_result.error)
+    return Gs2AsyncResult.new(null if async_result.result == null else Gs2FormationEzSetFormWithVerifyResult.from_model(async_result.result), null)
+
+
 func get_property_form_model(namespace_name, property_form_model_name) -> Gs2AsyncResult:
     var request_action = func():
         var request = Gs2FormationGetPropertyFormModelRequest.new()
@@ -254,3 +269,18 @@ func set_property_form(game_session, namespace_name, property_form_model_name, p
     if async_result.error != null:
         return Gs2AsyncResult.new(null, async_result.error)
     return Gs2AsyncResult.new(null if async_result.result == null else Gs2FormationEzSetPropertyFormResult.from_model(async_result.result), null)
+
+
+func set_property_form_with_verify(game_session, namespace_name, property_form_model_name, property_id, slots) -> Gs2AsyncResult:
+    var request_action = func():
+        var request = Gs2FormationSetPropertyFormWithVerifyRequest.new()
+        request.namespace_name = namespace_name
+        request.property_form_model_name = property_form_model_name
+        request.access_token = game_session.access_token.token
+        request.property_id = property_id
+        request.slots = null if slots == null else slots.map(func(v): return null if v == null else v.to_model())
+        return await _rest_client.set_property_form_with_verify(request)
+    var async_result = await _connection.run(game_session, request_action)
+    if async_result.error != null:
+        return Gs2AsyncResult.new(null, async_result.error)
+    return Gs2AsyncResult.new(null if async_result.result == null else Gs2FormationEzSetPropertyFormWithVerifyResult.from_model(async_result.result), null)

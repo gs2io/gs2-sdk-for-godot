@@ -451,6 +451,58 @@ func get_rating_by_user_id(request: Gs2MatchmakingGetRatingByUserIdRequest) -> G
     return Gs2AsyncResult.new(Gs2MatchmakingGetRatingByUserIdResult.from_dict(response.body), null)
 
 
+func verify_rating(request: Gs2MatchmakingVerifyRatingRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.access_token != null:
+        body["accessToken"] = request.access_token
+    if request.rating_name != null:
+        body["ratingName"] = request.rating_name
+    if request.verify_type != null:
+        body["verifyType"] = request.verify_type
+    if request.rate_value != null:
+        body["rateValue"] = request.rate_value
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.access_token != null:
+        body["xGs2AccessToken"] = request.access_token
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("matchmaking", "rating", "verifyRating", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2MatchmakingVerifyRatingResult.from_dict(response.body), null)
+
+
+func verify_rating_by_user_id(request: Gs2MatchmakingVerifyRatingByUserIdRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.user_id != null:
+        body["userId"] = request.user_id
+    if request.rating_name != null:
+        body["ratingName"] = request.rating_name
+    if request.verify_type != null:
+        body["verifyType"] = request.verify_type
+    if request.rate_value != null:
+        body["rateValue"] = request.rate_value
+    if request.time_offset_token != null:
+        body["timeOffsetToken"] = request.time_offset_token
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("matchmaking", "rating", "verifyRatingByUserId", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2MatchmakingVerifyRatingByUserIdResult.from_dict(response.body), null)
+
+
 func delete_rating(request: Gs2MatchmakingDeleteRatingRequest) -> Gs2AsyncResult:
     var body = {}
     if request.namespace_name != null:

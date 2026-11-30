@@ -377,6 +377,24 @@ static func put_cache(
             Gs2DictionaryDeleteEntriesByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "verifyEntryCount":
+        Gs2DictionaryVerifyEntryCountMethodCache.put_cache(
+            Gs2DictionaryVerifyEntryCountResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2DictionaryVerifyEntryCountRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "verifyEntryCountByUserId":
+        Gs2DictionaryVerifyEntryCountByUserIdMethodCache.put_cache(
+            Gs2DictionaryVerifyEntryCountByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2DictionaryVerifyEntryCountByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "describeLikes":
         Gs2DictionaryDescribeLikesMethodCache.put_cache(
             Gs2DictionaryDescribeLikesResult.from_dict(_parse(result_payload)),

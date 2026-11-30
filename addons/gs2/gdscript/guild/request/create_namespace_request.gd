@@ -33,6 +33,8 @@ var receive_join_request_script = null
 var leave_guild_script = null
 var change_role_script = null
 var delete_guild_script = null
+var enable_collaborate_chat = null
+var collaborate_chat_namespace_id = null
 var log_setting = null
 
 
@@ -126,6 +128,16 @@ func with_delete_guild_script(v) -> Gs2GuildCreateNamespaceRequest:
     return self
 
 
+func with_enable_collaborate_chat(v) -> Gs2GuildCreateNamespaceRequest:
+    enable_collaborate_chat = v
+    return self
+
+
+func with_collaborate_chat_namespace_id(v) -> Gs2GuildCreateNamespaceRequest:
+    collaborate_chat_namespace_id = v
+    return self
+
+
 func with_log_setting(v) -> Gs2GuildCreateNamespaceRequest:
     log_setting = v
     return self
@@ -153,6 +165,8 @@ static func from_dict(data) -> Gs2GuildCreateNamespaceRequest:
     ret.leave_guild_script = null if data.get("leaveGuildScript") == null else Gs2GuildScriptSetting.from_dict(data.get("leaveGuildScript"))
     ret.change_role_script = null if data.get("changeRoleScript") == null else Gs2GuildScriptSetting.from_dict(data.get("changeRoleScript"))
     ret.delete_guild_script = null if data.get("deleteGuildScript") == null else Gs2GuildScriptSetting.from_dict(data.get("deleteGuildScript"))
+    ret.enable_collaborate_chat = null if data.get("enableCollaborateChat") == null else str(data.get("enableCollaborateChat"))
+    ret.collaborate_chat_namespace_id = null if data.get("collaborateChatNamespaceId") == null else str(data.get("collaborateChatNamespaceId"))
     ret.log_setting = null if data.get("logSetting") == null else Gs2GuildLogSetting.from_dict(data.get("logSetting"))
     return ret
 
@@ -177,5 +191,7 @@ func to_dict() -> Dictionary:
     ret["leaveGuildScript"] = null if leave_guild_script == null else leave_guild_script.to_dict()
     ret["changeRoleScript"] = null if change_role_script == null else change_role_script.to_dict()
     ret["deleteGuildScript"] = null if delete_guild_script == null else delete_guild_script.to_dict()
+    ret["enableCollaborateChat"] = enable_collaborate_chat
+    ret["collaborateChatNamespaceId"] = collaborate_chat_namespace_id
     ret["logSetting"] = null if log_setting == null else log_setting.to_dict()
     return ret

@@ -616,6 +616,15 @@ static func put_cache(
             Gs2FormationSetFormWithSignatureRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "setFormWithVerify":
+        Gs2FormationSetFormWithVerifyMethodCache.put_cache(
+            Gs2FormationSetFormWithVerifyResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2FormationSetFormWithVerifyRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "acquireActionsToFormProperties":
         Gs2FormationAcquireActionsToFormPropertiesMethodCache.put_cache(
             Gs2FormationAcquireActionsToFormPropertiesResult.from_dict(_parse(result_payload)),
@@ -641,6 +650,24 @@ static func put_cache(
             user_id,
             null,
             Gs2FormationDeleteFormByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "verifyForm":
+        Gs2FormationVerifyFormMethodCache.put_cache(
+            Gs2FormationVerifyFormResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2FormationVerifyFormRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "verifyFormByUserId":
+        Gs2FormationVerifyFormByUserIdMethodCache.put_cache(
+            Gs2FormationVerifyFormByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2FormationVerifyFormByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
     if method == "describePropertyForms":
@@ -722,6 +749,15 @@ static func put_cache(
             user_id,
             null,
             Gs2FormationSetPropertyFormWithSignatureRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "setPropertyFormWithVerify":
+        Gs2FormationSetPropertyFormWithVerifyMethodCache.put_cache(
+            Gs2FormationSetPropertyFormWithVerifyResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2FormationSetPropertyFormWithVerifyRequest.from_dict(_parse(request_payload))
         )
         return
     if method == "acquireActionsToPropertyFormProperties":

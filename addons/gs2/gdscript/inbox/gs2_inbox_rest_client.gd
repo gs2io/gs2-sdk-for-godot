@@ -906,6 +906,8 @@ func create_global_message_master(request: Gs2InboxCreateGlobalMessageMasterRequ
         body["expiresAt"] = request.expires_at
     if request.message_reception_period_event_id != null:
         body["messageReceptionPeriodEventId"] = request.message_reception_period_event_id
+    if request.verify_actions != null:
+        body["verifyActions"] = request.verify_actions.map(func(v): return null if v == null else v.to_dict())
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.dry_run:
@@ -952,6 +954,8 @@ func update_global_message_master(request: Gs2InboxUpdateGlobalMessageMasterRequ
         body["expiresAt"] = request.expires_at
     if request.message_reception_period_event_id != null:
         body["messageReceptionPeriodEventId"] = request.message_reception_period_event_id
+    if request.verify_actions != null:
+        body["verifyActions"] = request.verify_actions.map(func(v): return null if v == null else v.to_dict())
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.dry_run:

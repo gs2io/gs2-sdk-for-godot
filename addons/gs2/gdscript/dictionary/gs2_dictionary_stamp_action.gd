@@ -20,6 +20,8 @@ static func consume_action_to_request(action: Gs2ConsumeAction):
         return Gs2DictionaryDeleteEntriesByUserIdRequest.from_dict(JSON.parse_string(action.request))
     if action.action == "Gs2Dictionary:VerifyEntryByUserId":
         return Gs2DictionaryVerifyEntryByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2Dictionary:VerifyEntryCountByUserId":
+        return Gs2DictionaryVerifyEntryCountByUserIdRequest.from_dict(JSON.parse_string(action.request))
     push_error("unknown action %s" % str(action.action))
     return null
 
@@ -27,6 +29,8 @@ static func consume_action_to_request(action: Gs2ConsumeAction):
 static func verify_action_to_request(action: Gs2VerifyAction):
     if action.action == "Gs2Dictionary:VerifyEntryByUserId":
         return Gs2DictionaryVerifyEntryByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2Dictionary:VerifyEntryCountByUserId":
+        return Gs2DictionaryVerifyEntryCountByUserIdRequest.from_dict(JSON.parse_string(action.request))
     push_error("unknown action %s" % str(action.action))
     return null
 

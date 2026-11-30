@@ -771,6 +771,79 @@ func verify_entry_by_stamp_task(request: Gs2DictionaryVerifyEntryByStampTaskRequ
     return Gs2AsyncResult.new(Gs2DictionaryVerifyEntryByStampTaskResult.from_dict(response.body), null)
 
 
+func verify_entry_count(request: Gs2DictionaryVerifyEntryCountRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "dictionary").replace("{region}", session.region) + "/{namespaceName}/user/me/entryCount/verify/{verifyType}"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{verifyType}", "null" if (request.verify_type == null or str(request.verify_type) == "") else str(request.verify_type))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.entry_model_names != null:
+        body["entryModelNames"] = request.entry_model_names
+    if request.count != null:
+        body["count"] = request.count
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.access_token != null:
+        headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2DictionaryVerifyEntryCountResult.from_dict(response.body), null)
+
+
+func verify_entry_count_by_user_id(request: Gs2DictionaryVerifyEntryCountByUserIdRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "dictionary").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/entryCount/verify/{verifyType}"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    url = url.replace("{verifyType}", "null" if (request.verify_type == null or str(request.verify_type) == "") else str(request.verify_type))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.entry_model_names != null:
+        body["entryModelNames"] = request.entry_model_names
+    if request.count != null:
+        body["count"] = request.count
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2DictionaryVerifyEntryCountByUserIdResult.from_dict(response.body), null)
+
+
+func verify_entry_count_by_stamp_task(request: Gs2DictionaryVerifyEntryCountByStampTaskRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "dictionary").replace("{region}", session.region) + "/stamp/entry/count/verify"
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.stamp_task != null:
+        body["stampTask"] = request.stamp_task
+    if request.key_id != null:
+        body["keyId"] = request.key_id
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2DictionaryVerifyEntryCountByStampTaskResult.from_dict(response.body), null)
+
+
 func describe_likes(request: Gs2DictionaryDescribeLikesRequest) -> Gs2AsyncResult:
     var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "dictionary").replace("{region}", session.region) + "/{namespaceName}/user/me/like"
     url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))

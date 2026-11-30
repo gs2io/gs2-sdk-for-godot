@@ -413,6 +413,24 @@ static func put_cache(
             Gs2EnchantGetBalanceParameterStatusByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "verifyBalanceParameterStatus":
+        Gs2EnchantVerifyBalanceParameterStatusMethodCache.put_cache(
+            Gs2EnchantVerifyBalanceParameterStatusResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2EnchantVerifyBalanceParameterStatusRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "verifyBalanceParameterStatusByUserId":
+        Gs2EnchantVerifyBalanceParameterStatusByUserIdMethodCache.put_cache(
+            Gs2EnchantVerifyBalanceParameterStatusByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2EnchantVerifyBalanceParameterStatusByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "deleteBalanceParameterStatusByUserId":
         Gs2EnchantDeleteBalanceParameterStatusByUserIdMethodCache.put_cache(
             Gs2EnchantDeleteBalanceParameterStatusByUserIdResult.from_dict(_parse(result_payload)),

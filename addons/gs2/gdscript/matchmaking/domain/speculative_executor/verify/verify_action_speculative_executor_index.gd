@@ -35,4 +35,13 @@ static func execute(
             access_token,
             request
         )
+    if Gs2MatchmakingVerifyRatingByUserIdSpeculativeExecutor.action() == verify_action.action:
+        var request = Gs2MatchmakingVerifyRatingByUserIdRequest.from_dict(JSON.parse_string(verify_action.request))
+        if rate_value != 1:
+            request = Gs2MatchmakingRatingVerifyRatingByUserIdExecutable.rate(request, rate_value)
+        return await Gs2MatchmakingVerifyRatingByUserIdSpeculativeExecutor.execute(
+            gs2,
+            access_token,
+            request
+        )
     return Gs2AsyncResult.new(null, null)

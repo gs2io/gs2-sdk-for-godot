@@ -387,6 +387,66 @@ func get_balance_parameter_status_by_user_id(request: Gs2EnchantGetBalanceParame
     return Gs2AsyncResult.new(Gs2EnchantGetBalanceParameterStatusByUserIdResult.from_dict(response.body), null)
 
 
+func verify_balance_parameter_status(request: Gs2EnchantVerifyBalanceParameterStatusRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.access_token != null:
+        body["accessToken"] = request.access_token
+    if request.parameter_name != null:
+        body["parameterName"] = request.parameter_name
+    if request.property_id != null:
+        body["propertyId"] = request.property_id
+    if request.parameter_value_name != null:
+        body["parameterValueName"] = request.parameter_value_name
+    if request.verify_type != null:
+        body["verifyType"] = request.verify_type
+    if request.parameter_value != null:
+        body["parameterValue"] = request.parameter_value
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.access_token != null:
+        body["xGs2AccessToken"] = request.access_token
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("enchant", "balanceParameterStatus", "verifyBalanceParameterStatus", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2EnchantVerifyBalanceParameterStatusResult.from_dict(response.body), null)
+
+
+func verify_balance_parameter_status_by_user_id(request: Gs2EnchantVerifyBalanceParameterStatusByUserIdRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.user_id != null:
+        body["userId"] = request.user_id
+    if request.parameter_name != null:
+        body["parameterName"] = request.parameter_name
+    if request.property_id != null:
+        body["propertyId"] = request.property_id
+    if request.parameter_value_name != null:
+        body["parameterValueName"] = request.parameter_value_name
+    if request.verify_type != null:
+        body["verifyType"] = request.verify_type
+    if request.parameter_value != null:
+        body["parameterValue"] = request.parameter_value
+    if request.time_offset_token != null:
+        body["timeOffsetToken"] = request.time_offset_token
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("enchant", "balanceParameterStatus", "verifyBalanceParameterStatusByUserId", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2EnchantVerifyBalanceParameterStatusByUserIdResult.from_dict(response.body), null)
+
+
 func delete_balance_parameter_status_by_user_id(request: Gs2EnchantDeleteBalanceParameterStatusByUserIdRequest) -> Gs2AsyncResult:
     var body = {}
     if request.namespace_name != null:

@@ -21,6 +21,7 @@ var user_id = null
 var metadata = null
 var password = null
 var white_list_user_ids = null
+var verify_actions = null
 var created_at = null
 var updated_at = null
 var revision = null
@@ -53,6 +54,11 @@ func with_password(v) -> Gs2ChatRoom:
 
 func with_white_list_user_ids(v) -> Gs2ChatRoom:
     white_list_user_ids = v
+    return self
+
+
+func with_verify_actions(v) -> Gs2ChatRoom:
+    verify_actions = v
     return self
 
 
@@ -125,6 +131,7 @@ static func from_dict(data) -> Gs2ChatRoom:
     ret.metadata = null if data.get("metadata") == null else str(data.get("metadata"))
     ret.password = null if data.get("password") == null else str(data.get("password"))
     ret.white_list_user_ids = null if data.get("whiteListUserIds") == null else data.get("whiteListUserIds").map(func(v): return str(v))
+    ret.verify_actions = null if data.get("verifyActions") == null else data.get("verifyActions").map(func(v): return Gs2VerifyAction.from_dict(v))
     ret.created_at = null if data.get("createdAt") == null else int(data.get("createdAt"))
     ret.updated_at = null if data.get("updatedAt") == null else int(data.get("updatedAt"))
     ret.revision = null if data.get("revision") == null else int(data.get("revision"))
@@ -139,6 +146,7 @@ func to_dict() -> Dictionary:
     ret["metadata"] = metadata
     ret["password"] = password
     ret["whiteListUserIds"] = white_list_user_ids
+    ret["verifyActions"] = null if verify_actions == null else verify_actions.map(func(v): return null if v == null else v.to_dict())
     ret["createdAt"] = created_at
     ret["updatedAt"] = updated_at
     ret["revision"] = revision

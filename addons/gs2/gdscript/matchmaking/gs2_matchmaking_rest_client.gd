@@ -75,6 +75,10 @@ func create_namespace(request: Gs2MatchmakingCreateNamespaceRequest) -> Gs2Async
         body["collaborateSeasonRatingNamespaceId"] = request.collaborate_season_rating_namespace_id
     if request.collaborate_season_rating_ttl != null:
         body["collaborateSeasonRatingTtl"] = request.collaborate_season_rating_ttl
+    if request.enable_collaborate_chat != null:
+        body["enableCollaborateChat"] = request.enable_collaborate_chat
+    if request.collaborate_chat_namespace_id != null:
+        body["collaborateChatNamespaceId"] = request.collaborate_chat_namespace_id
     if request.change_rating_script != null:
         body["changeRatingScript"] = request.change_rating_script.to_dict()
     if request.join_notification != null:
@@ -168,6 +172,10 @@ func update_namespace(request: Gs2MatchmakingUpdateNamespaceRequest) -> Gs2Async
         body["collaborateSeasonRatingNamespaceId"] = request.collaborate_season_rating_namespace_id
     if request.collaborate_season_rating_ttl != null:
         body["collaborateSeasonRatingTtl"] = request.collaborate_season_rating_ttl
+    if request.enable_collaborate_chat != null:
+        body["enableCollaborateChat"] = request.enable_collaborate_chat
+    if request.collaborate_chat_namespace_id != null:
+        body["collaborateChatNamespaceId"] = request.collaborate_chat_namespace_id
     if request.change_rating_script != null:
         body["changeRatingScript"] = request.change_rating_script.to_dict()
     if request.join_notification != null:
@@ -1539,6 +1547,57 @@ func get_rating_by_user_id(request: Gs2MatchmakingGetRatingByUserIdRequest) -> G
     return Gs2AsyncResult.new(Gs2MatchmakingGetRatingByUserIdResult.from_dict(response.body), null)
 
 
+func verify_rating(request: Gs2MatchmakingVerifyRatingRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "matchmaking").replace("{region}", session.region) + "/{namespaceName}/user/me/rating/{ratingName}/verify/{verifyType}"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{ratingName}", "null" if (request.rating_name == null or str(request.rating_name) == "") else str(request.rating_name))
+    url = url.replace("{verifyType}", "null" if (request.verify_type == null or str(request.verify_type) == "") else str(request.verify_type))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.rate_value != null:
+        body["rateValue"] = request.rate_value
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.access_token != null:
+        headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2MatchmakingVerifyRatingResult.from_dict(response.body), null)
+
+
+func verify_rating_by_user_id(request: Gs2MatchmakingVerifyRatingByUserIdRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "matchmaking").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/rating/{ratingName}/verify/{verifyType}"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    url = url.replace("{ratingName}", "null" if (request.rating_name == null or str(request.rating_name) == "") else str(request.rating_name))
+    url = url.replace("{verifyType}", "null" if (request.verify_type == null or str(request.verify_type) == "") else str(request.verify_type))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.rate_value != null:
+        body["rateValue"] = request.rate_value
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2MatchmakingVerifyRatingByUserIdResult.from_dict(response.body), null)
+
+
 func put_result(request: Gs2MatchmakingPutResultRequest) -> Gs2AsyncResult:
     var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "matchmaking").replace("{region}", session.region) + "/{namespaceName}/rating/{ratingName}/vote"
     url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
@@ -1580,6 +1639,26 @@ func delete_rating(request: Gs2MatchmakingDeleteRatingRequest) -> Gs2AsyncResult
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2MatchmakingDeleteRatingResult.from_dict(response.body), null)
+
+
+func verify_rating_by_stamp_task(request: Gs2MatchmakingVerifyRatingByStampTaskRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "matchmaking").replace("{region}", session.region) + "/stamp/rating/verify"
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.stamp_task != null:
+        body["stampTask"] = request.stamp_task
+    if request.key_id != null:
+        body["keyId"] = request.key_id
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2MatchmakingVerifyRatingByStampTaskResult.from_dict(response.body), null)
 
 
 func get_ballot(request: Gs2MatchmakingGetBallotRequest) -> Gs2AsyncResult:

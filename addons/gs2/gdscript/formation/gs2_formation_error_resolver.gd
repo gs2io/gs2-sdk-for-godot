@@ -19,7 +19,7 @@ static func resolve(method: String, error: Gs2Exception) -> Gs2Exception:
     if error == null:
         return null
     match method:
-        "SetForm", "SetFormByUserId", "SetFormWithSignature", "SetPropertyForm", "SetPropertyFormByUserId", "SetPropertyFormWithSignature":
+        "SetForm", "SetFormByUserId", "SetFormWithSignature", "SetFormWithVerify", "SetPropertyForm", "SetPropertyFormByUserId", "SetPropertyFormWithSignature", "SetPropertyFormWithVerify":
             if error.has_error_code("formation.slot.propertyId.notMatchRegex"):
                 return Gs2FormationPropertyIdNotMatchRegexException.new(error)
     return error

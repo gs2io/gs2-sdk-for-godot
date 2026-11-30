@@ -32,6 +32,66 @@ func _init(
     user_id = user_id_
 
 
+func verify_follow(
+    request: Gs2FriendVerifyFollowByUserIdRequest
+) -> Gs2AsyncResult:
+    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
+    request = request.with_namespace_name(namespace_name)
+    request = request.with_user_id(user_id)
+    var async_result = await Gs2FriendVerifyFollowByUserIdMethodCache.invoke(
+        _gs2.cache,
+        user_id,
+        null,
+        request,
+        func(): return await _client.verify_follow_by_user_id(request)
+    )
+    if async_result.error != null:
+        return async_result
+    var result = async_result.result
+    var domain = self
+    return Gs2AsyncResult.new(domain, null)
+
+
+func verify_friend(
+    request: Gs2FriendVerifyFriendByUserIdRequest
+) -> Gs2AsyncResult:
+    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
+    request = request.with_namespace_name(namespace_name)
+    request = request.with_user_id(user_id)
+    var async_result = await Gs2FriendVerifyFriendByUserIdMethodCache.invoke(
+        _gs2.cache,
+        user_id,
+        null,
+        request,
+        func(): return await _client.verify_friend_by_user_id(request)
+    )
+    if async_result.error != null:
+        return async_result
+    var result = async_result.result
+    var domain = self
+    return Gs2AsyncResult.new(domain, null)
+
+
+func verify_friend_count(
+    request: Gs2FriendVerifyFriendCountByUserIdRequest
+) -> Gs2AsyncResult:
+    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
+    request = request.with_namespace_name(namespace_name)
+    request = request.with_user_id(user_id)
+    var async_result = await Gs2FriendVerifyFriendCountByUserIdMethodCache.invoke(
+        _gs2.cache,
+        user_id,
+        null,
+        request,
+        func(): return await _client.verify_friend_count_by_user_id(request)
+    )
+    if async_result.error != null:
+        return async_result
+    var result = async_result.result
+    var domain = self
+    return Gs2AsyncResult.new(domain, null)
+
+
 func send_request(
     request: Gs2FriendSendRequestByUserIdRequest
 ) -> Gs2AsyncResult:

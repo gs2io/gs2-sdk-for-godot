@@ -1338,6 +1338,31 @@ func set_form_with_signature(request: Gs2FormationSetFormWithSignatureRequest) -
     return Gs2AsyncResult.new(Gs2FormationSetFormWithSignatureResult.from_dict(response.body), null)
 
 
+func set_form_with_verify(request: Gs2FormationSetFormWithVerifyRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "formation").replace("{region}", session.region) + "/{namespaceName}/user/me/mold/{moldModelName}/form/{index}/verify"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{moldModelName}", "null" if (request.mold_model_name == null or str(request.mold_model_name) == "") else str(request.mold_model_name))
+    url = url.replace("{index}", "null" if (request.index == null or str(request.index) == "") else str(request.index))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.slots != null:
+        body["slots"] = request.slots.map(func(v): return null if v == null else v.to_dict())
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.access_token != null:
+        headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("PUT", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, Gs2FormationErrorResolver.resolve("SetFormWithVerify", response.error))
+    return Gs2AsyncResult.new(Gs2FormationSetFormWithVerifyResult.from_dict(response.body), null)
+
+
 func acquire_actions_to_form_properties(request: Gs2FormationAcquireActionsToFormPropertiesRequest) -> Gs2AsyncResult:
     var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "formation").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/mold/{moldModelName}/form/{index}/stamp/delegate"
     url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
@@ -1451,6 +1476,91 @@ func set_form_by_stamp_sheet(request: Gs2FormationSetFormByStampSheetRequest) ->
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2FormationSetFormByStampSheetResult.from_dict(response.body), null)
+
+
+func verify_form(request: Gs2FormationVerifyFormRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "formation").replace("{region}", session.region) + "/{namespaceName}/user/me/mold/{moldModelName}/form/{index}/verify/{verifyType}"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{moldModelName}", "null" if (request.mold_model_name == null or str(request.mold_model_name) == "") else str(request.mold_model_name))
+    url = url.replace("{index}", "null" if (request.index == null or str(request.index) == "") else str(request.index))
+    url = url.replace("{verifyType}", "null" if (request.verify_type == null or str(request.verify_type) == "") else str(request.verify_type))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.slot_name != null:
+        body["slotName"] = request.slot_name
+    if request.property_id_regex != null:
+        body["propertyIdRegex"] = request.property_id_regex
+    if request.count_type != null:
+        body["countType"] = request.count_type
+    if request.count != null:
+        body["count"] = request.count
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.access_token != null:
+        headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2FormationVerifyFormResult.from_dict(response.body), null)
+
+
+func verify_form_by_user_id(request: Gs2FormationVerifyFormByUserIdRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "formation").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/mold/{moldModelName}/form/{index}/verify/{verifyType}"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    url = url.replace("{moldModelName}", "null" if (request.mold_model_name == null or str(request.mold_model_name) == "") else str(request.mold_model_name))
+    url = url.replace("{index}", "null" if (request.index == null or str(request.index) == "") else str(request.index))
+    url = url.replace("{verifyType}", "null" if (request.verify_type == null or str(request.verify_type) == "") else str(request.verify_type))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.slot_name != null:
+        body["slotName"] = request.slot_name
+    if request.property_id_regex != null:
+        body["propertyIdRegex"] = request.property_id_regex
+    if request.count_type != null:
+        body["countType"] = request.count_type
+    if request.count != null:
+        body["count"] = request.count
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2FormationVerifyFormByUserIdResult.from_dict(response.body), null)
+
+
+func verify_form_by_stamp_task(request: Gs2FormationVerifyFormByStampTaskRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "formation").replace("{region}", session.region) + "/stamp/form/verify"
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.stamp_task != null:
+        body["stampTask"] = request.stamp_task
+    if request.key_id != null:
+        body["keyId"] = request.key_id
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2FormationVerifyFormByStampTaskResult.from_dict(response.body), null)
 
 
 func describe_property_forms(request: Gs2FormationDescribePropertyFormsRequest) -> Gs2AsyncResult:
@@ -1668,6 +1778,31 @@ func set_property_form_with_signature(request: Gs2FormationSetPropertyFormWithSi
     if response.error != null:
         return Gs2AsyncResult.new(null, Gs2FormationErrorResolver.resolve("SetPropertyFormWithSignature", response.error))
     return Gs2AsyncResult.new(Gs2FormationSetPropertyFormWithSignatureResult.from_dict(response.body), null)
+
+
+func set_property_form_with_verify(request: Gs2FormationSetPropertyFormWithVerifyRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "formation").replace("{region}", session.region) + "/{namespaceName}/user/me/property/{propertyFormModelName}/form/{propertyId}/verify"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{propertyFormModelName}", "null" if (request.property_form_model_name == null or str(request.property_form_model_name) == "") else str(request.property_form_model_name))
+    url = url.replace("{propertyId}", "null" if (request.property_id == null or str(request.property_id) == "") else str(request.property_id))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.slots != null:
+        body["slots"] = request.slots.map(func(v): return null if v == null else v.to_dict())
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.access_token != null:
+        headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("PUT", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, Gs2FormationErrorResolver.resolve("SetPropertyFormWithVerify", response.error))
+    return Gs2AsyncResult.new(Gs2FormationSetPropertyFormWithVerifyResult.from_dict(response.body), null)
 
 
 func acquire_actions_to_property_form_properties(request: Gs2FormationAcquireActionsToPropertyFormPropertiesRequest) -> Gs2AsyncResult:

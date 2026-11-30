@@ -22,6 +22,7 @@ var read_acquire_actions = null
 var expires_time_span = null
 var expires_at = null
 var message_reception_period_event_id = null
+var verify_actions = null
 
 
 func with_global_message_id(v) -> Gs2InboxGlobalMessage:
@@ -56,6 +57,11 @@ func with_expires_at(v) -> Gs2InboxGlobalMessage:
 
 func with_message_reception_period_event_id(v) -> Gs2InboxGlobalMessage:
     message_reception_period_event_id = v
+    return self
+
+
+func with_verify_actions(v) -> Gs2InboxGlobalMessage:
+    verify_actions = v
     return self
 
 
@@ -114,6 +120,7 @@ static func from_dict(data) -> Gs2InboxGlobalMessage:
     ret.expires_time_span = null if data.get("expiresTimeSpan") == null else Gs2InboxTimeSpan.from_dict(data.get("expiresTimeSpan"))
     ret.expires_at = null if data.get("expiresAt") == null else int(data.get("expiresAt"))
     ret.message_reception_period_event_id = null if data.get("messageReceptionPeriodEventId") == null else str(data.get("messageReceptionPeriodEventId"))
+    ret.verify_actions = null if data.get("verifyActions") == null else data.get("verifyActions").map(func(v): return Gs2VerifyAction.from_dict(v))
     return ret
 
 
@@ -126,4 +133,5 @@ func to_dict() -> Dictionary:
     ret["expiresTimeSpan"] = null if expires_time_span == null else expires_time_span.to_dict()
     ret["expiresAt"] = expires_at
     ret["messageReceptionPeriodEventId"] = message_reception_period_event_id
+    ret["verifyActions"] = null if verify_actions == null else verify_actions.map(func(v): return null if v == null else v.to_dict())
     return ret

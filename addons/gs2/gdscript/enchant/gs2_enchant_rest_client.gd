@@ -791,6 +791,63 @@ func get_balance_parameter_status_by_user_id(request: Gs2EnchantGetBalanceParame
     return Gs2AsyncResult.new(Gs2EnchantGetBalanceParameterStatusByUserIdResult.from_dict(response.body), null)
 
 
+func verify_balance_parameter_status(request: Gs2EnchantVerifyBalanceParameterStatusRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "enchant").replace("{region}", session.region) + "/{namespaceName}/user/me/status/balance/{parameterName}/{propertyId}/verify/{verifyType}"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{parameterName}", "null" if (request.parameter_name == null or str(request.parameter_name) == "") else str(request.parameter_name))
+    url = url.replace("{propertyId}", "null" if (request.property_id == null or str(request.property_id) == "") else str(request.property_id))
+    url = url.replace("{verifyType}", "null" if (request.verify_type == null or str(request.verify_type) == "") else str(request.verify_type))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.parameter_value_name != null:
+        body["parameterValueName"] = request.parameter_value_name
+    if request.parameter_value != null:
+        body["parameterValue"] = request.parameter_value
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.access_token != null:
+        headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2EnchantVerifyBalanceParameterStatusResult.from_dict(response.body), null)
+
+
+func verify_balance_parameter_status_by_user_id(request: Gs2EnchantVerifyBalanceParameterStatusByUserIdRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "enchant").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/status/balance/{parameterName}/{propertyId}/verify/{verifyType}"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    url = url.replace("{parameterName}", "null" if (request.parameter_name == null or str(request.parameter_name) == "") else str(request.parameter_name))
+    url = url.replace("{propertyId}", "null" if (request.property_id == null or str(request.property_id) == "") else str(request.property_id))
+    url = url.replace("{verifyType}", "null" if (request.verify_type == null or str(request.verify_type) == "") else str(request.verify_type))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.parameter_value_name != null:
+        body["parameterValueName"] = request.parameter_value_name
+    if request.parameter_value != null:
+        body["parameterValue"] = request.parameter_value
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2EnchantVerifyBalanceParameterStatusByUserIdResult.from_dict(response.body), null)
+
+
 func delete_balance_parameter_status_by_user_id(request: Gs2EnchantDeleteBalanceParameterStatusByUserIdRequest) -> Gs2AsyncResult:
     var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "enchant").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/status/balance/{parameterName}/{propertyId}"
     url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
@@ -905,6 +962,26 @@ func set_balance_parameter_status_by_stamp_sheet(request: Gs2EnchantSetBalancePa
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2EnchantSetBalanceParameterStatusByStampSheetResult.from_dict(response.body), null)
+
+
+func verify_balance_parameter_status_by_stamp_task(request: Gs2EnchantVerifyBalanceParameterStatusByStampTaskRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "enchant").replace("{region}", session.region) + "/stamp/balance/parameter/verify"
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.stamp_task != null:
+        body["stampTask"] = request.stamp_task
+    if request.key_id != null:
+        body["keyId"] = request.key_id
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2EnchantVerifyBalanceParameterStatusByStampTaskResult.from_dict(response.body), null)
 
 
 func describe_rarity_parameter_statuses(request: Gs2EnchantDescribeRarityParameterStatusesRequest) -> Gs2AsyncResult:

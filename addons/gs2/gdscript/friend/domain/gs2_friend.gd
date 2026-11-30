@@ -253,6 +253,45 @@ func update_cache_from_stamp_task(
     request,
     result
 ) -> void:
+    if method == "VerifyFollowByUserId":
+        if result == null:
+            return
+        var request_model = Gs2FriendVerifyFollowByUserIdRequest.from_dict(JSON.parse_string(request))
+        var result_model = Gs2FriendVerifyFollowByUserIdResult.from_dict(JSON.parse_string(result))
+        Gs2FriendVerifyFollowByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        return
+    if method == "VerifyFriendByUserId":
+        if result == null:
+            return
+        var request_model = Gs2FriendVerifyFriendByUserIdRequest.from_dict(JSON.parse_string(request))
+        var result_model = Gs2FriendVerifyFriendByUserIdResult.from_dict(JSON.parse_string(result))
+        Gs2FriendVerifyFriendByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        return
+    if method == "VerifyFriendCountByUserId":
+        if result == null:
+            return
+        var request_model = Gs2FriendVerifyFriendCountByUserIdRequest.from_dict(JSON.parse_string(request))
+        var result_model = Gs2FriendVerifyFriendCountByUserIdResult.from_dict(JSON.parse_string(result))
+        Gs2FriendVerifyFriendCountByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        return
     pass
 
 

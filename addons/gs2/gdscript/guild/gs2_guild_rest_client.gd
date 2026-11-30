@@ -79,6 +79,10 @@ func create_namespace(request: Gs2GuildCreateNamespaceRequest) -> Gs2AsyncResult
         body["changeRoleScript"] = request.change_role_script.to_dict()
     if request.delete_guild_script != null:
         body["deleteGuildScript"] = request.delete_guild_script.to_dict()
+    if request.enable_collaborate_chat != null:
+        body["enableCollaborateChat"] = request.enable_collaborate_chat
+    if request.collaborate_chat_namespace_id != null:
+        body["collaborateChatNamespaceId"] = request.collaborate_chat_namespace_id
     if request.log_setting != null:
         body["logSetting"] = request.log_setting.to_dict()
     if request.request_id != null:
@@ -166,6 +170,10 @@ func update_namespace(request: Gs2GuildUpdateNamespaceRequest) -> Gs2AsyncResult
         body["changeRoleScript"] = request.change_role_script.to_dict()
     if request.delete_guild_script != null:
         body["deleteGuildScript"] = request.delete_guild_script.to_dict()
+    if request.enable_collaborate_chat != null:
+        body["enableCollaborateChat"] = request.enable_collaborate_chat
+    if request.collaborate_chat_namespace_id != null:
+        body["collaborateChatNamespaceId"] = request.collaborate_chat_namespace_id
     if request.log_setting != null:
         body["logSetting"] = request.log_setting.to_dict()
     if request.request_id != null:

@@ -665,6 +665,24 @@ static func put_cache(
             Gs2MatchmakingGetRatingByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "verifyRating":
+        Gs2MatchmakingVerifyRatingMethodCache.put_cache(
+            Gs2MatchmakingVerifyRatingResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2MatchmakingVerifyRatingRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "verifyRatingByUserId":
+        Gs2MatchmakingVerifyRatingByUserIdMethodCache.put_cache(
+            Gs2MatchmakingVerifyRatingByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2MatchmakingVerifyRatingByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "putResult":
         Gs2MatchmakingPutResultMethodCache.put_cache(
             Gs2MatchmakingPutResultResult.from_dict(_parse(result_payload)),

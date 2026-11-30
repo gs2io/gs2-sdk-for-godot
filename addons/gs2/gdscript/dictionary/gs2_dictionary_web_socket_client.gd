@@ -433,6 +433,58 @@ func verify_entry_by_user_id(request: Gs2DictionaryVerifyEntryByUserIdRequest) -
     return Gs2AsyncResult.new(Gs2DictionaryVerifyEntryByUserIdResult.from_dict(response.body), null)
 
 
+func verify_entry_count(request: Gs2DictionaryVerifyEntryCountRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.access_token != null:
+        body["accessToken"] = request.access_token
+    if request.entry_model_names != null:
+        body["entryModelNames"] = request.entry_model_names
+    if request.verify_type != null:
+        body["verifyType"] = request.verify_type
+    if request.count != null:
+        body["count"] = request.count
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.access_token != null:
+        body["xGs2AccessToken"] = request.access_token
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("dictionary", "entry", "verifyEntryCount", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2DictionaryVerifyEntryCountResult.from_dict(response.body), null)
+
+
+func verify_entry_count_by_user_id(request: Gs2DictionaryVerifyEntryCountByUserIdRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.user_id != null:
+        body["userId"] = request.user_id
+    if request.entry_model_names != null:
+        body["entryModelNames"] = request.entry_model_names
+    if request.verify_type != null:
+        body["verifyType"] = request.verify_type
+    if request.count != null:
+        body["count"] = request.count
+    if request.time_offset_token != null:
+        body["timeOffsetToken"] = request.time_offset_token
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("dictionary", "entry", "verifyEntryCountByUserId", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2DictionaryVerifyEntryCountByUserIdResult.from_dict(response.body), null)
+
+
 func get_like(request: Gs2DictionaryGetLikeRequest) -> Gs2AsyncResult:
     var body = {}
     if request.namespace_name != null:

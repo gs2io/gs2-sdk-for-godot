@@ -73,6 +73,26 @@ func consume(
     return Gs2AsyncResult.new(domain, null)
 
 
+func verify(
+    request: Gs2AdRewardVerifyPointRequest
+) -> Gs2AsyncResult:
+    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
+    request = request.with_namespace_name(namespace_name)
+    request = request.with_access_token(null if access_token == null else access_token.token)
+    var async_result = await Gs2AdRewardVerifyPointMethodCache.invoke(
+        _gs2.cache,
+        user_id,
+        (null if access_token == null else access_token.time_offset),
+        request,
+        func(): return await _client.verify_point(request)
+    )
+    if async_result.error != null:
+        return async_result
+    var result = async_result.result
+    var domain = self
+    return Gs2AsyncResult.new(domain, null)
+
+
 func model() -> Gs2AsyncResult:
     var pair = Gs2AdRewardPointCache.get_cache(
         _gs2.cache,

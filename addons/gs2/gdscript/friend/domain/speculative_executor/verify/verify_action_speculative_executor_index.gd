@@ -26,4 +26,31 @@ static func execute(
     action_string = action_string.replace("{ownerId}", "" if gs2.rest_session.owner_id == null else gs2.rest_session.owner_id)
     action_string = action_string.replace("{userId}", "" if access_token == null or access_token.user_id == null else access_token.user_id)
     verify_action.action = action_string
+    if Gs2FriendVerifyFollowByUserIdSpeculativeExecutor.action() == verify_action.action:
+        var request = Gs2FriendVerifyFollowByUserIdRequest.from_dict(JSON.parse_string(verify_action.request))
+        if rate_value != 1:
+            request = Gs2FriendFollowVerifyFollowByUserIdExecutable.rate(request, rate_value)
+        return await Gs2FriendVerifyFollowByUserIdSpeculativeExecutor.execute(
+            gs2,
+            access_token,
+            request
+        )
+    if Gs2FriendVerifyFriendByUserIdSpeculativeExecutor.action() == verify_action.action:
+        var request = Gs2FriendVerifyFriendByUserIdRequest.from_dict(JSON.parse_string(verify_action.request))
+        if rate_value != 1:
+            request = Gs2FriendFriendVerifyFriendByUserIdExecutable.rate(request, rate_value)
+        return await Gs2FriendVerifyFriendByUserIdSpeculativeExecutor.execute(
+            gs2,
+            access_token,
+            request
+        )
+    if Gs2FriendVerifyFriendCountByUserIdSpeculativeExecutor.action() == verify_action.action:
+        var request = Gs2FriendVerifyFriendCountByUserIdRequest.from_dict(JSON.parse_string(verify_action.request))
+        if rate_value != 1:
+            request = Gs2FriendFriendVerifyFriendCountByUserIdExecutable.rate(request, rate_value)
+        return await Gs2FriendVerifyFriendCountByUserIdSpeculativeExecutor.execute(
+            gs2,
+            access_token,
+            request
+        )
     return Gs2AsyncResult.new(null, null)

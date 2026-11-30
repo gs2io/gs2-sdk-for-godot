@@ -749,3 +749,71 @@ func set_capacity_by_stamp_sheet(request: Gs2FormationSetCapacityByStampSheetReq
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2FormationSetCapacityByStampSheetResult.from_dict(response.body), null)
+
+
+func verify_form(request: Gs2FormationVerifyFormRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.access_token != null:
+        body["accessToken"] = request.access_token
+    if request.mold_model_name != null:
+        body["moldModelName"] = request.mold_model_name
+    if request.index != null:
+        body["index"] = request.index
+    if request.slot_name != null:
+        body["slotName"] = request.slot_name
+    if request.property_id_regex != null:
+        body["propertyIdRegex"] = request.property_id_regex
+    if request.count_type != null:
+        body["countType"] = request.count_type
+    if request.verify_type != null:
+        body["verifyType"] = request.verify_type
+    if request.count != null:
+        body["count"] = request.count
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.access_token != null:
+        body["xGs2AccessToken"] = request.access_token
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("formation", "form", "verifyForm", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2FormationVerifyFormResult.from_dict(response.body), null)
+
+
+func verify_form_by_user_id(request: Gs2FormationVerifyFormByUserIdRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.user_id != null:
+        body["userId"] = request.user_id
+    if request.mold_model_name != null:
+        body["moldModelName"] = request.mold_model_name
+    if request.index != null:
+        body["index"] = request.index
+    if request.slot_name != null:
+        body["slotName"] = request.slot_name
+    if request.property_id_regex != null:
+        body["propertyIdRegex"] = request.property_id_regex
+    if request.count_type != null:
+        body["countType"] = request.count_type
+    if request.verify_type != null:
+        body["verifyType"] = request.verify_type
+    if request.count != null:
+        body["count"] = request.count
+    if request.time_offset_token != null:
+        body["timeOffsetToken"] = request.time_offset_token
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("formation", "form", "verifyFormByUserId", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2FormationVerifyFormByUserIdResult.from_dict(response.body), null)

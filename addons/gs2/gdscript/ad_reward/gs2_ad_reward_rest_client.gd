@@ -425,6 +425,59 @@ func consume_point_by_user_id(request: Gs2AdRewardConsumePointByUserIdRequest) -
     return Gs2AsyncResult.new(Gs2AdRewardConsumePointByUserIdResult.from_dict(response.body), null)
 
 
+func verify_point(request: Gs2AdRewardVerifyPointRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "ad-reward").replace("{region}", session.region) + "/{namespaceName}/user/me/point/verify/{verifyType}"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{verifyType}", "null" if (request.verify_type == null or str(request.verify_type) == "") else str(request.verify_type))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.point != null:
+        body["point"] = request.point
+    if request.multiply_value_specifying_quantity != null:
+        body["multiplyValueSpecifyingQuantity"] = request.multiply_value_specifying_quantity
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.access_token != null:
+        headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2AdRewardVerifyPointResult.from_dict(response.body), null)
+
+
+func verify_point_by_user_id(request: Gs2AdRewardVerifyPointByUserIdRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "ad-reward").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/point/verify/{verifyType}"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    url = url.replace("{verifyType}", "null" if (request.verify_type == null or str(request.verify_type) == "") else str(request.verify_type))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.point != null:
+        body["point"] = request.point
+    if request.multiply_value_specifying_quantity != null:
+        body["multiplyValueSpecifyingQuantity"] = request.multiply_value_specifying_quantity
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2AdRewardVerifyPointByUserIdResult.from_dict(response.body), null)
+
+
 func delete_point_by_user_id(request: Gs2AdRewardDeletePointByUserIdRequest) -> Gs2AsyncResult:
     var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "ad-reward").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/point/delete"
     url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
@@ -465,6 +518,26 @@ func consume_point_by_stamp_task(request: Gs2AdRewardConsumePointByStampTaskRequ
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2AdRewardConsumePointByStampTaskResult.from_dict(response.body), null)
+
+
+func verify_point_by_stamp_task(request: Gs2AdRewardVerifyPointByStampTaskRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "ad-reward").replace("{region}", session.region) + "/point/verify"
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.stamp_task != null:
+        body["stampTask"] = request.stamp_task
+    if request.key_id != null:
+        body["keyId"] = request.key_id
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2AdRewardVerifyPointByStampTaskResult.from_dict(response.body), null)
 
 
 func acquire_point_by_stamp_sheet(request: Gs2AdRewardAcquirePointByStampSheetRequest) -> Gs2AsyncResult:

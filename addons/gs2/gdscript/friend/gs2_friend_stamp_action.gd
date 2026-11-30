@@ -16,11 +16,23 @@ extends RefCounted
 
 
 static func consume_action_to_request(action: Gs2ConsumeAction):
+    if action.action == "Gs2Friend:VerifyFollowByUserId":
+        return Gs2FriendVerifyFollowByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2Friend:VerifyFriendByUserId":
+        return Gs2FriendVerifyFriendByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2Friend:VerifyFriendCountByUserId":
+        return Gs2FriendVerifyFriendCountByUserIdRequest.from_dict(JSON.parse_string(action.request))
     push_error("unknown action %s" % str(action.action))
     return null
 
 
 static func verify_action_to_request(action: Gs2VerifyAction):
+    if action.action == "Gs2Friend:VerifyFollowByUserId":
+        return Gs2FriendVerifyFollowByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2Friend:VerifyFriendByUserId":
+        return Gs2FriendVerifyFriendByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2Friend:VerifyFriendCountByUserId":
+        return Gs2FriendVerifyFriendCountByUserIdRequest.from_dict(JSON.parse_string(action.request))
     push_error("unknown action %s" % str(action.action))
     return null
 

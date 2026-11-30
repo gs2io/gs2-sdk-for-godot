@@ -82,6 +82,23 @@ func set_property_form(
         _game_session,
         _connection
     ), null)
+func set_property_form_with_verify(
+    slots
+) -> Gs2AsyncResult:
+    var async_result = await _connection.run(
+        _game_session,
+        func(): return await _domain.set_with_verify(
+            Gs2FormationSetPropertyFormWithVerifyRequest.new()
+                .with_slots(null if slots == null else slots.map(func(v): return null if v == null else v.to_model()))
+        )
+    )
+    if async_result.error != null:
+        return async_result
+    return Gs2AsyncResult.new(Gs2FormationEzPropertyFormGameSessionDomain.new(
+        async_result.result,
+        _game_session,
+        _connection
+    ), null)
 func delete_property_form(
 ) -> Gs2AsyncResult:
     var async_result = await _connection.run(

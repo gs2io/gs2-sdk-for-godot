@@ -237,6 +237,24 @@ static func put_cache(
             Gs2AdRewardConsumePointByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "verifyPoint":
+        Gs2AdRewardVerifyPointMethodCache.put_cache(
+            Gs2AdRewardVerifyPointResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2AdRewardVerifyPointRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "verifyPointByUserId":
+        Gs2AdRewardVerifyPointByUserIdMethodCache.put_cache(
+            Gs2AdRewardVerifyPointByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2AdRewardVerifyPointByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "deletePointByUserId":
         Gs2AdRewardDeletePointByUserIdMethodCache.put_cache(
             Gs2AdRewardDeletePointByUserIdResult.from_dict(_parse(result_payload)),

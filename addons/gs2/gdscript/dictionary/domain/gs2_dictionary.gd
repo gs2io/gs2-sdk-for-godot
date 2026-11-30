@@ -296,6 +296,19 @@ func update_cache_from_stamp_task(
             request_model
         )
         return
+    if method == "VerifyEntryCountByUserId":
+        if result == null:
+            return
+        var request_model = Gs2DictionaryVerifyEntryCountByUserIdRequest.from_dict(JSON.parse_string(request))
+        var result_model = Gs2DictionaryVerifyEntryCountByUserIdResult.from_dict(JSON.parse_string(result))
+        Gs2DictionaryVerifyEntryCountByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        return
     pass
 
 

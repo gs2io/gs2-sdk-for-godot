@@ -54,6 +54,27 @@ func get_(
     return Gs2AsyncResult.new(null if result == null else result.item, null)
 
 
+func verify(
+    request: Gs2MatchmakingVerifyRatingByUserIdRequest
+) -> Gs2AsyncResult:
+    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
+    request = request.with_namespace_name(namespace_name)
+    request = request.with_user_id(user_id)
+    request = request.with_rating_name(rating_name)
+    var async_result = await Gs2MatchmakingVerifyRatingByUserIdMethodCache.invoke(
+        _gs2.cache,
+        user_id,
+        null,
+        request,
+        func(): return await _client.verify_rating_by_user_id(request)
+    )
+    if async_result.error != null:
+        return async_result
+    var result = async_result.result
+    var domain = self
+    return Gs2AsyncResult.new(domain, null)
+
+
 func delete(
     request: Gs2MatchmakingDeleteRatingRequest
 ) -> Gs2AsyncResult:
