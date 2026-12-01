@@ -22,4 +22,6 @@ static func resolve(method: String, error: Gs2Exception) -> Gs2Exception:
         "SetForm", "SetFormByUserId", "SetFormWithSignature", "SetFormWithVerify", "SetPropertyForm", "SetPropertyFormByUserId", "SetPropertyFormWithSignature", "SetPropertyFormWithVerify":
             if error.has_error_code("formation.slot.propertyId.notMatchRegex"):
                 return Gs2FormationPropertyIdNotMatchRegexException.new(error)
+            elif error.has_error_code("formation.slot.propertyId.duplicated"):
+                return Gs2FormationPropertyIdDuplicatedException.new(error)
     return error

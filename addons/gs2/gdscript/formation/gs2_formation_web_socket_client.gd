@@ -269,6 +269,10 @@ func create_form_model_master(request: Gs2FormationCreateFormModelMasterRequest)
         body["metadata"] = request.metadata
     if request.slots != null:
         body["slots"] = request.slots.map(func(v): return null if v == null else v.to_dict())
+    if request.enable_unique_property_id != null:
+        body["enableUniquePropertyId"] = request.enable_unique_property_id
+    if request.unique_property_id_regex != null:
+        body["uniquePropertyIdRegex"] = request.unique_property_id_regex
     if request.context_stack != null:
         body["contextStack"] = request.context_stack
     if request.dry_run:
@@ -307,6 +311,10 @@ func update_form_model_master(request: Gs2FormationUpdateFormModelMasterRequest)
         body["metadata"] = request.metadata
     if request.slots != null:
         body["slots"] = request.slots.map(func(v): return null if v == null else v.to_dict())
+    if request.enable_unique_property_id != null:
+        body["enableUniquePropertyId"] = request.enable_unique_property_id
+    if request.unique_property_id_regex != null:
+        body["uniquePropertyIdRegex"] = request.unique_property_id_regex
     if request.context_stack != null:
         body["contextStack"] = request.context_stack
     if request.dry_run:
@@ -461,6 +469,10 @@ func create_property_form_model_master(request: Gs2FormationCreatePropertyFormMo
         body["metadata"] = request.metadata
     if request.slots != null:
         body["slots"] = request.slots.map(func(v): return null if v == null else v.to_dict())
+    if request.enable_unique_property_id != null:
+        body["enableUniquePropertyId"] = request.enable_unique_property_id
+    if request.unique_property_id_regex != null:
+        body["uniquePropertyIdRegex"] = request.unique_property_id_regex
     if request.context_stack != null:
         body["contextStack"] = request.context_stack
     if request.dry_run:
@@ -499,6 +511,10 @@ func update_property_form_model_master(request: Gs2FormationUpdatePropertyFormMo
         body["metadata"] = request.metadata
     if request.slots != null:
         body["slots"] = request.slots.map(func(v): return null if v == null else v.to_dict())
+    if request.enable_unique_property_id != null:
+        body["enableUniquePropertyId"] = request.enable_unique_property_id
+    if request.unique_property_id_regex != null:
+        body["uniquePropertyIdRegex"] = request.unique_property_id_regex
     if request.context_stack != null:
         body["contextStack"] = request.context_stack
     if request.dry_run:

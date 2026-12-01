@@ -20,6 +20,8 @@ var name = null
 var description = null
 var metadata = null
 var slots = null
+var enable_unique_property_id = null
+var unique_property_id_regex = null
 var created_at = null
 var updated_at = null
 var revision = null
@@ -47,6 +49,16 @@ func with_metadata(v) -> Gs2FormationFormModelMaster:
 
 func with_slots(v) -> Gs2FormationFormModelMaster:
     slots = v
+    return self
+
+
+func with_enable_unique_property_id(v) -> Gs2FormationFormModelMaster:
+    enable_unique_property_id = v
+    return self
+
+
+func with_unique_property_id_regex(v) -> Gs2FormationFormModelMaster:
+    unique_property_id_regex = v
     return self
 
 
@@ -118,6 +130,8 @@ static func from_dict(data) -> Gs2FormationFormModelMaster:
     ret.description = null if data.get("description") == null else str(data.get("description"))
     ret.metadata = null if data.get("metadata") == null else str(data.get("metadata"))
     ret.slots = null if data.get("slots") == null else data.get("slots").map(func(v): return Gs2FormationSlotModel.from_dict(v))
+    ret.enable_unique_property_id = null if data.get("enableUniquePropertyId") == null else str(data.get("enableUniquePropertyId"))
+    ret.unique_property_id_regex = null if data.get("uniquePropertyIdRegex") == null else str(data.get("uniquePropertyIdRegex"))
     ret.created_at = null if data.get("createdAt") == null else int(data.get("createdAt"))
     ret.updated_at = null if data.get("updatedAt") == null else int(data.get("updatedAt"))
     ret.revision = null if data.get("revision") == null else int(data.get("revision"))
@@ -131,6 +145,8 @@ func to_dict() -> Dictionary:
     ret["description"] = description
     ret["metadata"] = metadata
     ret["slots"] = null if slots == null else slots.map(func(v): return null if v == null else v.to_dict())
+    ret["enableUniquePropertyId"] = enable_unique_property_id
+    ret["uniquePropertyIdRegex"] = unique_property_id_regex
     ret["createdAt"] = created_at
     ret["updatedAt"] = updated_at
     ret["revision"] = revision
