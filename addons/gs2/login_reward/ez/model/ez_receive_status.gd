@@ -18,6 +18,8 @@ extends RefCounted
 var bonus_model_name = null
 var received_steps = []
 var last_received_at = 0
+var receivable = false
+var next_receivable_at = 0
 
 
 func with_bonus_model_name(v) -> Gs2LoginRewardEzReceiveStatus:
@@ -35,11 +37,23 @@ func with_last_received_at(v) -> Gs2LoginRewardEzReceiveStatus:
     return self
 
 
+func with_receivable(v) -> Gs2LoginRewardEzReceiveStatus:
+    receivable = v
+    return self
+
+
+func with_next_receivable_at(v) -> Gs2LoginRewardEzReceiveStatus:
+    next_receivable_at = v
+    return self
+
+
 func to_model() -> Gs2LoginRewardReceiveStatus:
     var ret = Gs2LoginRewardReceiveStatus.new()
     ret.bonus_model_name = bonus_model_name
     ret.received_steps = null if received_steps == null else received_steps.map(func(v): return v)
     ret.last_received_at = last_received_at
+    ret.receivable = receivable
+    ret.next_receivable_at = next_receivable_at
     return ret
 
 
@@ -48,4 +62,6 @@ static func from_model(model) -> Gs2LoginRewardEzReceiveStatus:
     ret.bonus_model_name = model.bonus_model_name
     ret.received_steps = [] if model.received_steps == null else model.received_steps.map(func(v): return v)
     ret.last_received_at = 0 if model.last_received_at == null else model.last_received_at
+    ret.receivable = false if model.receivable == null else model.receivable
+    ret.next_receivable_at = 0 if model.next_receivable_at == null else model.next_receivable_at
     return ret
