@@ -71,4 +71,22 @@ static func execute(
             access_token,
             request
         )
+    if Gs2ExperienceAddLevelSyncCapacityByUserIdSpeculativeExecutor.action() == acquire_action.action:
+        var request = Gs2ExperienceAddLevelSyncCapacityByUserIdRequest.from_dict(JSON.parse_string(acquire_action.request))
+        if rate_value != 1:
+            request = Gs2ExperienceLevelSyncAddLevelSyncCapacityByUserIdExecutable.rate(request, rate_value)
+        return await Gs2ExperienceAddLevelSyncCapacityByUserIdSpeculativeExecutor.execute(
+            gs2,
+            access_token,
+            request
+        )
+    if Gs2ExperienceSetLevelSyncCapacityByUserIdSpeculativeExecutor.action() == acquire_action.action:
+        var request = Gs2ExperienceSetLevelSyncCapacityByUserIdRequest.from_dict(JSON.parse_string(acquire_action.request))
+        if rate_value != 1:
+            request = Gs2ExperienceLevelSyncSetLevelSyncCapacityByUserIdExecutable.rate(request, rate_value)
+        return await Gs2ExperienceSetLevelSyncCapacityByUserIdSpeculativeExecutor.execute(
+            gs2,
+            access_token,
+            request
+        )
     return Gs2AsyncResult.new(null, null)

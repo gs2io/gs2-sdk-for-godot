@@ -89,3 +89,30 @@ func list_statuses(game_session, namespace_name, experience_name = null, page_to
     if async_result.error != null:
         return Gs2AsyncResult.new(null, async_result.error)
     return Gs2AsyncResult.new(null if async_result.result == null else Gs2ExperienceEzListStatusesResult.from_model(async_result.result), null)
+
+
+func get_level_sync(game_session, namespace_name, experience_name) -> Gs2AsyncResult:
+    var request_action = func():
+        var request = Gs2ExperienceGetLevelSyncRequest.new()
+        request.namespace_name = namespace_name
+        request.experience_name = experience_name
+        request.access_token = game_session.access_token.token
+        return await _rest_client.get_level_sync(request)
+    var async_result = await _connection.run(game_session, request_action)
+    if async_result.error != null:
+        return Gs2AsyncResult.new(null, async_result.error)
+    return Gs2AsyncResult.new(null if async_result.result == null else Gs2ExperienceEzGetLevelSyncResult.from_model(async_result.result), null)
+
+
+func set_level_sync(game_session, namespace_name, experience_name, property_ids = null) -> Gs2AsyncResult:
+    var request_action = func():
+        var request = Gs2ExperienceSetLevelSyncRequest.new()
+        request.namespace_name = namespace_name
+        request.experience_name = experience_name
+        request.access_token = game_session.access_token.token
+        request.property_ids = null if property_ids == null else property_ids.map(func(v): return v)
+        return await _rest_client.set_level_sync(request)
+    var async_result = await _connection.run(game_session, request_action)
+    if async_result.error != null:
+        return Gs2AsyncResult.new(null, async_result.error)
+    return Gs2AsyncResult.new(null if async_result.result == null else Gs2ExperienceEzSetLevelSyncResult.from_model(async_result.result), null)

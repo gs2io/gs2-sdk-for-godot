@@ -33,6 +33,17 @@ static func put_user_data(
     kind: String,
     payload
 ):
+    if kind == "levelSync":
+        var item = Gs2ExperienceLevelSync.from_dict(_parse(payload))
+        if item == null:
+            return null
+        return Gs2ExperienceLevelSyncCache.put_user_data(
+            item,
+            cache,
+            namespace_name,
+            user_id,
+            time_offset
+        )
     if kind == "status":
         var item = Gs2ExperienceStatus.from_dict(_parse(payload))
         if item == null:
@@ -53,6 +64,9 @@ static func set_list_cached(
     kind: String,
     parent_key: String
 ) -> bool:
+    if kind == "levelSync":
+        cache.set_list_cached("Gs2ExperienceLevelSync", parent_key)
+        return true
     if kind == "status":
         cache.set_list_cached("Gs2ExperienceStatus", parent_key)
         return true
@@ -523,6 +537,87 @@ static func put_cache(
             user_id,
             null,
             Gs2ExperienceMultiplyAcquireActionsByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "getLevelSync":
+        Gs2ExperienceGetLevelSyncMethodCache.put_cache(
+            Gs2ExperienceGetLevelSyncResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2ExperienceGetLevelSyncRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "getLevelSyncByUserId":
+        Gs2ExperienceGetLevelSyncByUserIdMethodCache.put_cache(
+            Gs2ExperienceGetLevelSyncByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2ExperienceGetLevelSyncByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "setLevelSync":
+        Gs2ExperienceSetLevelSyncMethodCache.put_cache(
+            Gs2ExperienceSetLevelSyncResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2ExperienceSetLevelSyncRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "setLevelSyncByUserId":
+        Gs2ExperienceSetLevelSyncByUserIdMethodCache.put_cache(
+            Gs2ExperienceSetLevelSyncByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2ExperienceSetLevelSyncByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "setLevelSyncCapacityByUserId":
+        Gs2ExperienceSetLevelSyncCapacityByUserIdMethodCache.put_cache(
+            Gs2ExperienceSetLevelSyncCapacityByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2ExperienceSetLevelSyncCapacityByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "addLevelSyncCapacityByUserId":
+        Gs2ExperienceAddLevelSyncCapacityByUserIdMethodCache.put_cache(
+            Gs2ExperienceAddLevelSyncCapacityByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2ExperienceAddLevelSyncCapacityByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "subLevelSyncCapacity":
+        Gs2ExperienceSubLevelSyncCapacityMethodCache.put_cache(
+            Gs2ExperienceSubLevelSyncCapacityResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2ExperienceSubLevelSyncCapacityRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "subLevelSyncCapacityByUserId":
+        Gs2ExperienceSubLevelSyncCapacityByUserIdMethodCache.put_cache(
+            Gs2ExperienceSubLevelSyncCapacityByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2ExperienceSubLevelSyncCapacityByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "deleteLevelSyncByUserId":
+        Gs2ExperienceDeleteLevelSyncByUserIdMethodCache.put_cache(
+            Gs2ExperienceDeleteLevelSyncByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2ExperienceDeleteLevelSyncByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
     pass

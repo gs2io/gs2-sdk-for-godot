@@ -24,6 +24,8 @@ static func consume_action_to_request(action: Gs2ConsumeAction):
         return Gs2ExperienceVerifyRankByUserIdRequest.from_dict(JSON.parse_string(action.request))
     if action.action == "Gs2Experience:VerifyRankCapByUserId":
         return Gs2ExperienceVerifyRankCapByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2Experience:SubLevelSyncCapacityByUserId":
+        return Gs2ExperienceSubLevelSyncCapacityByUserIdRequest.from_dict(JSON.parse_string(action.request))
     push_error("unknown action %s" % str(action.action))
     return null
 
@@ -48,5 +50,9 @@ static func acquire_action_to_request(action: Gs2AcquireAction):
         return Gs2ExperienceSetRankCapByUserIdRequest.from_dict(JSON.parse_string(action.request))
     if action.action == "Gs2Experience:MultiplyAcquireActionsByUserId":
         return Gs2ExperienceMultiplyAcquireActionsByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2Experience:AddLevelSyncCapacityByUserId":
+        return Gs2ExperienceAddLevelSyncCapacityByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2Experience:SetLevelSyncCapacityByUserId":
+        return Gs2ExperienceSetLevelSyncCapacityByUserIdRequest.from_dict(JSON.parse_string(action.request))
     push_error("unknown action %s" % str(action.action))
     return null

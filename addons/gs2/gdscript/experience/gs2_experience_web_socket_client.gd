@@ -557,6 +557,8 @@ func verify_rank(request: Gs2ExperienceVerifyRankRequest) -> Gs2AsyncResult:
         body["rankValue"] = request.rank_value
     if request.multiply_value_specifying_quantity != null:
         body["multiplyValueSpecifyingQuantity"] = request.multiply_value_specifying_quantity
+    if request.use_effective_rank != null:
+        body["useEffectiveRank"] = request.use_effective_rank
     if request.context_stack != null:
         body["contextStack"] = request.context_stack
     if request.access_token != null:
@@ -587,6 +589,8 @@ func verify_rank_by_user_id(request: Gs2ExperienceVerifyRankByUserIdRequest) -> 
         body["rankValue"] = request.rank_value
     if request.multiply_value_specifying_quantity != null:
         body["multiplyValueSpecifyingQuantity"] = request.multiply_value_specifying_quantity
+    if request.use_effective_rank != null:
+        body["useEffectiveRank"] = request.use_effective_rank
     if request.time_offset_token != null:
         body["timeOffsetToken"] = request.time_offset_token
     if request.context_stack != null:

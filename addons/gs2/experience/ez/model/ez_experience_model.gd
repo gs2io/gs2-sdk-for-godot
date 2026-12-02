@@ -21,6 +21,7 @@ var default_experience = 0
 var default_rank_cap = 0
 var max_rank_cap = 0
 var rank_threshold = null
+var level_sync = null
 var acquire_action_rates = []
 
 
@@ -54,6 +55,11 @@ func with_rank_threshold(v) -> Gs2ExperienceEzExperienceModel:
     return self
 
 
+func with_level_sync(v) -> Gs2ExperienceEzExperienceModel:
+    level_sync = v
+    return self
+
+
 func with_acquire_action_rates(v) -> Gs2ExperienceEzExperienceModel:
     acquire_action_rates = v
     return self
@@ -67,6 +73,7 @@ func to_model() -> Gs2ExperienceExperienceModel:
     ret.default_rank_cap = default_rank_cap
     ret.max_rank_cap = max_rank_cap
     ret.rank_threshold = null if rank_threshold == null else rank_threshold.to_model()
+    ret.level_sync = null if level_sync == null else level_sync.to_model()
     ret.acquire_action_rates = null if acquire_action_rates == null else acquire_action_rates.map(func(v): return null if v == null else v.to_model())
     return ret
 
@@ -79,5 +86,6 @@ static func from_model(model) -> Gs2ExperienceEzExperienceModel:
     ret.default_rank_cap = 0 if model.default_rank_cap == null else model.default_rank_cap
     ret.max_rank_cap = 0 if model.max_rank_cap == null else model.max_rank_cap
     ret.rank_threshold = null if model.rank_threshold == null else Gs2ExperienceEzThreshold.from_model(model.rank_threshold)
+    ret.level_sync = null if model.level_sync == null else Gs2ExperienceEzLevelSyncSetting.from_model(model.level_sync)
     ret.acquire_action_rates = [] if model.acquire_action_rates == null else model.acquire_action_rates.map(func(v): return Gs2ExperienceEzAcquireActionRate.from_model(v))
     return ret

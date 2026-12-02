@@ -82,3 +82,15 @@ func status(
         _game_session,
         _connection
     )
+
+
+func level_sync(
+    experience_name
+) -> Gs2ExperienceEzLevelSyncGameSessionDomain:
+    return Gs2ExperienceEzLevelSyncGameSessionDomain.new(
+        _domain.level_sync(
+            experience_name
+        ),
+        _game_session,
+        _connection
+    )

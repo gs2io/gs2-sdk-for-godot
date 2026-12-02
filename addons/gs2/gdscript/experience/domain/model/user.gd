@@ -98,3 +98,12 @@ func status(
         experience_name,
         property_id
     )
+func level_sync(
+    experience_name
+) -> Gs2ExperienceLevelSyncDomain:
+    return Gs2ExperienceLevelSyncDomain.new(
+        _gs2,
+        namespace_name,
+        user_id,
+        experience_name
+    )

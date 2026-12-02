@@ -22,6 +22,7 @@ var property_id = null
 var experience_value = null
 var rank_value = null
 var rank_cap_value = null
+var effective_rank_value = null
 var next_rank_up_experience_value = null
 var created_at = null
 var updated_at = null
@@ -60,6 +61,11 @@ func with_rank_value(v) -> Gs2ExperienceStatus:
 
 func with_rank_cap_value(v) -> Gs2ExperienceStatus:
     rank_cap_value = v
+    return self
+
+
+func with_effective_rank_value(v) -> Gs2ExperienceStatus:
+    effective_rank_value = v
     return self
 
 
@@ -160,6 +166,7 @@ static func from_dict(data) -> Gs2ExperienceStatus:
     ret.experience_value = null if data.get("experienceValue") == null else int(data.get("experienceValue"))
     ret.rank_value = null if data.get("rankValue") == null else int(data.get("rankValue"))
     ret.rank_cap_value = null if data.get("rankCapValue") == null else int(data.get("rankCapValue"))
+    ret.effective_rank_value = null if data.get("effectiveRankValue") == null else int(data.get("effectiveRankValue"))
     ret.next_rank_up_experience_value = null if data.get("nextRankUpExperienceValue") == null else int(data.get("nextRankUpExperienceValue"))
     ret.created_at = null if data.get("createdAt") == null else int(data.get("createdAt"))
     ret.updated_at = null if data.get("updatedAt") == null else int(data.get("updatedAt"))
@@ -176,6 +183,7 @@ func to_dict() -> Dictionary:
     ret["experienceValue"] = experience_value
     ret["rankValue"] = rank_value
     ret["rankCapValue"] = rank_cap_value
+    ret["effectiveRankValue"] = effective_rank_value
     ret["nextRankUpExperienceValue"] = next_rank_up_experience_value
     ret["createdAt"] = created_at
     ret["updatedAt"] = updated_at

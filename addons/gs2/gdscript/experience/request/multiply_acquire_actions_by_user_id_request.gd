@@ -22,6 +22,7 @@ var property_id = null
 var rate_name = null
 var acquire_actions = null
 var base_rate = null
+var use_effective_rank = null
 var time_offset_token = null
 var duplication_avoider = null
 
@@ -61,6 +62,11 @@ func with_base_rate(v) -> Gs2ExperienceMultiplyAcquireActionsByUserIdRequest:
     return self
 
 
+func with_use_effective_rank(v) -> Gs2ExperienceMultiplyAcquireActionsByUserIdRequest:
+    use_effective_rank = v
+    return self
+
+
 func with_time_offset_token(v) -> Gs2ExperienceMultiplyAcquireActionsByUserIdRequest:
     time_offset_token = v
     return self
@@ -82,6 +88,7 @@ static func from_dict(data) -> Gs2ExperienceMultiplyAcquireActionsByUserIdReques
     ret.rate_name = null if data.get("rateName") == null else str(data.get("rateName"))
     ret.acquire_actions = null if data.get("acquireActions") == null else data.get("acquireActions").map(func(v): return Gs2AcquireAction.from_dict(v))
     ret.base_rate = null if data.get("baseRate") == null else float(data.get("baseRate"))
+    ret.use_effective_rank = null if data.get("useEffectiveRank") == null else bool(data.get("useEffectiveRank"))
     ret.time_offset_token = null if data.get("timeOffsetToken") == null else str(data.get("timeOffsetToken"))
     return ret
 
@@ -95,5 +102,6 @@ func to_dict() -> Dictionary:
     ret["rateName"] = rate_name
     ret["acquireActions"] = null if acquire_actions == null else acquire_actions.map(func(v): return null if v == null else v.to_dict())
     ret["baseRate"] = base_rate
+    ret["useEffectiveRank"] = use_effective_rank
     ret["timeOffsetToken"] = time_offset_token
     return ret

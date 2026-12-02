@@ -47,3 +47,14 @@ func status(
         ),
         _connection
     )
+
+
+func level_sync(
+    experience_name
+) -> Gs2ExperienceEzLevelSyncDomain:
+    return Gs2ExperienceEzLevelSyncDomain.new(
+        _domain.level_sync(
+            experience_name
+        ),
+        _connection
+    )

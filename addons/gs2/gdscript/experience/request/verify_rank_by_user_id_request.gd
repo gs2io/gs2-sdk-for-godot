@@ -22,6 +22,7 @@ var verify_type = null
 var property_id = null
 var rank_value = null
 var multiply_value_specifying_quantity = null
+var use_effective_rank = null
 var time_offset_token = null
 var duplication_avoider = null
 
@@ -61,6 +62,11 @@ func with_multiply_value_specifying_quantity(v) -> Gs2ExperienceVerifyRankByUser
     return self
 
 
+func with_use_effective_rank(v) -> Gs2ExperienceVerifyRankByUserIdRequest:
+    use_effective_rank = v
+    return self
+
+
 func with_time_offset_token(v) -> Gs2ExperienceVerifyRankByUserIdRequest:
     time_offset_token = v
     return self
@@ -82,6 +88,7 @@ static func from_dict(data) -> Gs2ExperienceVerifyRankByUserIdRequest:
     ret.property_id = null if data.get("propertyId") == null else str(data.get("propertyId"))
     ret.rank_value = null if data.get("rankValue") == null else int(data.get("rankValue"))
     ret.multiply_value_specifying_quantity = null if data.get("multiplyValueSpecifyingQuantity") == null else bool(data.get("multiplyValueSpecifyingQuantity"))
+    ret.use_effective_rank = null if data.get("useEffectiveRank") == null else bool(data.get("useEffectiveRank"))
     ret.time_offset_token = null if data.get("timeOffsetToken") == null else str(data.get("timeOffsetToken"))
     return ret
 
@@ -95,5 +102,6 @@ func to_dict() -> Dictionary:
     ret["propertyId"] = property_id
     ret["rankValue"] = rank_value
     ret["multiplyValueSpecifyingQuantity"] = multiply_value_specifying_quantity
+    ret["useEffectiveRank"] = use_effective_rank
     ret["timeOffsetToken"] = time_offset_token
     return ret

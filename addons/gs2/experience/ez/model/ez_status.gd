@@ -20,6 +20,7 @@ var property_id = null
 var experience_value = 0
 var rank_value = 0
 var rank_cap_value = 0
+var effective_rank_value = 0
 var next_rank_up_experience_value = 0
 
 
@@ -48,6 +49,11 @@ func with_rank_cap_value(v) -> Gs2ExperienceEzStatus:
     return self
 
 
+func with_effective_rank_value(v) -> Gs2ExperienceEzStatus:
+    effective_rank_value = v
+    return self
+
+
 func with_next_rank_up_experience_value(v) -> Gs2ExperienceEzStatus:
     next_rank_up_experience_value = v
     return self
@@ -60,6 +66,7 @@ func to_model() -> Gs2ExperienceStatus:
     ret.experience_value = experience_value
     ret.rank_value = rank_value
     ret.rank_cap_value = rank_cap_value
+    ret.effective_rank_value = effective_rank_value
     ret.next_rank_up_experience_value = next_rank_up_experience_value
     return ret
 
@@ -71,5 +78,6 @@ static func from_model(model) -> Gs2ExperienceEzStatus:
     ret.experience_value = 0 if model.experience_value == null else model.experience_value
     ret.rank_value = 0 if model.rank_value == null else model.rank_value
     ret.rank_cap_value = 0 if model.rank_cap_value == null else model.rank_cap_value
+    ret.effective_rank_value = 0 if model.effective_rank_value == null else model.effective_rank_value
     ret.next_rank_up_experience_value = 0 if model.next_rank_up_experience_value == null else model.next_rank_up_experience_value
     return ret

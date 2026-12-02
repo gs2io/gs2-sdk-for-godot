@@ -23,6 +23,7 @@ var default_experience = null
 var default_rank_cap = null
 var max_rank_cap = null
 var rank_threshold_name = null
+var level_sync = null
 var acquire_action_rates = null
 
 
@@ -66,6 +67,11 @@ func with_rank_threshold_name(v) -> Gs2ExperienceCreateExperienceModelMasterRequ
     return self
 
 
+func with_level_sync(v) -> Gs2ExperienceCreateExperienceModelMasterRequest:
+    level_sync = v
+    return self
+
+
 func with_acquire_action_rates(v) -> Gs2ExperienceCreateExperienceModelMasterRequest:
     acquire_action_rates = v
     return self
@@ -83,6 +89,7 @@ static func from_dict(data) -> Gs2ExperienceCreateExperienceModelMasterRequest:
     ret.default_rank_cap = null if data.get("defaultRankCap") == null else int(data.get("defaultRankCap"))
     ret.max_rank_cap = null if data.get("maxRankCap") == null else int(data.get("maxRankCap"))
     ret.rank_threshold_name = null if data.get("rankThresholdName") == null else str(data.get("rankThresholdName"))
+    ret.level_sync = null if data.get("levelSync") == null else Gs2ExperienceLevelSyncSetting.from_dict(data.get("levelSync"))
     ret.acquire_action_rates = null if data.get("acquireActionRates") == null else data.get("acquireActionRates").map(func(v): return Gs2ExperienceAcquireActionRate.from_dict(v))
     return ret
 
@@ -97,5 +104,6 @@ func to_dict() -> Dictionary:
     ret["defaultRankCap"] = default_rank_cap
     ret["maxRankCap"] = max_rank_cap
     ret["rankThresholdName"] = rank_threshold_name
+    ret["levelSync"] = null if level_sync == null else level_sync.to_dict()
     ret["acquireActionRates"] = null if acquire_action_rates == null else acquire_action_rates.map(func(v): return null if v == null else v.to_dict())
     return ret

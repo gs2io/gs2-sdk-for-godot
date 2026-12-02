@@ -22,6 +22,7 @@ var verify_type = null
 var property_id = null
 var rank_value = null
 var multiply_value_specifying_quantity = null
+var use_effective_rank = null
 var duplication_avoider = null
 
 
@@ -60,6 +61,11 @@ func with_multiply_value_specifying_quantity(v) -> Gs2ExperienceVerifyRankReques
     return self
 
 
+func with_use_effective_rank(v) -> Gs2ExperienceVerifyRankRequest:
+    use_effective_rank = v
+    return self
+
+
 func with_duplication_avoider(v) -> Gs2ExperienceVerifyRankRequest:
     duplication_avoider = v
     return self
@@ -76,6 +82,7 @@ static func from_dict(data) -> Gs2ExperienceVerifyRankRequest:
     ret.property_id = null if data.get("propertyId") == null else str(data.get("propertyId"))
     ret.rank_value = null if data.get("rankValue") == null else int(data.get("rankValue"))
     ret.multiply_value_specifying_quantity = null if data.get("multiplyValueSpecifyingQuantity") == null else bool(data.get("multiplyValueSpecifyingQuantity"))
+    ret.use_effective_rank = null if data.get("useEffectiveRank") == null else bool(data.get("useEffectiveRank"))
     return ret
 
 
@@ -88,4 +95,5 @@ func to_dict() -> Dictionary:
     ret["propertyId"] = property_id
     ret["rankValue"] = rank_value
     ret["multiplyValueSpecifyingQuantity"] = multiply_value_specifying_quantity
+    ret["useEffectiveRank"] = use_effective_rank
     return ret

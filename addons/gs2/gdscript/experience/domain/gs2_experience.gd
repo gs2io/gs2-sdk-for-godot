@@ -247,6 +247,12 @@ static var set_rank_cap_by_user_id_complete_callbacks: Array = []
 static var multiply_acquire_actions_by_user_id_complete_callbacks: Array = []
 
 
+static var add_level_sync_capacity_by_user_id_complete_callbacks: Array = []
+
+
+static var set_level_sync_capacity_by_user_id_complete_callbacks: Array = []
+
+
 func update_cache_from_stamp_sheet(
     transaction_id,
     time_offset,
@@ -324,6 +330,34 @@ func update_cache_from_stamp_sheet(
             if callback is Callable and callback.is_valid():
                 callback.call(transaction_id, request_model, result_model)
         return
+    if method == "AddLevelSyncCapacityByUserId":
+        var request_model = Gs2ExperienceAddLevelSyncCapacityByUserIdRequest.from_dict(JSON.parse_string(request))
+        var result_model = Gs2ExperienceAddLevelSyncCapacityByUserIdResult.from_dict(JSON.parse_string(result))
+        Gs2ExperienceAddLevelSyncCapacityByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in add_level_sync_capacity_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(transaction_id, request_model, result_model)
+        return
+    if method == "SetLevelSyncCapacityByUserId":
+        var request_model = Gs2ExperienceSetLevelSyncCapacityByUserIdRequest.from_dict(JSON.parse_string(request))
+        var result_model = Gs2ExperienceSetLevelSyncCapacityByUserIdResult.from_dict(JSON.parse_string(result))
+        Gs2ExperienceSetLevelSyncCapacityByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in set_level_sync_capacity_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(transaction_id, request_model, result_model)
+        return
     pass
 
 
@@ -331,6 +365,9 @@ static var sub_experience_by_user_id_complete_callbacks: Array = []
 
 
 static var sub_rank_cap_by_user_id_complete_callbacks: Array = []
+
+
+static var sub_level_sync_capacity_by_user_id_complete_callbacks: Array = []
 
 
 func update_cache_from_stamp_task(
@@ -365,6 +402,20 @@ func update_cache_from_stamp_task(
             request_model
         )
         for callback in sub_rank_cap_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(task_id, request_model, result_model)
+        return
+    if method == "SubLevelSyncCapacityByUserId":
+        var request_model = Gs2ExperienceSubLevelSyncCapacityByUserIdRequest.from_dict(JSON.parse_string(request))
+        var result_model = Gs2ExperienceSubLevelSyncCapacityByUserIdResult.from_dict(JSON.parse_string(result))
+        Gs2ExperienceSubLevelSyncCapacityByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in sub_level_sync_capacity_by_user_id_complete_callbacks:
             if callback is Callable and callback.is_valid():
                 callback.call(task_id, request_model, result_model)
         return
@@ -470,6 +521,34 @@ func update_cache_from_job_result(
             request_model
         )
         for callback in multiply_acquire_actions_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(job.job_id, request_model, result_model)
+        return
+    if method == "add_level_sync_capacity_by_user_id":
+        var request_model = Gs2ExperienceAddLevelSyncCapacityByUserIdRequest.from_dict(JSON.parse_string(job.args))
+        var result_model = Gs2ExperienceAddLevelSyncCapacityByUserIdResult.from_dict(JSON.parse_string(result.result))
+        Gs2ExperienceAddLevelSyncCapacityByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in add_level_sync_capacity_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(job.job_id, request_model, result_model)
+        return
+    if method == "set_level_sync_capacity_by_user_id":
+        var request_model = Gs2ExperienceSetLevelSyncCapacityByUserIdRequest.from_dict(JSON.parse_string(job.args))
+        var result_model = Gs2ExperienceSetLevelSyncCapacityByUserIdResult.from_dict(JSON.parse_string(result.result))
+        Gs2ExperienceSetLevelSyncCapacityByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in set_level_sync_capacity_by_user_id_complete_callbacks:
             if callback is Callable and callback.is_valid():
                 callback.call(job.job_id, request_model, result_model)
         return
