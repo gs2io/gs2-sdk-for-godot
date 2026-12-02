@@ -18,6 +18,7 @@ extends RefCounted
 var name = null
 var metadata = null
 var experience_model_id = null
+var acquire_experience_suffix = null
 var grade_entries = []
 var acquire_action_rates = []
 
@@ -37,6 +38,11 @@ func with_experience_model_id(v) -> Gs2GradeEzGradeModel:
     return self
 
 
+func with_acquire_experience_suffix(v) -> Gs2GradeEzGradeModel:
+    acquire_experience_suffix = v
+    return self
+
+
 func with_grade_entries(v) -> Gs2GradeEzGradeModel:
     grade_entries = v
     return self
@@ -52,6 +58,7 @@ func to_model() -> Gs2GradeGradeModel:
     ret.name = name
     ret.metadata = metadata
     ret.experience_model_id = experience_model_id
+    ret.acquire_experience_suffix = acquire_experience_suffix
     ret.grade_entries = null if grade_entries == null else grade_entries.map(func(v): return null if v == null else v.to_model())
     ret.acquire_action_rates = null if acquire_action_rates == null else acquire_action_rates.map(func(v): return null if v == null else v.to_model())
     return ret
@@ -62,6 +69,7 @@ static func from_model(model) -> Gs2GradeEzGradeModel:
     ret.name = model.name
     ret.metadata = model.metadata
     ret.experience_model_id = model.experience_model_id
+    ret.acquire_experience_suffix = model.acquire_experience_suffix
     ret.grade_entries = [] if model.grade_entries == null else model.grade_entries.map(func(v): return Gs2GradeEzGradeEntryModel.from_model(v))
     ret.acquire_action_rates = [] if model.acquire_action_rates == null else model.acquire_action_rates.map(func(v): return Gs2GradeEzAcquireActionRate.from_model(v))
     return ret

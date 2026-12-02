@@ -21,6 +21,7 @@ var description = null
 var metadata = null
 var default_grades = null
 var experience_model_id = null
+var acquire_experience_suffix = null
 var grade_entries = null
 var acquire_action_rates = null
 var created_at = null
@@ -55,6 +56,11 @@ func with_default_grades(v) -> Gs2GradeGradeModelMaster:
 
 func with_experience_model_id(v) -> Gs2GradeGradeModelMaster:
     experience_model_id = v
+    return self
+
+
+func with_acquire_experience_suffix(v) -> Gs2GradeGradeModelMaster:
+    acquire_experience_suffix = v
     return self
 
 
@@ -137,6 +143,7 @@ static func from_dict(data) -> Gs2GradeGradeModelMaster:
     ret.metadata = null if data.get("metadata") == null else str(data.get("metadata"))
     ret.default_grades = null if data.get("defaultGrades") == null else data.get("defaultGrades").map(func(v): return Gs2GradeDefaultGradeModel.from_dict(v))
     ret.experience_model_id = null if data.get("experienceModelId") == null else str(data.get("experienceModelId"))
+    ret.acquire_experience_suffix = null if data.get("acquireExperienceSuffix") == null else str(data.get("acquireExperienceSuffix"))
     ret.grade_entries = null if data.get("gradeEntries") == null else data.get("gradeEntries").map(func(v): return Gs2GradeGradeEntryModel.from_dict(v))
     ret.acquire_action_rates = null if data.get("acquireActionRates") == null else data.get("acquireActionRates").map(func(v): return Gs2GradeAcquireActionRate.from_dict(v))
     ret.created_at = null if data.get("createdAt") == null else int(data.get("createdAt"))
@@ -153,6 +160,7 @@ func to_dict() -> Dictionary:
     ret["metadata"] = metadata
     ret["defaultGrades"] = null if default_grades == null else default_grades.map(func(v): return null if v == null else v.to_dict())
     ret["experienceModelId"] = experience_model_id
+    ret["acquireExperienceSuffix"] = acquire_experience_suffix
     ret["gradeEntries"] = null if grade_entries == null else grade_entries.map(func(v): return null if v == null else v.to_dict())
     ret["acquireActionRates"] = null if acquire_action_rates == null else acquire_action_rates.map(func(v): return null if v == null else v.to_dict())
     ret["createdAt"] = created_at

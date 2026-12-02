@@ -335,6 +335,8 @@ func create_grade_model_master(request: Gs2GradeCreateGradeModelMasterRequest) -
         body["defaultGrades"] = request.default_grades.map(func(v): return null if v == null else v.to_dict())
     if request.experience_model_id != null:
         body["experienceModelId"] = request.experience_model_id
+    if request.acquire_experience_suffix != null:
+        body["acquireExperienceSuffix"] = request.acquire_experience_suffix
     if request.grade_entries != null:
         body["gradeEntries"] = request.grade_entries.map(func(v): return null if v == null else v.to_dict())
     if request.acquire_action_rates != null:
@@ -383,6 +385,8 @@ func update_grade_model_master(request: Gs2GradeUpdateGradeModelMasterRequest) -
         body["defaultGrades"] = request.default_grades.map(func(v): return null if v == null else v.to_dict())
     if request.experience_model_id != null:
         body["experienceModelId"] = request.experience_model_id
+    if request.acquire_experience_suffix != null:
+        body["acquireExperienceSuffix"] = request.acquire_experience_suffix
     if request.grade_entries != null:
         body["gradeEntries"] = request.grade_entries.map(func(v): return null if v == null else v.to_dict())
     if request.acquire_action_rates != null:
