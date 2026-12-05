@@ -16,9 +16,11 @@ extends RefCounted
 
 
 var item = null
+var revert_acquire_actions = []
 
 
 static func from_model(model) -> Gs2ExchangeEzDeleteAwaitResult:
     var ret = Gs2ExchangeEzDeleteAwaitResult.new()
     ret.item = null if model.item == null else Gs2ExchangeEzAwait.from_model(model.item)
+    ret.revert_acquire_actions = [] if model.revert_acquire_actions == null else model.revert_acquire_actions.map(func(v): return Gs2EzAcquireAction.from_model(v))
     return ret

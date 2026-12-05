@@ -653,6 +653,30 @@ func batch_read_messages_by_user_id(request: Gs2InboxBatchReadMessagesByUserIdRe
     return Gs2AsyncResult.new(Gs2InboxBatchReadMessagesByUserIdResult.from_dict(response.body), null)
 
 
+func restore_message_by_user_id(request: Gs2InboxRestoreMessageByUserIdRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "inbox").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/message/restore"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.message != null:
+        body["message"] = request.message.to_dict()
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2InboxRestoreMessageByUserIdResult.from_dict(response.body), null)
+
+
 func delete_message(request: Gs2InboxDeleteMessageRequest) -> Gs2AsyncResult:
     var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "inbox").replace("{region}", session.region) + "/{namespaceName}/user/me/{messageName}"
     url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
@@ -716,6 +740,46 @@ func send_by_stamp_sheet(request: Gs2InboxSendByStampSheetRequest) -> Gs2AsyncRe
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2InboxSendByStampSheetResult.from_dict(response.body), null)
+
+
+func close_by_stamp_sheet(request: Gs2InboxCloseByStampSheetRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "inbox").replace("{region}", session.region) + "/stamp/close"
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.stamp_sheet != null:
+        body["stampSheet"] = request.stamp_sheet
+    if request.key_id != null:
+        body["keyId"] = request.key_id
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2InboxCloseByStampSheetResult.from_dict(response.body), null)
+
+
+func restore_by_stamp_sheet(request: Gs2InboxRestoreByStampSheetRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "inbox").replace("{region}", session.region) + "/stamp/restore"
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.stamp_sheet != null:
+        body["stampSheet"] = request.stamp_sheet
+    if request.key_id != null:
+        body["keyId"] = request.key_id
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2InboxRestoreByStampSheetResult.from_dict(response.body), null)
 
 
 func open_by_stamp_task(request: Gs2InboxOpenByStampTaskRequest) -> Gs2AsyncResult:

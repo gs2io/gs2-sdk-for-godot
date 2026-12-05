@@ -16,8 +16,8 @@ extends RefCounted
 
 
 static func consume_action_to_request(action: Gs2ConsumeAction):
-    if action.action == "Gs2SkillTree:MarkRestrainByUserId":
-        return Gs2SkillTreeMarkRestrainByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2SkillTree:MarkResetByUserId":
+        return Gs2SkillTreeMarkResetByUserIdRequest.from_dict(JSON.parse_string(action.request))
     if action.action == "Gs2SkillTree:VerifyStatusByUserId":
         return Gs2SkillTreeVerifyStatusByUserIdRequest.from_dict(JSON.parse_string(action.request))
     push_error("unknown action %s" % str(action.action))
@@ -34,5 +34,7 @@ static func verify_action_to_request(action: Gs2VerifyAction):
 static func acquire_action_to_request(action: Gs2AcquireAction):
     if action.action == "Gs2SkillTree:MarkReleaseByUserId":
         return Gs2SkillTreeMarkReleaseByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2SkillTree:RestoreStatusByUserId":
+        return Gs2SkillTreeRestoreStatusByUserIdRequest.from_dict(JSON.parse_string(action.request))
     push_error("unknown action %s" % str(action.action))
     return null

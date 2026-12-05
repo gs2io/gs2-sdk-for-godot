@@ -85,17 +85,3 @@ func reset(game_session, namespace_name, property_id) -> Gs2AsyncResult:
     if async_result.error != null:
         return Gs2AsyncResult.new(null, async_result.error)
     return Gs2AsyncResult.new(null if async_result.result == null else Gs2SkillTreeEzResetResult.from_model(async_result.result), null)
-
-
-func restrain(game_session, namespace_name, node_model_names, property_id) -> Gs2AsyncResult:
-    var request_action = func():
-        var request = Gs2SkillTreeRestrainRequest.new()
-        request.namespace_name = namespace_name
-        request.access_token = game_session.access_token.token
-        request.node_model_names = null if node_model_names == null else node_model_names.map(func(v): return v)
-        request.property_id = property_id
-        return await _rest_client.restrain(request)
-    var async_result = await _connection.run(game_session, request_action)
-    if async_result.error != null:
-        return Gs2AsyncResult.new(null, async_result.error)
-    return Gs2AsyncResult.new(null if async_result.result == null else Gs2SkillTreeEzRestrainResult.from_model(async_result.result), null)

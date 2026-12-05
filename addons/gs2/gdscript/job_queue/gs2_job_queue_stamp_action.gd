@@ -30,5 +30,7 @@ static func verify_action_to_request(action: Gs2VerifyAction):
 static func acquire_action_to_request(action: Gs2AcquireAction):
     if action.action == "Gs2JobQueue:PushByUserId":
         return Gs2JobQueuePushByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2JobQueue:RestoreJobByUserId":
+        return Gs2JobQueueRestoreJobByUserIdRequest.from_dict(JSON.parse_string(action.request))
     push_error("unknown action %s" % str(action.action))
     return null

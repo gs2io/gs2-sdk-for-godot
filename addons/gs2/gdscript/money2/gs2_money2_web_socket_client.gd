@@ -207,6 +207,8 @@ func deposit_by_user_id(request: Gs2Money2DepositByUserIdRequest) -> Gs2AsyncRes
         body["slot"] = request.slot
     if request.deposit_transactions != null:
         body["depositTransactions"] = request.deposit_transactions.map(func(v): return null if v == null else v.to_dict())
+    if request.ignore_buff != null:
+        body["ignoreBuff"] = request.ignore_buff
     if request.time_offset_token != null:
         body["timeOffsetToken"] = request.time_offset_token
     if request.context_stack != null:

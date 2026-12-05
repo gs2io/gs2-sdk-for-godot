@@ -18,6 +18,9 @@ extends RefCounted
 var _domain: Gs2DictionaryUserAccessTokenDomain
 var _game_session: Variant
 var _connection: Gs2Connection
+var revert_acquire_actions: Variant:
+    get:
+        return null if _domain.revert_acquire_actions == null else _domain.revert_acquire_actions.map(func(v): return Gs2EzAcquireAction.from_model(v))
 var next_page_token: Variant:
     get:
         return _domain.next_page_token

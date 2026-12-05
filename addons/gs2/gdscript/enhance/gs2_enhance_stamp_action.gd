@@ -34,5 +34,7 @@ static func acquire_action_to_request(action: Gs2AcquireAction):
         return Gs2EnhanceUnleashByUserIdRequest.from_dict(JSON.parse_string(action.request))
     if action.action == "Gs2Enhance:CreateProgressByUserId":
         return Gs2EnhanceCreateProgressByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2Enhance:RestoreProgressByUserId":
+        return Gs2EnhanceRestoreProgressByUserIdRequest.from_dict(JSON.parse_string(action.request))
     push_error("unknown action %s" % str(action.action))
     return null

@@ -37,6 +37,20 @@ func acquire(game_session, namespace_name, await_name = null) -> Gs2AsyncResult:
     return Gs2AsyncResult.new(null if async_result.result == null else Gs2ExchangeEzAcquireResult.from_model(async_result.result), null)
 
 
+func cancel_await(game_session, namespace_name, await_name = null, config = null) -> Gs2AsyncResult:
+    var request_action = func():
+        var request = Gs2ExchangeCancelAwaitRequest.new()
+        request.namespace_name = namespace_name
+        request.access_token = game_session.access_token.token
+        request.await_name = await_name
+        request.config = null if config == null else config.map(func(v): return null if v == null else v.to_model())
+        return await _rest_client.cancel_await(request)
+    var async_result = await _connection.run(game_session, request_action)
+    if async_result.error != null:
+        return Gs2AsyncResult.new(null, async_result.error)
+    return Gs2AsyncResult.new(null if async_result.result == null else Gs2ExchangeEzCancelAwaitResult.from_model(async_result.result), null)
+
+
 func delete_await(game_session, namespace_name, await_name = null) -> Gs2AsyncResult:
     var request_action = func():
         var request = Gs2ExchangeDeleteAwaitRequest.new()

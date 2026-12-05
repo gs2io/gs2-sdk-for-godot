@@ -365,54 +365,6 @@ func verify_counter_value_by_user_id(request: Gs2MissionVerifyCounterValueByUser
     return Gs2AsyncResult.new(Gs2MissionVerifyCounterValueByUserIdResult.from_dict(response.body), null)
 
 
-func reset_counter(request: Gs2MissionResetCounterRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.access_token != null:
-        body["accessToken"] = request.access_token
-    if request.counter_name != null:
-        body["counterName"] = request.counter_name
-    if request.scopes != null:
-        body["scopes"] = request.scopes.map(func(v): return null if v == null else v.to_dict())
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.access_token != null:
-        body["xGs2AccessToken"] = request.access_token
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("mission", "counter", "resetCounter", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2MissionResetCounterResult.from_dict(response.body), null)
-
-
-func reset_counter_by_user_id(request: Gs2MissionResetCounterByUserIdRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.user_id != null:
-        body["userId"] = request.user_id
-    if request.counter_name != null:
-        body["counterName"] = request.counter_name
-    if request.scopes != null:
-        body["scopes"] = request.scopes.map(func(v): return null if v == null else v.to_dict())
-    if request.time_offset_token != null:
-        body["timeOffsetToken"] = request.time_offset_token
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("mission", "counter", "resetCounterByUserId", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2MissionResetCounterByUserIdResult.from_dict(response.body), null)
-
-
 func delete_counter(request: Gs2MissionDeleteCounterRequest) -> Gs2AsyncResult:
     var body = {}
     if request.namespace_name != null:

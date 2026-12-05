@@ -23,6 +23,8 @@ var consume_actions = null
 var timing_type = null
 var lock_time = null
 var acquire_actions = null
+var cancel_mode = null
+var cancel_acquire_actions = null
 
 
 func with_rate_model_id(v) -> Gs2ExchangeRateModel:
@@ -62,6 +64,16 @@ func with_lock_time(v) -> Gs2ExchangeRateModel:
 
 func with_acquire_actions(v) -> Gs2ExchangeRateModel:
     acquire_actions = v
+    return self
+
+
+func with_cancel_mode(v) -> Gs2ExchangeRateModel:
+    cancel_mode = v
+    return self
+
+
+func with_cancel_acquire_actions(v) -> Gs2ExchangeRateModel:
+    cancel_acquire_actions = v
     return self
 
 
@@ -121,6 +133,8 @@ static func from_dict(data) -> Gs2ExchangeRateModel:
     ret.timing_type = null if data.get("timingType") == null else str(data.get("timingType"))
     ret.lock_time = null if data.get("lockTime") == null else int(data.get("lockTime"))
     ret.acquire_actions = null if data.get("acquireActions") == null else data.get("acquireActions").map(func(v): return Gs2AcquireAction.from_dict(v))
+    ret.cancel_mode = null if data.get("cancelMode") == null else str(data.get("cancelMode"))
+    ret.cancel_acquire_actions = null if data.get("cancelAcquireActions") == null else data.get("cancelAcquireActions").map(func(v): return Gs2AcquireAction.from_dict(v))
     return ret
 
 
@@ -134,4 +148,6 @@ func to_dict() -> Dictionary:
     ret["timingType"] = timing_type
     ret["lockTime"] = lock_time
     ret["acquireActions"] = null if acquire_actions == null else acquire_actions.map(func(v): return null if v == null else v.to_dict())
+    ret["cancelMode"] = cancel_mode
+    ret["cancelAcquireActions"] = null if cancel_acquire_actions == null else cancel_acquire_actions.map(func(v): return null if v == null else v.to_dict())
     return ret

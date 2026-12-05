@@ -19,6 +19,7 @@ var namespace_name = null
 var stamina_name = null
 var user_id = null
 var recover_value = null
+var ignore_buff = null
 var time_offset_token = null
 var duplication_avoider = null
 
@@ -43,6 +44,11 @@ func with_recover_value(v) -> Gs2StaminaRecoverStaminaByUserIdRequest:
     return self
 
 
+func with_ignore_buff(v) -> Gs2StaminaRecoverStaminaByUserIdRequest:
+    ignore_buff = v
+    return self
+
+
 func with_time_offset_token(v) -> Gs2StaminaRecoverStaminaByUserIdRequest:
     time_offset_token = v
     return self
@@ -61,6 +67,7 @@ static func from_dict(data) -> Gs2StaminaRecoverStaminaByUserIdRequest:
     ret.stamina_name = null if data.get("staminaName") == null else str(data.get("staminaName"))
     ret.user_id = null if data.get("userId") == null else str(data.get("userId"))
     ret.recover_value = null if data.get("recoverValue") == null else int(data.get("recoverValue"))
+    ret.ignore_buff = null if data.get("ignoreBuff") == null else bool(data.get("ignoreBuff"))
     ret.time_offset_token = null if data.get("timeOffsetToken") == null else str(data.get("timeOffsetToken"))
     return ret
 
@@ -71,5 +78,6 @@ func to_dict() -> Dictionary:
     ret["staminaName"] = stamina_name
     ret["userId"] = user_id
     ret["recoverValue"] = recover_value
+    ret["ignoreBuff"] = ignore_buff
     ret["timeOffsetToken"] = time_offset_token
     return ret

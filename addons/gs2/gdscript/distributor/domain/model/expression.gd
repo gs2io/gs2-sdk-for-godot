@@ -18,6 +18,7 @@ var _gs2: Gs2DomainCore
 var _client: Gs2DistributorRestClient
 var namespace_name: Variant = null
 var expression_result: Variant = null
+var revert_acquire_actions: Variant = null
 
 
 func _init(

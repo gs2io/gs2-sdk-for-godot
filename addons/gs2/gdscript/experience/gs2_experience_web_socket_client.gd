@@ -321,6 +321,8 @@ func add_experience_by_user_id(request: Gs2ExperienceAddExperienceByUserIdReques
         body["experienceValue"] = request.experience_value
     if request.truncate_experience_when_rank_up != null:
         body["truncateExperienceWhenRankUp"] = request.truncate_experience_when_rank_up
+    if request.ignore_buff != null:
+        body["ignoreBuff"] = request.ignore_buff
     if request.time_offset_token != null:
         body["timeOffsetToken"] = request.time_offset_token
     if request.context_stack != null:
@@ -333,58 +335,6 @@ func add_experience_by_user_id(request: Gs2ExperienceAddExperienceByUserIdReques
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2ExperienceAddExperienceByUserIdResult.from_dict(response.body), null)
-
-
-func sub_experience(request: Gs2ExperienceSubExperienceRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.access_token != null:
-        body["accessToken"] = request.access_token
-    if request.experience_name != null:
-        body["experienceName"] = request.experience_name
-    if request.property_id != null:
-        body["propertyId"] = request.property_id
-    if request.experience_value != null:
-        body["experienceValue"] = request.experience_value
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.access_token != null:
-        body["xGs2AccessToken"] = request.access_token
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("experience", "status", "subExperience", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2ExperienceSubExperienceResult.from_dict(response.body), null)
-
-
-func sub_experience_by_user_id(request: Gs2ExperienceSubExperienceByUserIdRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.user_id != null:
-        body["userId"] = request.user_id
-    if request.experience_name != null:
-        body["experienceName"] = request.experience_name
-    if request.property_id != null:
-        body["propertyId"] = request.property_id
-    if request.experience_value != null:
-        body["experienceValue"] = request.experience_value
-    if request.time_offset_token != null:
-        body["timeOffsetToken"] = request.time_offset_token
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("experience", "status", "subExperienceByUserId", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2ExperienceSubExperienceByUserIdResult.from_dict(response.body), null)
 
 
 func set_experience_by_user_id(request: Gs2ExperienceSetExperienceByUserIdRequest) -> Gs2AsyncResult:
@@ -437,58 +387,6 @@ func add_rank_cap_by_user_id(request: Gs2ExperienceAddRankCapByUserIdRequest) ->
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2ExperienceAddRankCapByUserIdResult.from_dict(response.body), null)
-
-
-func sub_rank_cap(request: Gs2ExperienceSubRankCapRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.access_token != null:
-        body["accessToken"] = request.access_token
-    if request.experience_name != null:
-        body["experienceName"] = request.experience_name
-    if request.property_id != null:
-        body["propertyId"] = request.property_id
-    if request.rank_cap_value != null:
-        body["rankCapValue"] = request.rank_cap_value
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.access_token != null:
-        body["xGs2AccessToken"] = request.access_token
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("experience", "status", "subRankCap", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2ExperienceSubRankCapResult.from_dict(response.body), null)
-
-
-func sub_rank_cap_by_user_id(request: Gs2ExperienceSubRankCapByUserIdRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.user_id != null:
-        body["userId"] = request.user_id
-    if request.experience_name != null:
-        body["experienceName"] = request.experience_name
-    if request.property_id != null:
-        body["propertyId"] = request.property_id
-    if request.rank_cap_value != null:
-        body["rankCapValue"] = request.rank_cap_value
-    if request.time_offset_token != null:
-        body["timeOffsetToken"] = request.time_offset_token
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("experience", "status", "subRankCapByUserId", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2ExperienceSubRankCapByUserIdResult.from_dict(response.body), null)
 
 
 func set_rank_cap_by_user_id(request: Gs2ExperienceSetRankCapByUserIdRequest) -> Gs2AsyncResult:

@@ -22,6 +22,7 @@ var inventory_name: Variant = null
 var item_name: Variant = null
 var body: Variant = null
 var signature: Variant = null
+var revert_acquire_actions: Variant = null
 
 
 func _init(

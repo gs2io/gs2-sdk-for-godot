@@ -34,6 +34,8 @@ static func acquire_action_to_request(action: Gs2AcquireAction):
         return Gs2ExchangeIncrementalExchangeByUserIdRequest.from_dict(JSON.parse_string(action.request))
     if action.action == "Gs2Exchange:CreateAwaitByUserId":
         return Gs2ExchangeCreateAwaitByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2Exchange:RestoreAwaitByUserId":
+        return Gs2ExchangeRestoreAwaitByUserIdRequest.from_dict(JSON.parse_string(action.request))
     if action.action == "Gs2Exchange:AcquireForceByUserId":
         return Gs2ExchangeAcquireForceByUserIdRequest.from_dict(JSON.parse_string(action.request))
     if action.action == "Gs2Exchange:SkipByUserId":

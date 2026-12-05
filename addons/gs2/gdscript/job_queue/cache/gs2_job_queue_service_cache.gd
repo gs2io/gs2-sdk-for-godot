@@ -223,6 +223,15 @@ static func put_cache(
             Gs2JobQueueRunByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "restoreJobByUserId":
+        Gs2JobQueueRestoreJobByUserIdMethodCache.put_cache(
+            Gs2JobQueueRestoreJobByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2JobQueueRestoreJobByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "deleteJob":
         Gs2JobQueueDeleteJobMethodCache.put_cache(
             Gs2JobQueueDeleteJobResult.from_dict(_parse(result_payload)),

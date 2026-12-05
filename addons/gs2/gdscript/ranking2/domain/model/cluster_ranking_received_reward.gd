@@ -21,6 +21,7 @@ var ranking_name: Variant = null
 var cluster_name: Variant = null
 var season: Variant = null
 var user_id: Variant = null
+var revert_acquire_actions: Variant = null
 var acquire_actions: Variant = null
 
 

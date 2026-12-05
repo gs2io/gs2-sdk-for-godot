@@ -19,6 +19,7 @@ var status_id = null
 var user_id = null
 var property_id = null
 var released_node_names = []
+var revert_acquire_actions = []
 
 
 func with_status_id(v) -> Gs2SkillTreeEzStatus:
@@ -41,12 +42,18 @@ func with_released_node_names(v) -> Gs2SkillTreeEzStatus:
     return self
 
 
+func with_revert_acquire_actions(v) -> Gs2SkillTreeEzStatus:
+    revert_acquire_actions = v
+    return self
+
+
 func to_model() -> Gs2SkillTreeStatus:
     var ret = Gs2SkillTreeStatus.new()
     ret.status_id = status_id
     ret.user_id = user_id
     ret.property_id = property_id
     ret.released_node_names = null if released_node_names == null else released_node_names.map(func(v): return v)
+    ret.revert_acquire_actions = null if revert_acquire_actions == null else revert_acquire_actions.map(func(v): return null if v == null else v.to_model())
     return ret
 
 
@@ -56,4 +63,5 @@ static func from_model(model) -> Gs2SkillTreeEzStatus:
     ret.user_id = model.user_id
     ret.property_id = model.property_id
     ret.released_node_names = [] if model.released_node_names == null else model.released_node_names.map(func(v): return v)
+    ret.revert_acquire_actions = [] if model.revert_acquire_actions == null else model.revert_acquire_actions.map(func(v): return Gs2EzAcquireAction.from_model(v))
     return ret

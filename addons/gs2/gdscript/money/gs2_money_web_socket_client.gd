@@ -313,6 +313,8 @@ func deposit_by_user_id(request: Gs2MoneyDepositByUserIdRequest) -> Gs2AsyncResu
         body["price"] = request.price
     if request.count != null:
         body["count"] = request.count
+    if request.ignore_buff != null:
+        body["ignoreBuff"] = request.ignore_buff
     if request.time_offset_token != null:
         body["timeOffsetToken"] = request.time_offset_token
     if request.context_stack != null:
@@ -325,58 +327,6 @@ func deposit_by_user_id(request: Gs2MoneyDepositByUserIdRequest) -> Gs2AsyncResu
     if response.error != null:
         return Gs2AsyncResult.new(null, Gs2MoneyErrorResolver.resolve("DepositByUserId", response.error))
     return Gs2AsyncResult.new(Gs2MoneyDepositByUserIdResult.from_dict(response.body), null)
-
-
-func withdraw(request: Gs2MoneyWithdrawRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.access_token != null:
-        body["accessToken"] = request.access_token
-    if request.slot != null:
-        body["slot"] = request.slot
-    if request.count != null:
-        body["count"] = request.count
-    if request.paid_only != null:
-        body["paidOnly"] = request.paid_only
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.access_token != null:
-        body["xGs2AccessToken"] = request.access_token
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("money", "wallet", "withdraw", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, Gs2MoneyErrorResolver.resolve("Withdraw", response.error))
-    return Gs2AsyncResult.new(Gs2MoneyWithdrawResult.from_dict(response.body), null)
-
-
-func withdraw_by_user_id(request: Gs2MoneyWithdrawByUserIdRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.user_id != null:
-        body["userId"] = request.user_id
-    if request.slot != null:
-        body["slot"] = request.slot
-    if request.count != null:
-        body["count"] = request.count
-    if request.paid_only != null:
-        body["paidOnly"] = request.paid_only
-    if request.time_offset_token != null:
-        body["timeOffsetToken"] = request.time_offset_token
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("money", "wallet", "withdrawByUserId", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, Gs2MoneyErrorResolver.resolve("WithdrawByUserId", response.error))
-    return Gs2AsyncResult.new(Gs2MoneyWithdrawByUserIdResult.from_dict(response.body), null)
 
 
 func deposit_by_stamp_sheet(request: Gs2MoneyDepositByStampSheetRequest) -> Gs2AsyncResult:
@@ -413,30 +363,6 @@ func get_by_user_id_and_transaction_id(request: Gs2MoneyGetByUserIdAndTransactio
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2MoneyGetByUserIdAndTransactionIdResult.from_dict(response.body), null)
-
-
-func record_receipt(request: Gs2MoneyRecordReceiptRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.user_id != null:
-        body["userId"] = request.user_id
-    if request.contents_id != null:
-        body["contentsId"] = request.contents_id
-    if request.receipt != null:
-        body["receipt"] = request.receipt
-    if request.time_offset_token != null:
-        body["timeOffsetToken"] = request.time_offset_token
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("money", "receipt", "recordReceipt", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, Gs2MoneyErrorResolver.resolve("RecordReceipt", response.error))
-    return Gs2AsyncResult.new(Gs2MoneyRecordReceiptResult.from_dict(response.body), null)
 
 
 func revert_record_receipt(request: Gs2MoneyRevertRecordReceiptRequest) -> Gs2AsyncResult:

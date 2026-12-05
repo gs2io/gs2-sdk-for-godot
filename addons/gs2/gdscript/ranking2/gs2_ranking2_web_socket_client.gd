@@ -409,54 +409,6 @@ func verify_global_ranking_score_by_user_id(request: Gs2Ranking2VerifyGlobalRank
     return Gs2AsyncResult.new(Gs2Ranking2VerifyGlobalRankingScoreByUserIdResult.from_dict(response.body), null)
 
 
-func create_global_ranking_received_reward(request: Gs2Ranking2CreateGlobalRankingReceivedRewardRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.ranking_name != null:
-        body["rankingName"] = request.ranking_name
-    if request.access_token != null:
-        body["accessToken"] = request.access_token
-    if request.season != null:
-        body["season"] = request.season
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.access_token != null:
-        body["xGs2AccessToken"] = request.access_token
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("ranking2", "globalRankingReceivedReward", "createGlobalRankingReceivedReward", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2Ranking2CreateGlobalRankingReceivedRewardResult.from_dict(response.body), null)
-
-
-func create_global_ranking_received_reward_by_user_id(request: Gs2Ranking2CreateGlobalRankingReceivedRewardByUserIdRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.ranking_name != null:
-        body["rankingName"] = request.ranking_name
-    if request.user_id != null:
-        body["userId"] = request.user_id
-    if request.season != null:
-        body["season"] = request.season
-    if request.time_offset_token != null:
-        body["timeOffsetToken"] = request.time_offset_token
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("ranking2", "globalRankingReceivedReward", "createGlobalRankingReceivedRewardByUserId", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2Ranking2CreateGlobalRankingReceivedRewardByUserIdResult.from_dict(response.body), null)
-
-
 func get_global_ranking_received_reward(request: Gs2Ranking2GetGlobalRankingReceivedRewardRequest) -> Gs2AsyncResult:
     var body = {}
     if request.namespace_name != null:
@@ -523,6 +475,22 @@ func delete_global_ranking_received_reward_by_user_id(request: Gs2Ranking2Delete
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2Ranking2DeleteGlobalRankingReceivedRewardByUserIdResult.from_dict(response.body), null)
+
+
+func delete_global_ranking_received_reward_by_stamp_sheet(request: Gs2Ranking2DeleteGlobalRankingReceivedRewardByStampSheetRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.stamp_sheet != null:
+        body["stampSheet"] = request.stamp_sheet
+    if request.key_id != null:
+        body["keyId"] = request.key_id
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("ranking2", "globalRankingReceivedReward", "deleteGlobalRankingReceivedRewardByStampSheet", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2Ranking2DeleteGlobalRankingReceivedRewardByStampSheetResult.from_dict(response.body), null)
 
 
 func get_global_ranking(request: Gs2Ranking2GetGlobalRankingRequest) -> Gs2AsyncResult:
@@ -763,58 +731,6 @@ func verify_cluster_ranking_score_by_user_id(request: Gs2Ranking2VerifyClusterRa
     return Gs2AsyncResult.new(Gs2Ranking2VerifyClusterRankingScoreByUserIdResult.from_dict(response.body), null)
 
 
-func create_cluster_ranking_received_reward(request: Gs2Ranking2CreateClusterRankingReceivedRewardRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.ranking_name != null:
-        body["rankingName"] = request.ranking_name
-    if request.cluster_name != null:
-        body["clusterName"] = request.cluster_name
-    if request.access_token != null:
-        body["accessToken"] = request.access_token
-    if request.season != null:
-        body["season"] = request.season
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.access_token != null:
-        body["xGs2AccessToken"] = request.access_token
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("ranking2", "clusterRankingReceivedReward", "createClusterRankingReceivedReward", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2Ranking2CreateClusterRankingReceivedRewardResult.from_dict(response.body), null)
-
-
-func create_cluster_ranking_received_reward_by_user_id(request: Gs2Ranking2CreateClusterRankingReceivedRewardByUserIdRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.ranking_name != null:
-        body["rankingName"] = request.ranking_name
-    if request.cluster_name != null:
-        body["clusterName"] = request.cluster_name
-    if request.user_id != null:
-        body["userId"] = request.user_id
-    if request.season != null:
-        body["season"] = request.season
-    if request.time_offset_token != null:
-        body["timeOffsetToken"] = request.time_offset_token
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("ranking2", "clusterRankingReceivedReward", "createClusterRankingReceivedRewardByUserId", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2Ranking2CreateClusterRankingReceivedRewardByUserIdResult.from_dict(response.body), null)
-
-
 func get_cluster_ranking_received_reward(request: Gs2Ranking2GetClusterRankingReceivedRewardRequest) -> Gs2AsyncResult:
     var body = {}
     if request.namespace_name != null:
@@ -887,6 +803,22 @@ func delete_cluster_ranking_received_reward_by_user_id(request: Gs2Ranking2Delet
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2Ranking2DeleteClusterRankingReceivedRewardByUserIdResult.from_dict(response.body), null)
+
+
+func delete_cluster_ranking_received_reward_by_stamp_sheet(request: Gs2Ranking2DeleteClusterRankingReceivedRewardByStampSheetRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.stamp_sheet != null:
+        body["stampSheet"] = request.stamp_sheet
+    if request.key_id != null:
+        body["keyId"] = request.key_id
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("ranking2", "clusterRankingReceivedReward", "deleteClusterRankingReceivedRewardByStampSheet", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2Ranking2DeleteClusterRankingReceivedRewardByStampSheetResult.from_dict(response.body), null)
 
 
 func get_cluster_ranking(request: Gs2Ranking2GetClusterRankingRequest) -> Gs2AsyncResult:

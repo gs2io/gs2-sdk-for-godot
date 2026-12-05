@@ -53,4 +53,13 @@ static func execute(
             access_token,
             request
         )
+    if Gs2EnhanceRestoreProgressByUserIdSpeculativeExecutor.action() == acquire_action.action:
+        var request = Gs2EnhanceRestoreProgressByUserIdRequest.from_dict(JSON.parse_string(acquire_action.request))
+        if rate_value != 1:
+            request = Gs2EnhanceProgressRestoreProgressByUserIdExecutable.rate(request, rate_value)
+        return await Gs2EnhanceRestoreProgressByUserIdSpeculativeExecutor.execute(
+            gs2,
+            access_token,
+            request
+        )
     return Gs2AsyncResult.new(null, null)

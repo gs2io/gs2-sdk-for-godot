@@ -19,6 +19,7 @@ var _client: Gs2ExperienceRestClient
 var namespace_name: Variant = null
 var user_id: Variant = null
 var experience_name: Variant = null
+var revert_acquire_actions: Variant = null
 
 
 func _init(

@@ -21,6 +21,7 @@ var user_id = null
 var item_name = null
 var consume_count = null
 var item_set_name = null
+var ignore_buff = null
 var time_offset_token = null
 var duplication_avoider = null
 
@@ -55,6 +56,11 @@ func with_item_set_name(v) -> Gs2InventoryConsumeItemSetByUserIdRequest:
     return self
 
 
+func with_ignore_buff(v) -> Gs2InventoryConsumeItemSetByUserIdRequest:
+    ignore_buff = v
+    return self
+
+
 func with_time_offset_token(v) -> Gs2InventoryConsumeItemSetByUserIdRequest:
     time_offset_token = v
     return self
@@ -75,6 +81,7 @@ static func from_dict(data) -> Gs2InventoryConsumeItemSetByUserIdRequest:
     ret.item_name = null if data.get("itemName") == null else str(data.get("itemName"))
     ret.consume_count = null if data.get("consumeCount") == null else int(data.get("consumeCount"))
     ret.item_set_name = null if data.get("itemSetName") == null else str(data.get("itemSetName"))
+    ret.ignore_buff = null if data.get("ignoreBuff") == null else bool(data.get("ignoreBuff"))
     ret.time_offset_token = null if data.get("timeOffsetToken") == null else str(data.get("timeOffsetToken"))
     return ret
 
@@ -87,5 +94,6 @@ func to_dict() -> Dictionary:
     ret["itemName"] = item_name
     ret["consumeCount"] = consume_count
     ret["itemSetName"] = item_set_name
+    ret["ignoreBuff"] = ignore_buff
     ret["timeOffsetToken"] = time_offset_token
     return ret

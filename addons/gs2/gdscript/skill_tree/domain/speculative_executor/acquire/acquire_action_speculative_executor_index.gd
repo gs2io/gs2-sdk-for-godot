@@ -35,4 +35,13 @@ static func execute(
             access_token,
             request
         )
+    if Gs2SkillTreeRestoreStatusByUserIdSpeculativeExecutor.action() == acquire_action.action:
+        var request = Gs2SkillTreeRestoreStatusByUserIdRequest.from_dict(JSON.parse_string(acquire_action.request))
+        if rate_value != 1:
+            request = Gs2SkillTreeStatusRestoreStatusByUserIdExecutable.rate(request, rate_value)
+        return await Gs2SkillTreeRestoreStatusByUserIdSpeculativeExecutor.execute(
+            gs2,
+            access_token,
+            request
+        )
     return Gs2AsyncResult.new(null, null)

@@ -18,6 +18,7 @@ extends RefCounted
 var item = null
 var experience_namespace_name = null
 var experience_status = null
+var revert_acquire_actions = null
 var metadata = null
 
 
@@ -36,6 +37,11 @@ func with_experience_status(v) -> Gs2GradeSubGradeByUserIdResult:
     return self
 
 
+func with_revert_acquire_actions(v) -> Gs2GradeSubGradeByUserIdResult:
+    revert_acquire_actions = v
+    return self
+
+
 func with_metadata(v) -> Gs2GradeSubGradeByUserIdResult:
     metadata = v
     return self
@@ -48,6 +54,7 @@ static func from_dict(data) -> Gs2GradeSubGradeByUserIdResult:
     ret.item = null if data.get("item") == null else Gs2GradeStatus.from_dict(data.get("item"))
     ret.experience_namespace_name = null if data.get("experienceNamespaceName") == null else str(data.get("experienceNamespaceName"))
     ret.experience_status = null if data.get("experienceStatus") == null else Gs2ExperienceStatus.from_dict(data.get("experienceStatus"))
+    ret.revert_acquire_actions = null if data.get("revertAcquireActions") == null else data.get("revertAcquireActions").map(func(v): return Gs2AcquireAction.from_dict(v))
     ret.metadata = null if data.get("metadata") == null else Gs2ResultMetadata.from_dict(data.get("metadata"))
     return ret
 
@@ -57,5 +64,6 @@ func to_dict() -> Dictionary:
     ret["item"] = null if item == null else item.to_dict()
     ret["experienceNamespaceName"] = experience_namespace_name
     ret["experienceStatus"] = null if experience_status == null else experience_status.to_dict()
+    ret["revertAcquireActions"] = null if revert_acquire_actions == null else revert_acquire_actions.map(func(v): return null if v == null else v.to_dict())
     ret["metadata"] = null if metadata == null else metadata.to_dict()
     return ret

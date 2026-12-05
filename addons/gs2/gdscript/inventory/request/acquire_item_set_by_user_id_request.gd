@@ -23,6 +23,7 @@ var acquire_count = null
 var expires_at = null
 var create_new_item_set = null
 var item_set_name = null
+var ignore_buff = null
 var time_offset_token = null
 var duplication_avoider = null
 
@@ -67,6 +68,11 @@ func with_item_set_name(v) -> Gs2InventoryAcquireItemSetByUserIdRequest:
     return self
 
 
+func with_ignore_buff(v) -> Gs2InventoryAcquireItemSetByUserIdRequest:
+    ignore_buff = v
+    return self
+
+
 func with_time_offset_token(v) -> Gs2InventoryAcquireItemSetByUserIdRequest:
     time_offset_token = v
     return self
@@ -89,6 +95,7 @@ static func from_dict(data) -> Gs2InventoryAcquireItemSetByUserIdRequest:
     ret.expires_at = null if data.get("expiresAt") == null else int(data.get("expiresAt"))
     ret.create_new_item_set = null if data.get("createNewItemSet") == null else bool(data.get("createNewItemSet"))
     ret.item_set_name = null if data.get("itemSetName") == null else str(data.get("itemSetName"))
+    ret.ignore_buff = null if data.get("ignoreBuff") == null else bool(data.get("ignoreBuff"))
     ret.time_offset_token = null if data.get("timeOffsetToken") == null else str(data.get("timeOffsetToken"))
     return ret
 
@@ -103,5 +110,6 @@ func to_dict() -> Dictionary:
     ret["expiresAt"] = expires_at
     ret["createNewItemSet"] = create_new_item_set
     ret["itemSetName"] = item_set_name
+    ret["ignoreBuff"] = ignore_buff
     ret["timeOffsetToken"] = time_offset_token
     return ret

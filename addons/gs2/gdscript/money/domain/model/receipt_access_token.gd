@@ -22,6 +22,7 @@ var user_id: Variant:
     get:
         return null if access_token == null else access_token.user_id
 var transaction_id: Variant = null
+var revert_acquire_actions: Variant = null
 
 
 func _init(

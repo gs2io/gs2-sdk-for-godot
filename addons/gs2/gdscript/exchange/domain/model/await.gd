@@ -19,6 +19,7 @@ var _client: Gs2ExchangeRestClient
 var namespace_name: Variant = null
 var user_id: Variant = null
 var await_name: Variant = null
+var revert_acquire_actions: Variant = null
 
 
 func _init(
@@ -67,6 +68,41 @@ func acquire(
         null,
         request,
         func(): return await _client.acquire_by_user_id(request)
+    )
+    if async_result.error != null:
+        return async_result
+    var result = async_result.result
+    var transaction = Gs2TransactionDomainFactory.to_transaction_by_user_id(
+        _gs2,
+        user_id,
+        false if result.auto_run_stamp_sheet == null else result.auto_run_stamp_sheet,
+        result.transaction_id,
+        result.stamp_sheet,
+        result.stamp_sheet_encryption_key_id,
+        result.atomic_commit,
+        result.transaction_result,
+        result.metadata
+    )
+    if result.stamp_sheet != null:
+        var wait_result = await transaction.wait(true)
+        if wait_result.error != null:
+            return wait_result
+    return Gs2AsyncResult.new(transaction, null)
+
+
+func cancel(
+    request: Gs2ExchangeCancelAwaitByUserIdRequest
+) -> Gs2AsyncResult:
+    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
+    request = request.with_namespace_name(namespace_name)
+    request = request.with_user_id(user_id)
+    request = request.with_await_name(await_name)
+    var async_result = await Gs2ExchangeCancelAwaitByUserIdMethodCache.invoke(
+        _gs2.cache,
+        user_id,
+        null,
+        request,
+        func(): return await _client.cancel_await_by_user_id(request)
     )
     if async_result.error != null:
         return async_result

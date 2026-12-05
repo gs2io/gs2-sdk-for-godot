@@ -424,6 +424,8 @@ func deposit_by_user_id(request: Gs2MoneyDepositByUserIdRequest) -> Gs2AsyncResu
         body["price"] = request.price
     if request.count != null:
         body["count"] = request.count
+    if request.ignore_buff != null:
+        body["ignoreBuff"] = request.ignore_buff
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:
@@ -477,6 +479,8 @@ func withdraw_by_user_id(request: Gs2MoneyWithdrawByUserIdRequest) -> Gs2AsyncRe
         body["count"] = request.count
     if request.paid_only != null:
         body["paidOnly"] = request.paid_only
+    if request.ignore_buff != null:
+        body["ignoreBuff"] = request.ignore_buff
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:

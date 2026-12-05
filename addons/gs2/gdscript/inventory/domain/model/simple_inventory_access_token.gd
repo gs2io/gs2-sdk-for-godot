@@ -22,6 +22,7 @@ var user_id: Variant:
     get:
         return null if access_token == null else access_token.user_id
 var inventory_name: Variant = null
+var revert_acquire_actions: Variant = null
 var next_page_token: Variant = null
 
 
@@ -65,6 +66,7 @@ func consume_simple_items(
                 inventory_name,
                 (null if v == null else v.item_name)
             ))
+    self.revert_acquire_actions = null if result == null else result.revert_acquire_actions
     return Gs2AsyncResult.new(domain, null)
 
 

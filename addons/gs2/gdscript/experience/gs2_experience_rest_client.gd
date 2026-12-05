@@ -843,6 +843,8 @@ func add_experience_by_user_id(request: Gs2ExperienceAddExperienceByUserIdReques
         body["experienceValue"] = request.experience_value
     if request.truncate_experience_when_rank_up != null:
         body["truncateExperienceWhenRankUp"] = request.truncate_experience_when_rank_up
+    if request.ignore_buff != null:
+        body["ignoreBuff"] = request.ignore_buff
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:
@@ -894,6 +896,8 @@ func sub_experience_by_user_id(request: Gs2ExperienceSubExperienceByUserIdReques
         body["contextStack"] = request.context_stack
     if request.experience_value != null:
         body["experienceValue"] = request.experience_value
+    if request.ignore_buff != null:
+        body["ignoreBuff"] = request.ignore_buff
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:

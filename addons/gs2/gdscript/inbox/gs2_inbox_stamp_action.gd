@@ -32,5 +32,9 @@ static func verify_action_to_request(action: Gs2VerifyAction):
 static func acquire_action_to_request(action: Gs2AcquireAction):
     if action.action == "Gs2Inbox:SendMessageByUserId":
         return Gs2InboxSendMessageByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2Inbox:CloseMessageByUserId":
+        return Gs2InboxCloseMessageByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2Inbox:RestoreMessageByUserId":
+        return Gs2InboxRestoreMessageByUserIdRequest.from_dict(JSON.parse_string(action.request))
     push_error("unknown action %s" % str(action.action))
     return null

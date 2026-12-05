@@ -21,6 +21,7 @@ var user_id: Variant = null
 var grade_name: Variant = null
 var property_id: Variant = null
 var experience_namespace_name: Variant = null
+var revert_acquire_actions: Variant = null
 
 
 func _init(

@@ -235,6 +235,9 @@ func namespace_(
 static var mark_release_by_user_id_complete_callbacks: Array = []
 
 
+static var restore_status_by_user_id_complete_callbacks: Array = []
+
+
 func update_cache_from_stamp_sheet(
     transaction_id,
     time_offset,
@@ -256,10 +259,24 @@ func update_cache_from_stamp_sheet(
             if callback is Callable and callback.is_valid():
                 callback.call(transaction_id, request_model, result_model)
         return
+    if method == "RestoreStatusByUserId":
+        var request_model = Gs2SkillTreeRestoreStatusByUserIdRequest.from_dict(JSON.parse_string(request))
+        var result_model = Gs2SkillTreeRestoreStatusByUserIdResult.from_dict(JSON.parse_string(result))
+        Gs2SkillTreeRestoreStatusByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in restore_status_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(transaction_id, request_model, result_model)
+        return
     pass
 
 
-static var mark_restrain_by_user_id_complete_callbacks: Array = []
+static var mark_reset_by_user_id_complete_callbacks: Array = []
 
 
 func update_cache_from_stamp_task(
@@ -269,17 +286,17 @@ func update_cache_from_stamp_task(
     request,
     result
 ) -> void:
-    if method == "MarkRestrainByUserId":
-        var request_model = Gs2SkillTreeMarkRestrainByUserIdRequest.from_dict(JSON.parse_string(request))
-        var result_model = Gs2SkillTreeMarkRestrainByUserIdResult.from_dict(JSON.parse_string(result))
-        Gs2SkillTreeMarkRestrainByUserIdMethodCache.put_cache(
+    if method == "MarkResetByUserId":
+        var request_model = Gs2SkillTreeMarkResetByUserIdRequest.from_dict(JSON.parse_string(request))
+        var result_model = Gs2SkillTreeMarkResetByUserIdResult.from_dict(JSON.parse_string(result))
+        Gs2SkillTreeMarkResetByUserIdMethodCache.put_cache(
             result_model,
             _gs2.cache,
             request_model.user_id,
             time_offset,
             request_model
         )
-        for callback in mark_restrain_by_user_id_complete_callbacks:
+        for callback in mark_reset_by_user_id_complete_callbacks:
             if callback is Callable and callback.is_valid():
                 callback.call(task_id, request_model, result_model)
         return
@@ -316,6 +333,20 @@ func update_cache_from_job_result(
             request_model
         )
         for callback in mark_release_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(job.job_id, request_model, result_model)
+        return
+    if method == "restore_status_by_user_id":
+        var request_model = Gs2SkillTreeRestoreStatusByUserIdRequest.from_dict(JSON.parse_string(job.args))
+        var result_model = Gs2SkillTreeRestoreStatusByUserIdResult.from_dict(JSON.parse_string(result.result))
+        Gs2SkillTreeRestoreStatusByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in restore_status_by_user_id_complete_callbacks:
             if callback is Callable and callback.is_valid():
                 callback.call(job.job_id, request_model, result_model)
         return

@@ -42,5 +42,9 @@ static func verify_action_to_request(action: Gs2VerifyAction):
 
 
 static func acquire_action_to_request(action: Gs2AcquireAction):
+    if action.action == "Gs2Ranking2:DeleteGlobalRankingReceivedRewardByUserId":
+        return Gs2Ranking2DeleteGlobalRankingReceivedRewardByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2Ranking2:DeleteClusterRankingReceivedRewardByUserId":
+        return Gs2Ranking2DeleteClusterRankingReceivedRewardByUserIdRequest.from_dict(JSON.parse_string(action.request))
     push_error("unknown action %s" % str(action.action))
     return null

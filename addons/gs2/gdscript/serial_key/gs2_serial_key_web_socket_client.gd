@@ -371,50 +371,6 @@ func verify_code_by_user_id(request: Gs2SerialKeyVerifyCodeByUserIdRequest) -> G
     return Gs2AsyncResult.new(Gs2SerialKeyVerifyCodeByUserIdResult.from_dict(response.body), null)
 
 
-func use(request: Gs2SerialKeyUseRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.access_token != null:
-        body["accessToken"] = request.access_token
-    if request.code != null:
-        body["code"] = request.code
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.access_token != null:
-        body["xGs2AccessToken"] = request.access_token
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("serialKey", "serialKey", "use", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, Gs2SerialKeyErrorResolver.resolve("Use", response.error))
-    return Gs2AsyncResult.new(Gs2SerialKeyUseResult.from_dict(response.body), null)
-
-
-func use_by_user_id(request: Gs2SerialKeyUseByUserIdRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.user_id != null:
-        body["userId"] = request.user_id
-    if request.code != null:
-        body["code"] = request.code
-    if request.time_offset_token != null:
-        body["timeOffsetToken"] = request.time_offset_token
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("serialKey", "serialKey", "useByUserId", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, Gs2SerialKeyErrorResolver.resolve("UseByUserId", response.error))
-    return Gs2AsyncResult.new(Gs2SerialKeyUseByUserIdResult.from_dict(response.body), null)
-
-
 func revert_use_by_user_id(request: Gs2SerialKeyRevertUseByUserIdRequest) -> Gs2AsyncResult:
     var body = {}
     if request.namespace_name != null:

@@ -396,6 +396,10 @@ func create_rate_model_master(request: Gs2ExchangeCreateRateModelMasterRequest) 
         body["lockTime"] = request.lock_time
     if request.acquire_actions != null:
         body["acquireActions"] = request.acquire_actions.map(func(v): return null if v == null else v.to_dict())
+    if request.cancel_mode != null:
+        body["cancelMode"] = request.cancel_mode
+    if request.cancel_acquire_actions != null:
+        body["cancelAcquireActions"] = request.cancel_acquire_actions.map(func(v): return null if v == null else v.to_dict())
     if request.verify_actions != null:
         body["verifyActions"] = request.verify_actions.map(func(v): return null if v == null else v.to_dict())
     if request.consume_actions != null:
@@ -446,6 +450,10 @@ func update_rate_model_master(request: Gs2ExchangeUpdateRateModelMasterRequest) 
         body["lockTime"] = request.lock_time
     if request.acquire_actions != null:
         body["acquireActions"] = request.acquire_actions.map(func(v): return null if v == null else v.to_dict())
+    if request.cancel_mode != null:
+        body["cancelMode"] = request.cancel_mode
+    if request.cancel_acquire_actions != null:
+        body["cancelAcquireActions"] = request.cancel_acquire_actions.map(func(v): return null if v == null else v.to_dict())
     if request.verify_actions != null:
         body["verifyActions"] = request.verify_actions.map(func(v): return null if v == null else v.to_dict())
     if request.consume_actions != null:
@@ -914,6 +922,8 @@ func create_await_by_user_id(request: Gs2ExchangeCreateAwaitByUserIdRequest) -> 
         body["count"] = request.count
     if request.config != null:
         body["config"] = request.config.map(func(v): return null if v == null else v.to_dict())
+    if request.revert_acquire_actions != null:
+        body["revertAcquireActions"] = request.revert_acquire_actions.map(func(v): return null if v == null else v.to_dict())
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:
@@ -1069,6 +1079,55 @@ func acquire_by_user_id(request: Gs2ExchangeAcquireByUserIdRequest) -> Gs2AsyncR
     return Gs2AsyncResult.new(Gs2ExchangeAcquireByUserIdResult.from_dict(response.body), null)
 
 
+func cancel_await(request: Gs2ExchangeCancelAwaitRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "exchange").replace("{region}", session.region) + "/{namespaceName}/user/me/exchange/await/{awaitName}/cancel"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{awaitName}", "null" if (request.await_name == null or str(request.await_name) == "") else str(request.await_name))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.config != null:
+        body["config"] = request.config.map(func(v): return null if v == null else v.to_dict())
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.access_token != null:
+        headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2ExchangeCancelAwaitResult.from_dict(response.body), null)
+
+
+func cancel_await_by_user_id(request: Gs2ExchangeCancelAwaitByUserIdRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "exchange").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/exchange/await/{awaitName}/cancel"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    url = url.replace("{awaitName}", "null" if (request.await_name == null or str(request.await_name) == "") else str(request.await_name))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.config != null:
+        body["config"] = request.config.map(func(v): return null if v == null else v.to_dict())
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2ExchangeCancelAwaitByUserIdResult.from_dict(response.body), null)
+
+
 func acquire_force_by_user_id(request: Gs2ExchangeAcquireForceByUserIdRequest) -> Gs2AsyncResult:
     var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "exchange").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/exchange/await/{awaitName}/force"
     url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
@@ -1121,6 +1180,30 @@ func skip_by_user_id(request: Gs2ExchangeSkipByUserIdRequest) -> Gs2AsyncResult:
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2ExchangeSkipByUserIdResult.from_dict(response.body), null)
+
+
+func restore_await_by_user_id(request: Gs2ExchangeRestoreAwaitByUserIdRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "exchange").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/exchange/await/restore"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.exchange_await != null:
+        body["exchangeAwait"] = request.exchange_await.to_dict()
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2ExchangeRestoreAwaitByUserIdResult.from_dict(response.body), null)
 
 
 func delete_await(request: Gs2ExchangeDeleteAwaitRequest) -> Gs2AsyncResult:
@@ -1186,6 +1269,26 @@ func create_await_by_stamp_sheet(request: Gs2ExchangeCreateAwaitByStampSheetRequ
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2ExchangeCreateAwaitByStampSheetResult.from_dict(response.body), null)
+
+
+func restore_await_by_stamp_sheet(request: Gs2ExchangeRestoreAwaitByStampSheetRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "exchange").replace("{region}", session.region) + "/stamp/await/restore"
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.stamp_sheet != null:
+        body["stampSheet"] = request.stamp_sheet
+    if request.key_id != null:
+        body["keyId"] = request.key_id
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2ExchangeRestoreAwaitByStampSheetResult.from_dict(response.body), null)
 
 
 func acquire_force_by_stamp_sheet(request: Gs2ExchangeAcquireForceByStampSheetRequest) -> Gs2AsyncResult:

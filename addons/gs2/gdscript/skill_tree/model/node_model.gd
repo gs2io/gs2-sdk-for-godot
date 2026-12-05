@@ -20,8 +20,6 @@ var name = null
 var metadata = null
 var release_verify_actions = null
 var release_consume_actions = null
-var return_acquire_actions = null
-var restrain_return_rate = null
 var premise_node_names = null
 
 
@@ -47,16 +45,6 @@ func with_release_verify_actions(v) -> Gs2SkillTreeNodeModel:
 
 func with_release_consume_actions(v) -> Gs2SkillTreeNodeModel:
     release_consume_actions = v
-    return self
-
-
-func with_return_acquire_actions(v) -> Gs2SkillTreeNodeModel:
-    return_acquire_actions = v
-    return self
-
-
-func with_restrain_return_rate(v) -> Gs2SkillTreeNodeModel:
-    restrain_return_rate = v
     return self
 
 
@@ -118,8 +106,6 @@ static func from_dict(data) -> Gs2SkillTreeNodeModel:
     ret.metadata = null if data.get("metadata") == null else str(data.get("metadata"))
     ret.release_verify_actions = null if data.get("releaseVerifyActions") == null else data.get("releaseVerifyActions").map(func(v): return Gs2VerifyAction.from_dict(v))
     ret.release_consume_actions = null if data.get("releaseConsumeActions") == null else data.get("releaseConsumeActions").map(func(v): return Gs2ConsumeAction.from_dict(v))
-    ret.return_acquire_actions = null if data.get("returnAcquireActions") == null else data.get("returnAcquireActions").map(func(v): return Gs2AcquireAction.from_dict(v))
-    ret.restrain_return_rate = null if data.get("restrainReturnRate") == null else float(data.get("restrainReturnRate"))
     ret.premise_node_names = null if data.get("premiseNodeNames") == null else data.get("premiseNodeNames").map(func(v): return str(v))
     return ret
 
@@ -131,7 +117,5 @@ func to_dict() -> Dictionary:
     ret["metadata"] = metadata
     ret["releaseVerifyActions"] = null if release_verify_actions == null else release_verify_actions.map(func(v): return null if v == null else v.to_dict())
     ret["releaseConsumeActions"] = null if release_consume_actions == null else release_consume_actions.map(func(v): return null if v == null else v.to_dict())
-    ret["returnAcquireActions"] = null if return_acquire_actions == null else return_acquire_actions.map(func(v): return null if v == null else v.to_dict())
-    ret["restrainReturnRate"] = restrain_return_rate
     ret["premiseNodeNames"] = premise_node_names
     return ret

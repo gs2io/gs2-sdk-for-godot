@@ -35,4 +35,22 @@ static func execute(
             access_token,
             request
         )
+    if Gs2InboxCloseMessageByUserIdSpeculativeExecutor.action() == acquire_action.action:
+        var request = Gs2InboxCloseMessageByUserIdRequest.from_dict(JSON.parse_string(acquire_action.request))
+        if rate_value != 1:
+            request = Gs2InboxMessageCloseMessageByUserIdExecutable.rate(request, rate_value)
+        return await Gs2InboxCloseMessageByUserIdSpeculativeExecutor.execute(
+            gs2,
+            access_token,
+            request
+        )
+    if Gs2InboxRestoreMessageByUserIdSpeculativeExecutor.action() == acquire_action.action:
+        var request = Gs2InboxRestoreMessageByUserIdRequest.from_dict(JSON.parse_string(acquire_action.request))
+        if rate_value != 1:
+            request = Gs2InboxMessageRestoreMessageByUserIdExecutable.rate(request, rate_value)
+        return await Gs2InboxRestoreMessageByUserIdSpeculativeExecutor.execute(
+            gs2,
+            access_token,
+            request
+        )
     return Gs2AsyncResult.new(null, null)

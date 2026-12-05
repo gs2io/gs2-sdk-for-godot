@@ -241,6 +241,9 @@ static var incremental_exchange_by_user_id_complete_callbacks: Array = []
 static var create_await_by_user_id_complete_callbacks: Array = []
 
 
+static var restore_await_by_user_id_complete_callbacks: Array = []
+
+
 static var acquire_force_by_user_id_complete_callbacks: Array = []
 
 
@@ -279,6 +282,20 @@ func update_cache_from_stamp_sheet(
             request_model
         )
         for callback in create_await_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(transaction_id, request_model, result_model)
+        return
+    if method == "RestoreAwaitByUserId":
+        var request_model = Gs2ExchangeRestoreAwaitByUserIdRequest.from_dict(JSON.parse_string(request))
+        var result_model = Gs2ExchangeRestoreAwaitByUserIdResult.from_dict(JSON.parse_string(result))
+        Gs2ExchangeRestoreAwaitByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in restore_await_by_user_id_complete_callbacks:
             if callback is Callable and callback.is_valid():
                 callback.call(transaction_id, request_model, result_model)
         return
@@ -371,6 +388,20 @@ func update_cache_from_job_result(
             request_model
         )
         for callback in create_await_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(job.job_id, request_model, result_model)
+        return
+    if method == "restore_await_by_user_id":
+        var request_model = Gs2ExchangeRestoreAwaitByUserIdRequest.from_dict(JSON.parse_string(job.args))
+        var result_model = Gs2ExchangeRestoreAwaitByUserIdResult.from_dict(JSON.parse_string(result.result))
+        Gs2ExchangeRestoreAwaitByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in restore_await_by_user_id_complete_callbacks:
             if callback is Callable and callback.is_valid():
                 callback.call(job.job_id, request_model, result_model)
         return

@@ -301,54 +301,6 @@ func increase_maximum_idle_minutes_by_user_id(request: Gs2IdleIncreaseMaximumIdl
     return Gs2AsyncResult.new(Gs2IdleIncreaseMaximumIdleMinutesByUserIdResult.from_dict(response.body), null)
 
 
-func decrease_maximum_idle_minutes(request: Gs2IdleDecreaseMaximumIdleMinutesRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.access_token != null:
-        body["accessToken"] = request.access_token
-    if request.category_name != null:
-        body["categoryName"] = request.category_name
-    if request.decrease_minutes != null:
-        body["decreaseMinutes"] = request.decrease_minutes
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.access_token != null:
-        body["xGs2AccessToken"] = request.access_token
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("idle", "status", "decreaseMaximumIdleMinutes", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2IdleDecreaseMaximumIdleMinutesResult.from_dict(response.body), null)
-
-
-func decrease_maximum_idle_minutes_by_user_id(request: Gs2IdleDecreaseMaximumIdleMinutesByUserIdRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.user_id != null:
-        body["userId"] = request.user_id
-    if request.category_name != null:
-        body["categoryName"] = request.category_name
-    if request.decrease_minutes != null:
-        body["decreaseMinutes"] = request.decrease_minutes
-    if request.time_offset_token != null:
-        body["timeOffsetToken"] = request.time_offset_token
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("idle", "status", "decreaseMaximumIdleMinutesByUserId", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2IdleDecreaseMaximumIdleMinutesByUserIdResult.from_dict(response.body), null)
-
-
 func set_maximum_idle_minutes_by_user_id(request: Gs2IdleSetMaximumIdleMinutesByUserIdRequest) -> Gs2AsyncResult:
     var body = {}
     if request.namespace_name != null:

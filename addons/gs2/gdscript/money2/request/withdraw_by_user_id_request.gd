@@ -20,6 +20,7 @@ var user_id = null
 var slot = null
 var withdraw_count = null
 var paid_only = null
+var ignore_buff = null
 var time_offset_token = null
 var duplication_avoider = null
 
@@ -49,6 +50,11 @@ func with_paid_only(v) -> Gs2Money2WithdrawByUserIdRequest:
     return self
 
 
+func with_ignore_buff(v) -> Gs2Money2WithdrawByUserIdRequest:
+    ignore_buff = v
+    return self
+
+
 func with_time_offset_token(v) -> Gs2Money2WithdrawByUserIdRequest:
     time_offset_token = v
     return self
@@ -68,6 +74,7 @@ static func from_dict(data) -> Gs2Money2WithdrawByUserIdRequest:
     ret.slot = null if data.get("slot") == null else int(data.get("slot"))
     ret.withdraw_count = null if data.get("withdrawCount") == null else int(data.get("withdrawCount"))
     ret.paid_only = null if data.get("paidOnly") == null else bool(data.get("paidOnly"))
+    ret.ignore_buff = null if data.get("ignoreBuff") == null else bool(data.get("ignoreBuff"))
     ret.time_offset_token = null if data.get("timeOffsetToken") == null else str(data.get("timeOffsetToken"))
     return ret
 
@@ -79,5 +86,6 @@ func to_dict() -> Dictionary:
     ret["slot"] = slot
     ret["withdrawCount"] = withdraw_count
     ret["paidOnly"] = paid_only
+    ret["ignoreBuff"] = ignore_buff
     ret["timeOffsetToken"] = time_offset_token
     return ret

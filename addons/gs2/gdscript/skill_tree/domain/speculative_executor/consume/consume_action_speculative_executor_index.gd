@@ -26,11 +26,11 @@ static func execute(
     action_string = action_string.replace("{ownerId}", "" if gs2.rest_session.owner_id == null else gs2.rest_session.owner_id)
     action_string = action_string.replace("{userId}", "" if access_token == null or access_token.user_id == null else access_token.user_id)
     consume_action.action = action_string
-    if Gs2SkillTreeMarkRestrainByUserIdSpeculativeExecutor.action() == consume_action.action:
-        var request = Gs2SkillTreeMarkRestrainByUserIdRequest.from_dict(JSON.parse_string(consume_action.request))
+    if Gs2SkillTreeMarkResetByUserIdSpeculativeExecutor.action() == consume_action.action:
+        var request = Gs2SkillTreeMarkResetByUserIdRequest.from_dict(JSON.parse_string(consume_action.request))
         if rate_value != 1:
-            request = Gs2SkillTreeStatusMarkRestrainByUserIdExecutable.rate(request, rate_value)
-        return await Gs2SkillTreeMarkRestrainByUserIdSpeculativeExecutor.execute(
+            request = Gs2SkillTreeStatusMarkResetByUserIdExecutable.rate(request, rate_value)
+        return await Gs2SkillTreeMarkResetByUserIdSpeculativeExecutor.execute(
             gs2,
             access_token,
             request

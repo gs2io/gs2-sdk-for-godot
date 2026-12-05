@@ -53,6 +53,15 @@ static func execute(
             access_token,
             request
         )
+    if Gs2ExchangeRestoreAwaitByUserIdSpeculativeExecutor.action() == acquire_action.action:
+        var request = Gs2ExchangeRestoreAwaitByUserIdRequest.from_dict(JSON.parse_string(acquire_action.request))
+        if rate_value != 1:
+            request = Gs2ExchangeAwaitRestoreAwaitByUserIdExecutable.rate(request, rate_value)
+        return await Gs2ExchangeRestoreAwaitByUserIdSpeculativeExecutor.execute(
+            gs2,
+            access_token,
+            request
+        )
     if Gs2ExchangeAcquireForceByUserIdSpeculativeExecutor.action() == acquire_action.action:
         var request = Gs2ExchangeAcquireForceByUserIdRequest.from_dict(JSON.parse_string(acquire_action.request))
         if rate_value != 1:

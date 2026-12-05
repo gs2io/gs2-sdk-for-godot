@@ -19,6 +19,7 @@ var _client: Gs2MoneyRestClient
 var namespace_name: Variant = null
 var user_id: Variant = null
 var price: Variant = null
+var revert_acquire_actions: Variant = null
 var next_page_token: Variant = null
 
 

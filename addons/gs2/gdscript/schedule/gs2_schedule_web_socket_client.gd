@@ -403,6 +403,10 @@ func trigger_by_user_id(request: Gs2ScheduleTriggerByUserIdRequest) -> Gs2AsyncR
         body["ttl"] = request.ttl
     if request.event_id != null:
         body["eventId"] = request.event_id
+    if request.triggered_at != null:
+        body["triggeredAt"] = request.triggered_at
+    if request.expires_at != null:
+        body["expiresAt"] = request.expires_at
     if request.time_offset_token != null:
         body["timeOffsetToken"] = request.time_offset_token
     if request.context_stack != null:
@@ -471,50 +475,6 @@ func extend_trigger_by_stamp_sheet(request: Gs2ScheduleExtendTriggerByStampSheet
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2ScheduleExtendTriggerByStampSheetResult.from_dict(response.body), null)
-
-
-func delete_trigger(request: Gs2ScheduleDeleteTriggerRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.access_token != null:
-        body["accessToken"] = request.access_token
-    if request.trigger_name != null:
-        body["triggerName"] = request.trigger_name
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.access_token != null:
-        body["xGs2AccessToken"] = request.access_token
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("schedule", "trigger", "deleteTrigger", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2ScheduleDeleteTriggerResult.from_dict(response.body), null)
-
-
-func delete_trigger_by_user_id(request: Gs2ScheduleDeleteTriggerByUserIdRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.user_id != null:
-        body["userId"] = request.user_id
-    if request.trigger_name != null:
-        body["triggerName"] = request.trigger_name
-    if request.time_offset_token != null:
-        body["timeOffsetToken"] = request.time_offset_token
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("schedule", "trigger", "deleteTriggerByUserId", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2ScheduleDeleteTriggerByUserIdResult.from_dict(response.body), null)
 
 
 func verify_trigger(request: Gs2ScheduleVerifyTriggerRequest) -> Gs2AsyncResult:

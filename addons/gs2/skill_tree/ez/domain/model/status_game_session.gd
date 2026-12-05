@@ -18,6 +18,9 @@ extends RefCounted
 var _domain: Gs2SkillTreeStatusAccessTokenDomain
 var _game_session: Variant
 var _connection: Gs2Connection
+var revert_acquire_actions: Variant:
+    get:
+        return null if _domain.revert_acquire_actions == null else _domain.revert_acquire_actions.map(func(v): return Gs2EzAcquireAction.from_model(v))
 var namespace_name: Variant:
     get:
         return null if _domain == null else _domain.namespace_name
@@ -45,21 +48,6 @@ func release(
         _game_session,
         func(): return await _domain.release(
             Gs2SkillTreeReleaseRequest.new()
-                .with_node_model_names(node_model_names),
-            speculative_execute
-        )
-    )
-    if async_result.error != null:
-        return async_result
-    return Gs2AsyncResult.new(null if async_result.result == null else Gs2EzTransactionDomain.new(async_result.result), null)
-func restrain(
-    node_model_names,
-    speculative_execute: bool = true
-) -> Gs2AsyncResult:
-    var async_result = await _connection.run(
-        _game_session,
-        func(): return await _domain.restrain(
-            Gs2SkillTreeRestrainRequest.new()
                 .with_node_model_names(node_model_names),
             speculative_execute
         )

@@ -18,6 +18,7 @@ extends RefCounted
 var items = []
 var item_model = null
 var inventory = null
+var revert_acquire_actions = []
 
 
 static func from_model(model) -> Gs2InventoryEzConsumeResult:
@@ -25,4 +26,5 @@ static func from_model(model) -> Gs2InventoryEzConsumeResult:
     ret.items = [] if model.items == null else model.items.map(func(v): return Gs2InventoryEzItemSet.from_model(v))
     ret.item_model = null if model.item_model == null else Gs2InventoryEzItemModel.from_model(model.item_model)
     ret.inventory = null if model.inventory == null else Gs2InventoryEzInventory.from_model(model.inventory)
+    ret.revert_acquire_actions = [] if model.revert_acquire_actions == null else model.revert_acquire_actions.map(func(v): return Gs2EzAcquireAction.from_model(v))
     return ret

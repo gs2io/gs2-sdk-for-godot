@@ -23,6 +23,9 @@ var auto_run: Variant:
 var is_last_job: Variant:
     get:
         return _domain.is_last_job
+var revert_acquire_actions: Variant:
+    get:
+        return null if _domain.revert_acquire_actions == null else _domain.revert_acquire_actions.map(func(v): return Gs2EzAcquireAction.from_model(v))
 var need_retry: Variant:
     get:
         return _domain.need_retry

@@ -25,6 +25,7 @@ var challenge_period_event_id = null
 var first_complete_acquire_actions = null
 var verify_actions = null
 var consume_actions = null
+var failed_acquire_actions_mode = null
 var failed_acquire_actions = null
 var premise_quest_names = null
 
@@ -79,6 +80,11 @@ func with_consume_actions(v) -> Gs2QuestUpdateQuestModelMasterRequest:
     return self
 
 
+func with_failed_acquire_actions_mode(v) -> Gs2QuestUpdateQuestModelMasterRequest:
+    failed_acquire_actions_mode = v
+    return self
+
+
 func with_failed_acquire_actions(v) -> Gs2QuestUpdateQuestModelMasterRequest:
     failed_acquire_actions = v
     return self
@@ -103,6 +109,7 @@ static func from_dict(data) -> Gs2QuestUpdateQuestModelMasterRequest:
     ret.first_complete_acquire_actions = null if data.get("firstCompleteAcquireActions") == null else data.get("firstCompleteAcquireActions").map(func(v): return Gs2AcquireAction.from_dict(v))
     ret.verify_actions = null if data.get("verifyActions") == null else data.get("verifyActions").map(func(v): return Gs2VerifyAction.from_dict(v))
     ret.consume_actions = null if data.get("consumeActions") == null else data.get("consumeActions").map(func(v): return Gs2ConsumeAction.from_dict(v))
+    ret.failed_acquire_actions_mode = null if data.get("failedAcquireActionsMode") == null else str(data.get("failedAcquireActionsMode"))
     ret.failed_acquire_actions = null if data.get("failedAcquireActions") == null else data.get("failedAcquireActions").map(func(v): return Gs2AcquireAction.from_dict(v))
     ret.premise_quest_names = null if data.get("premiseQuestNames") == null else data.get("premiseQuestNames").map(func(v): return str(v))
     return ret
@@ -120,6 +127,7 @@ func to_dict() -> Dictionary:
     ret["firstCompleteAcquireActions"] = null if first_complete_acquire_actions == null else first_complete_acquire_actions.map(func(v): return null if v == null else v.to_dict())
     ret["verifyActions"] = null if verify_actions == null else verify_actions.map(func(v): return null if v == null else v.to_dict())
     ret["consumeActions"] = null if consume_actions == null else consume_actions.map(func(v): return null if v == null else v.to_dict())
+    ret["failedAcquireActionsMode"] = failed_acquire_actions_mode
     ret["failedAcquireActions"] = null if failed_acquire_actions == null else failed_acquire_actions.map(func(v): return null if v == null else v.to_dict())
     ret["premiseQuestNames"] = premise_quest_names
     return ret

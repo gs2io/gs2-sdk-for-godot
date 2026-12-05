@@ -19,6 +19,7 @@ var _client: Gs2SkillTreeRestClient
 var namespace_name: Variant = null
 var user_id: Variant = null
 var property_id: Variant = null
+var revert_acquire_actions: Variant = null
 
 
 func _init(
@@ -70,62 +71,6 @@ func release(
         null,
         request,
         func(): return await _client.release_by_user_id(request)
-    )
-    if async_result.error != null:
-        return async_result
-    var result = async_result.result
-    var transaction = Gs2TransactionDomainFactory.to_transaction_by_user_id(
-        _gs2,
-        user_id,
-        false if result.auto_run_stamp_sheet == null else result.auto_run_stamp_sheet,
-        result.transaction_id,
-        result.stamp_sheet,
-        result.stamp_sheet_encryption_key_id,
-        result.atomic_commit,
-        result.transaction_result,
-        result.metadata
-    )
-    if result.stamp_sheet != null:
-        var wait_result = await transaction.wait(true)
-        if wait_result.error != null:
-            return wait_result
-    return Gs2AsyncResult.new(transaction, null)
-
-
-func mark_restrain(
-    request: Gs2SkillTreeMarkRestrainByUserIdRequest
-) -> Gs2AsyncResult:
-    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
-    request = request.with_namespace_name(namespace_name)
-    request = request.with_user_id(user_id)
-    request = request.with_property_id(property_id)
-    var async_result = await Gs2SkillTreeMarkRestrainByUserIdMethodCache.invoke(
-        _gs2.cache,
-        user_id,
-        null,
-        request,
-        func(): return await _client.mark_restrain_by_user_id(request)
-    )
-    if async_result.error != null:
-        return async_result
-    var result = async_result.result
-    var domain = self
-    return Gs2AsyncResult.new(domain, null)
-
-
-func restrain(
-    request: Gs2SkillTreeRestrainByUserIdRequest
-) -> Gs2AsyncResult:
-    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
-    request = request.with_namespace_name(namespace_name)
-    request = request.with_user_id(user_id)
-    request = request.with_property_id(property_id)
-    var async_result = await Gs2SkillTreeRestrainByUserIdMethodCache.invoke(
-        _gs2.cache,
-        user_id,
-        null,
-        request,
-        func(): return await _client.restrain_by_user_id(request)
     )
     if async_result.error != null:
         return async_result
@@ -222,6 +167,27 @@ func reset(
         if wait_result.error != null:
             return wait_result
     return Gs2AsyncResult.new(transaction, null)
+
+
+func mark_reset(
+    request: Gs2SkillTreeMarkResetByUserIdRequest
+) -> Gs2AsyncResult:
+    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
+    request = request.with_namespace_name(namespace_name)
+    request = request.with_user_id(user_id)
+    request = request.with_property_id(property_id)
+    var async_result = await Gs2SkillTreeMarkResetByUserIdMethodCache.invoke(
+        _gs2.cache,
+        user_id,
+        null,
+        request,
+        func(): return await _client.mark_reset_by_user_id(request)
+    )
+    if async_result.error != null:
+        return async_result
+    var result = async_result.result
+    var domain = self
+    return Gs2AsyncResult.new(domain, null)
 
 
 func model() -> Gs2AsyncResult:

@@ -20,6 +20,9 @@ var _connection: Gs2Connection
 var withdraw_transactions: Variant:
     get:
         return null if _domain.withdraw_transactions == null else _domain.withdraw_transactions.map(func(v): return Gs2Money2EzDepositTransaction.from_model(v))
+var revert_acquire_actions: Variant:
+    get:
+        return null if _domain.revert_acquire_actions == null else _domain.revert_acquire_actions.map(func(v): return Gs2EzAcquireAction.from_model(v))
 var namespace_name: Variant:
     get:
         return null if _domain == null else _domain.namespace_name

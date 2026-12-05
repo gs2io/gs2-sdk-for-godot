@@ -24,6 +24,8 @@ var consume_actions = null
 var timing_type = null
 var lock_time = null
 var acquire_actions = null
+var cancel_mode = null
+var cancel_acquire_actions = null
 var created_at = null
 var updated_at = null
 var revision = null
@@ -71,6 +73,16 @@ func with_lock_time(v) -> Gs2ExchangeRateModelMaster:
 
 func with_acquire_actions(v) -> Gs2ExchangeRateModelMaster:
     acquire_actions = v
+    return self
+
+
+func with_cancel_mode(v) -> Gs2ExchangeRateModelMaster:
+    cancel_mode = v
+    return self
+
+
+func with_cancel_acquire_actions(v) -> Gs2ExchangeRateModelMaster:
+    cancel_acquire_actions = v
     return self
 
 
@@ -146,6 +158,8 @@ static func from_dict(data) -> Gs2ExchangeRateModelMaster:
     ret.timing_type = null if data.get("timingType") == null else str(data.get("timingType"))
     ret.lock_time = null if data.get("lockTime") == null else int(data.get("lockTime"))
     ret.acquire_actions = null if data.get("acquireActions") == null else data.get("acquireActions").map(func(v): return Gs2AcquireAction.from_dict(v))
+    ret.cancel_mode = null if data.get("cancelMode") == null else str(data.get("cancelMode"))
+    ret.cancel_acquire_actions = null if data.get("cancelAcquireActions") == null else data.get("cancelAcquireActions").map(func(v): return Gs2AcquireAction.from_dict(v))
     ret.created_at = null if data.get("createdAt") == null else int(data.get("createdAt"))
     ret.updated_at = null if data.get("updatedAt") == null else int(data.get("updatedAt"))
     ret.revision = null if data.get("revision") == null else int(data.get("revision"))
@@ -163,6 +177,8 @@ func to_dict() -> Dictionary:
     ret["timingType"] = timing_type
     ret["lockTime"] = lock_time
     ret["acquireActions"] = null if acquire_actions == null else acquire_actions.map(func(v): return null if v == null else v.to_dict())
+    ret["cancelMode"] = cancel_mode
+    ret["cancelAcquireActions"] = null if cancel_acquire_actions == null else cancel_acquire_actions.map(func(v): return null if v == null else v.to_dict())
     ret["createdAt"] = created_at
     ret["updatedAt"] = updated_at
     ret["revision"] = revision

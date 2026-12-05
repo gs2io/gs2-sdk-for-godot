@@ -239,6 +239,12 @@ func namespace_(
 static var send_message_by_user_id_complete_callbacks: Array = []
 
 
+static var close_message_by_user_id_complete_callbacks: Array = []
+
+
+static var restore_message_by_user_id_complete_callbacks: Array = []
+
+
 func update_cache_from_stamp_sheet(
     transaction_id,
     time_offset,
@@ -257,6 +263,34 @@ func update_cache_from_stamp_sheet(
             request_model
         )
         for callback in send_message_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(transaction_id, request_model, result_model)
+        return
+    if method == "CloseMessageByUserId":
+        var request_model = Gs2InboxCloseMessageByUserIdRequest.from_dict(JSON.parse_string(request))
+        var result_model = Gs2InboxCloseMessageByUserIdResult.from_dict(JSON.parse_string(result))
+        Gs2InboxCloseMessageByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in close_message_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(transaction_id, request_model, result_model)
+        return
+    if method == "RestoreMessageByUserId":
+        var request_model = Gs2InboxRestoreMessageByUserIdRequest.from_dict(JSON.parse_string(request))
+        var result_model = Gs2InboxRestoreMessageByUserIdResult.from_dict(JSON.parse_string(result))
+        Gs2InboxRestoreMessageByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in restore_message_by_user_id_complete_callbacks:
             if callback is Callable and callback.is_valid():
                 callback.call(transaction_id, request_model, result_model)
         return
@@ -324,6 +358,34 @@ func update_cache_from_job_result(
             request_model
         )
         for callback in send_message_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(job.job_id, request_model, result_model)
+        return
+    if method == "close_message_by_user_id":
+        var request_model = Gs2InboxCloseMessageByUserIdRequest.from_dict(JSON.parse_string(job.args))
+        var result_model = Gs2InboxCloseMessageByUserIdResult.from_dict(JSON.parse_string(result.result))
+        Gs2InboxCloseMessageByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in close_message_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(job.job_id, request_model, result_model)
+        return
+    if method == "restore_message_by_user_id":
+        var request_model = Gs2InboxRestoreMessageByUserIdRequest.from_dict(JSON.parse_string(job.args))
+        var result_model = Gs2InboxRestoreMessageByUserIdResult.from_dict(JSON.parse_string(result.result))
+        Gs2InboxRestoreMessageByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in restore_message_by_user_id_complete_callbacks:
             if callback is Callable and callback.is_valid():
                 callback.call(job.job_id, request_model, result_model)
         return

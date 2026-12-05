@@ -677,54 +677,6 @@ func update_stamina_by_user_id(request: Gs2StaminaUpdateStaminaByUserIdRequest) 
     return Gs2AsyncResult.new(Gs2StaminaUpdateStaminaByUserIdResult.from_dict(response.body), null)
 
 
-func consume_stamina(request: Gs2StaminaConsumeStaminaRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.stamina_name != null:
-        body["staminaName"] = request.stamina_name
-    if request.access_token != null:
-        body["accessToken"] = request.access_token
-    if request.consume_value != null:
-        body["consumeValue"] = request.consume_value
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.access_token != null:
-        body["xGs2AccessToken"] = request.access_token
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("stamina", "stamina", "consumeStamina", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, Gs2StaminaErrorResolver.resolve("ConsumeStamina", response.error))
-    return Gs2AsyncResult.new(Gs2StaminaConsumeStaminaResult.from_dict(response.body), null)
-
-
-func consume_stamina_by_user_id(request: Gs2StaminaConsumeStaminaByUserIdRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.stamina_name != null:
-        body["staminaName"] = request.stamina_name
-    if request.user_id != null:
-        body["userId"] = request.user_id
-    if request.consume_value != null:
-        body["consumeValue"] = request.consume_value
-    if request.time_offset_token != null:
-        body["timeOffsetToken"] = request.time_offset_token
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("stamina", "stamina", "consumeStaminaByUserId", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, Gs2StaminaErrorResolver.resolve("ConsumeStaminaByUserId", response.error))
-    return Gs2AsyncResult.new(Gs2StaminaConsumeStaminaByUserIdResult.from_dict(response.body), null)
-
-
 func apply_stamina(request: Gs2StaminaApplyStaminaRequest) -> Gs2AsyncResult:
     var body = {}
     if request.namespace_name != null:
@@ -779,6 +731,8 @@ func recover_stamina_by_user_id(request: Gs2StaminaRecoverStaminaByUserIdRequest
         body["userId"] = request.user_id
     if request.recover_value != null:
         body["recoverValue"] = request.recover_value
+    if request.ignore_buff != null:
+        body["ignoreBuff"] = request.ignore_buff
     if request.time_offset_token != null:
         body["timeOffsetToken"] = request.time_offset_token
     if request.context_stack != null:
@@ -815,54 +769,6 @@ func raise_max_value_by_user_id(request: Gs2StaminaRaiseMaxValueByUserIdRequest)
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2StaminaRaiseMaxValueByUserIdResult.from_dict(response.body), null)
-
-
-func decrease_max_value(request: Gs2StaminaDecreaseMaxValueRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.stamina_name != null:
-        body["staminaName"] = request.stamina_name
-    if request.access_token != null:
-        body["accessToken"] = request.access_token
-    if request.decrease_value != null:
-        body["decreaseValue"] = request.decrease_value
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.access_token != null:
-        body["xGs2AccessToken"] = request.access_token
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("stamina", "stamina", "decreaseMaxValue", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2StaminaDecreaseMaxValueResult.from_dict(response.body), null)
-
-
-func decrease_max_value_by_user_id(request: Gs2StaminaDecreaseMaxValueByUserIdRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.stamina_name != null:
-        body["staminaName"] = request.stamina_name
-    if request.user_id != null:
-        body["userId"] = request.user_id
-    if request.decrease_value != null:
-        body["decreaseValue"] = request.decrease_value
-    if request.time_offset_token != null:
-        body["timeOffsetToken"] = request.time_offset_token
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("stamina", "stamina", "decreaseMaxValueByUserId", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2StaminaDecreaseMaxValueByUserIdResult.from_dict(response.body), null)
 
 
 func set_max_value_by_user_id(request: Gs2StaminaSetMaxValueByUserIdRequest) -> Gs2AsyncResult:

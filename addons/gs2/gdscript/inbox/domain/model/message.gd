@@ -19,6 +19,7 @@ var _client: Gs2InboxRestClient
 var namespace_name: Variant = null
 var user_id: Variant = null
 var message_name: Variant = null
+var revert_acquire_actions: Variant = null
 
 
 func _init(

@@ -960,6 +960,26 @@ func create_global_ranking_received_reward_by_stamp_task(request: Gs2Ranking2Cre
     return Gs2AsyncResult.new(Gs2Ranking2CreateGlobalRankingReceivedRewardByStampTaskResult.from_dict(response.body), null)
 
 
+func delete_global_ranking_received_reward_by_stamp_sheet(request: Gs2Ranking2DeleteGlobalRankingReceivedRewardByStampSheetRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "ranking2").replace("{region}", session.region) + "/stamp/ranking/global/reward/received/delete"
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.stamp_sheet != null:
+        body["stampSheet"] = request.stamp_sheet
+    if request.key_id != null:
+        body["keyId"] = request.key_id
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2Ranking2DeleteGlobalRankingReceivedRewardByStampSheetResult.from_dict(response.body), null)
+
+
 func describe_global_rankings(request: Gs2Ranking2DescribeGlobalRankingsRequest) -> Gs2AsyncResult:
     var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "ranking2").replace("{region}", session.region) + "/{namespaceName}/ranking/global/{rankingName}/user/me"
     url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
@@ -1755,6 +1775,26 @@ func create_cluster_ranking_received_reward_by_stamp_task(request: Gs2Ranking2Cr
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2Ranking2CreateClusterRankingReceivedRewardByStampTaskResult.from_dict(response.body), null)
+
+
+func delete_cluster_ranking_received_reward_by_stamp_sheet(request: Gs2Ranking2DeleteClusterRankingReceivedRewardByStampSheetRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "ranking2").replace("{region}", session.region) + "/stamp/ranking/cluster/reward/received/delete"
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.stamp_sheet != null:
+        body["stampSheet"] = request.stamp_sheet
+    if request.key_id != null:
+        body["keyId"] = request.key_id
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2Ranking2DeleteClusterRankingReceivedRewardByStampSheetResult.from_dict(response.body), null)
 
 
 func describe_cluster_rankings(request: Gs2Ranking2DescribeClusterRankingsRequest) -> Gs2AsyncResult:

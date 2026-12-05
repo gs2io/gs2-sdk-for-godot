@@ -232,6 +232,12 @@ func namespace_(
     )
 
 
+static var delete_global_ranking_received_reward_by_user_id_complete_callbacks: Array = []
+
+
+static var delete_cluster_ranking_received_reward_by_user_id_complete_callbacks: Array = []
+
+
 func update_cache_from_stamp_sheet(
     transaction_id,
     time_offset,
@@ -239,6 +245,34 @@ func update_cache_from_stamp_sheet(
     request,
     result
 ) -> void:
+    if method == "DeleteGlobalRankingReceivedRewardByUserId":
+        var request_model = Gs2Ranking2DeleteGlobalRankingReceivedRewardByUserIdRequest.from_dict(JSON.parse_string(request))
+        var result_model = Gs2Ranking2DeleteGlobalRankingReceivedRewardByUserIdResult.from_dict(JSON.parse_string(result))
+        Gs2Ranking2DeleteGlobalRankingReceivedRewardByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in delete_global_ranking_received_reward_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(transaction_id, request_model, result_model)
+        return
+    if method == "DeleteClusterRankingReceivedRewardByUserId":
+        var request_model = Gs2Ranking2DeleteClusterRankingReceivedRewardByUserIdRequest.from_dict(JSON.parse_string(request))
+        var result_model = Gs2Ranking2DeleteClusterRankingReceivedRewardByUserIdResult.from_dict(JSON.parse_string(result))
+        Gs2Ranking2DeleteClusterRankingReceivedRewardByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in delete_cluster_ranking_received_reward_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(transaction_id, request_model, result_model)
+        return
     pass
 
 
@@ -331,6 +365,34 @@ func update_cache_from_job_result(
     job,
     result
 ) -> void:
+    if method == "delete_global_ranking_received_reward_by_user_id":
+        var request_model = Gs2Ranking2DeleteGlobalRankingReceivedRewardByUserIdRequest.from_dict(JSON.parse_string(job.args))
+        var result_model = Gs2Ranking2DeleteGlobalRankingReceivedRewardByUserIdResult.from_dict(JSON.parse_string(result.result))
+        Gs2Ranking2DeleteGlobalRankingReceivedRewardByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in delete_global_ranking_received_reward_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(job.job_id, request_model, result_model)
+        return
+    if method == "delete_cluster_ranking_received_reward_by_user_id":
+        var request_model = Gs2Ranking2DeleteClusterRankingReceivedRewardByUserIdRequest.from_dict(JSON.parse_string(job.args))
+        var result_model = Gs2Ranking2DeleteClusterRankingReceivedRewardByUserIdResult.from_dict(JSON.parse_string(result.result))
+        Gs2Ranking2DeleteClusterRankingReceivedRewardByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in delete_cluster_ranking_received_reward_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(job.job_id, request_model, result_model)
+        return
     pass
 
 

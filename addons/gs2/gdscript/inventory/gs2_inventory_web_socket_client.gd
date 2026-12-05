@@ -1441,6 +1441,8 @@ func acquire_big_item_by_user_id(request: Gs2InventoryAcquireBigItemByUserIdRequ
         body["itemName"] = request.item_name
     if request.acquire_count != null:
         body["acquireCount"] = request.acquire_count
+    if request.ignore_buff != null:
+        body["ignoreBuff"] = request.ignore_buff
     if request.time_offset_token != null:
         body["timeOffsetToken"] = request.time_offset_token
     if request.context_stack != null:
@@ -1453,58 +1455,6 @@ func acquire_big_item_by_user_id(request: Gs2InventoryAcquireBigItemByUserIdRequ
     if response.error != null:
         return Gs2AsyncResult.new(null, Gs2InventoryErrorResolver.resolve("AcquireBigItemByUserId", response.error))
     return Gs2AsyncResult.new(Gs2InventoryAcquireBigItemByUserIdResult.from_dict(response.body), null)
-
-
-func consume_big_item(request: Gs2InventoryConsumeBigItemRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.inventory_name != null:
-        body["inventoryName"] = request.inventory_name
-    if request.access_token != null:
-        body["accessToken"] = request.access_token
-    if request.item_name != null:
-        body["itemName"] = request.item_name
-    if request.consume_count != null:
-        body["consumeCount"] = request.consume_count
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.access_token != null:
-        body["xGs2AccessToken"] = request.access_token
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("inventory", "bigItem", "consumeBigItem", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, Gs2InventoryErrorResolver.resolve("ConsumeBigItem", response.error))
-    return Gs2AsyncResult.new(Gs2InventoryConsumeBigItemResult.from_dict(response.body), null)
-
-
-func consume_big_item_by_user_id(request: Gs2InventoryConsumeBigItemByUserIdRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.inventory_name != null:
-        body["inventoryName"] = request.inventory_name
-    if request.user_id != null:
-        body["userId"] = request.user_id
-    if request.item_name != null:
-        body["itemName"] = request.item_name
-    if request.consume_count != null:
-        body["consumeCount"] = request.consume_count
-    if request.time_offset_token != null:
-        body["timeOffsetToken"] = request.time_offset_token
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("inventory", "bigItem", "consumeBigItemByUserId", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, Gs2InventoryErrorResolver.resolve("ConsumeBigItemByUserId", response.error))
-    return Gs2AsyncResult.new(Gs2InventoryConsumeBigItemByUserIdResult.from_dict(response.body), null)
 
 
 func set_big_item_by_user_id(request: Gs2InventorySetBigItemByUserIdRequest) -> Gs2AsyncResult:

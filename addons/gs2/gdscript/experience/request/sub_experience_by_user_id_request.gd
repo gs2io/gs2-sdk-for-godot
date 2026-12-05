@@ -20,6 +20,7 @@ var user_id = null
 var experience_name = null
 var property_id = null
 var experience_value = null
+var ignore_buff = null
 var time_offset_token = null
 var duplication_avoider = null
 
@@ -49,6 +50,11 @@ func with_experience_value(v) -> Gs2ExperienceSubExperienceByUserIdRequest:
     return self
 
 
+func with_ignore_buff(v) -> Gs2ExperienceSubExperienceByUserIdRequest:
+    ignore_buff = v
+    return self
+
+
 func with_time_offset_token(v) -> Gs2ExperienceSubExperienceByUserIdRequest:
     time_offset_token = v
     return self
@@ -68,6 +74,7 @@ static func from_dict(data) -> Gs2ExperienceSubExperienceByUserIdRequest:
     ret.experience_name = null if data.get("experienceName") == null else str(data.get("experienceName"))
     ret.property_id = null if data.get("propertyId") == null else str(data.get("propertyId"))
     ret.experience_value = null if data.get("experienceValue") == null else int(data.get("experienceValue"))
+    ret.ignore_buff = null if data.get("ignoreBuff") == null else bool(data.get("ignoreBuff"))
     ret.time_offset_token = null if data.get("timeOffsetToken") == null else str(data.get("timeOffsetToken"))
     return ret
 
@@ -79,5 +86,6 @@ func to_dict() -> Dictionary:
     ret["experienceName"] = experience_name
     ret["propertyId"] = property_id
     ret["experienceValue"] = experience_value
+    ret["ignoreBuff"] = ignore_buff
     ret["timeOffsetToken"] = time_offset_token
     return ret

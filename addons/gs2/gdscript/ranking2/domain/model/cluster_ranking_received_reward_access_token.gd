@@ -24,6 +24,7 @@ var access_token: Gs2AuthAccessToken
 var user_id: Variant:
     get:
         return null if access_token == null else access_token.user_id
+var revert_acquire_actions: Variant = null
 var acquire_actions: Variant = null
 
 

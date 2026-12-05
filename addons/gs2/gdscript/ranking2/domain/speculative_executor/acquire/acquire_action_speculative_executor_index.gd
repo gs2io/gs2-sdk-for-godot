@@ -26,4 +26,22 @@ static func execute(
     action_string = action_string.replace("{ownerId}", "" if gs2.rest_session.owner_id == null else gs2.rest_session.owner_id)
     action_string = action_string.replace("{userId}", "" if access_token == null or access_token.user_id == null else access_token.user_id)
     acquire_action.action = action_string
+    if Gs2Ranking2DeleteGlobalRankingReceivedRewardByUserIdSpeculativeExecutor.action() == acquire_action.action:
+        var request = Gs2Ranking2DeleteGlobalRankingReceivedRewardByUserIdRequest.from_dict(JSON.parse_string(acquire_action.request))
+        if rate_value != 1:
+            request = Gs2Ranking2GlobalRankingReceivedRewardDeleteGlobalRankingReceivedRewardByUserIdExecutable.rate(request, rate_value)
+        return await Gs2Ranking2DeleteGlobalRankingReceivedRewardByUserIdSpeculativeExecutor.execute(
+            gs2,
+            access_token,
+            request
+        )
+    if Gs2Ranking2DeleteClusterRankingReceivedRewardByUserIdSpeculativeExecutor.action() == acquire_action.action:
+        var request = Gs2Ranking2DeleteClusterRankingReceivedRewardByUserIdRequest.from_dict(JSON.parse_string(acquire_action.request))
+        if rate_value != 1:
+            request = Gs2Ranking2ClusterRankingReceivedRewardDeleteClusterRankingReceivedRewardByUserIdExecutable.rate(request, rate_value)
+        return await Gs2Ranking2DeleteClusterRankingReceivedRewardByUserIdSpeculativeExecutor.execute(
+            gs2,
+            access_token,
+            request
+        )
     return Gs2AsyncResult.new(null, null)

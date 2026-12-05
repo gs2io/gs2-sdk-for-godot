@@ -318,6 +318,15 @@ static func put_cache(
             Gs2InboxBatchReadMessagesByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "restoreMessageByUserId":
+        Gs2InboxRestoreMessageByUserIdMethodCache.put_cache(
+            Gs2InboxRestoreMessageByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2InboxRestoreMessageByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "deleteMessage":
         Gs2InboxDeleteMessageMethodCache.put_cache(
             Gs2InboxDeleteMessageResult.from_dict(_parse(result_payload)),

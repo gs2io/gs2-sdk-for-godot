@@ -215,50 +215,6 @@ func acquire_point_by_user_id(request: Gs2AdRewardAcquirePointByUserIdRequest) -
     return Gs2AsyncResult.new(Gs2AdRewardAcquirePointByUserIdResult.from_dict(response.body), null)
 
 
-func consume_point(request: Gs2AdRewardConsumePointRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.access_token != null:
-        body["accessToken"] = request.access_token
-    if request.point != null:
-        body["point"] = request.point
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.access_token != null:
-        body["xGs2AccessToken"] = request.access_token
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("adReward", "point", "consumePoint", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2AdRewardConsumePointResult.from_dict(response.body), null)
-
-
-func consume_point_by_user_id(request: Gs2AdRewardConsumePointByUserIdRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.user_id != null:
-        body["userId"] = request.user_id
-    if request.point != null:
-        body["point"] = request.point
-    if request.time_offset_token != null:
-        body["timeOffsetToken"] = request.time_offset_token
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("adReward", "point", "consumePointByUserId", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2AdRewardConsumePointByUserIdResult.from_dict(response.body), null)
-
-
 func verify_point(request: Gs2AdRewardVerifyPointRequest) -> Gs2AsyncResult:
     var body = {}
     if request.namespace_name != null:

@@ -282,42 +282,6 @@ static func put_cache(
             Gs2SkillTreeReleaseByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
-    if method == "markRestrain":
-        Gs2SkillTreeMarkRestrainMethodCache.put_cache(
-            Gs2SkillTreeMarkRestrainResult.from_dict(_parse(result_payload)),
-            cache,
-            user_id,
-            null,
-            Gs2SkillTreeMarkRestrainRequest.from_dict(_parse(request_payload))
-        )
-        return
-    if method == "markRestrainByUserId":
-        Gs2SkillTreeMarkRestrainByUserIdMethodCache.put_cache(
-            Gs2SkillTreeMarkRestrainByUserIdResult.from_dict(_parse(result_payload)),
-            cache,
-            user_id,
-            null,
-            Gs2SkillTreeMarkRestrainByUserIdRequest.from_dict(_parse(request_payload))
-        )
-        return
-    if method == "restrain":
-        Gs2SkillTreeRestrainMethodCache.put_cache(
-            Gs2SkillTreeRestrainResult.from_dict(_parse(result_payload)),
-            cache,
-            user_id,
-            null,
-            Gs2SkillTreeRestrainRequest.from_dict(_parse(request_payload))
-        )
-        return
-    if method == "restrainByUserId":
-        Gs2SkillTreeRestrainByUserIdMethodCache.put_cache(
-            Gs2SkillTreeRestrainByUserIdResult.from_dict(_parse(result_payload)),
-            cache,
-            user_id,
-            null,
-            Gs2SkillTreeRestrainByUserIdRequest.from_dict(_parse(request_payload))
-        )
-        return
     if method == "describeStatuses":
         Gs2SkillTreeDescribeStatusesMethodCache.put_cache(
             Gs2SkillTreeDescribeStatusesResult.from_dict(_parse(result_payload)),
@@ -388,6 +352,24 @@ static func put_cache(
             user_id,
             null,
             Gs2SkillTreeResetByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "markResetByUserId":
+        Gs2SkillTreeMarkResetByUserIdMethodCache.put_cache(
+            Gs2SkillTreeMarkResetByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2SkillTreeMarkResetByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "restoreStatusByUserId":
+        Gs2SkillTreeRestoreStatusByUserIdMethodCache.put_cache(
+            Gs2SkillTreeRestoreStatusByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2SkillTreeRestoreStatusByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
     if method == "exportMaster":

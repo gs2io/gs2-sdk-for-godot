@@ -21,7 +21,6 @@ var description = null
 var metadata = null
 var release_verify_actions = null
 var release_consume_actions = null
-var restrain_return_rate = null
 var premise_node_names = null
 
 
@@ -55,11 +54,6 @@ func with_release_consume_actions(v) -> Gs2SkillTreeUpdateNodeModelMasterRequest
     return self
 
 
-func with_restrain_return_rate(v) -> Gs2SkillTreeUpdateNodeModelMasterRequest:
-    restrain_return_rate = v
-    return self
-
-
 func with_premise_node_names(v) -> Gs2SkillTreeUpdateNodeModelMasterRequest:
     premise_node_names = v
     return self
@@ -75,7 +69,6 @@ static func from_dict(data) -> Gs2SkillTreeUpdateNodeModelMasterRequest:
     ret.metadata = null if data.get("metadata") == null else str(data.get("metadata"))
     ret.release_verify_actions = null if data.get("releaseVerifyActions") == null else data.get("releaseVerifyActions").map(func(v): return Gs2VerifyAction.from_dict(v))
     ret.release_consume_actions = null if data.get("releaseConsumeActions") == null else data.get("releaseConsumeActions").map(func(v): return Gs2ConsumeAction.from_dict(v))
-    ret.restrain_return_rate = null if data.get("restrainReturnRate") == null else float(data.get("restrainReturnRate"))
     ret.premise_node_names = null if data.get("premiseNodeNames") == null else data.get("premiseNodeNames").map(func(v): return str(v))
     return ret
 
@@ -88,6 +81,5 @@ func to_dict() -> Dictionary:
     ret["metadata"] = metadata
     ret["releaseVerifyActions"] = null if release_verify_actions == null else release_verify_actions.map(func(v): return null if v == null else v.to_dict())
     ret["releaseConsumeActions"] = null if release_consume_actions == null else release_consume_actions.map(func(v): return null if v == null else v.to_dict())
-    ret["restrainReturnRate"] = restrain_return_rate
     ret["premiseNodeNames"] = premise_node_names
     return ret

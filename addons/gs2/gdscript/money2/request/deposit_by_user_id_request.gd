@@ -19,6 +19,7 @@ var namespace_name = null
 var user_id = null
 var slot = null
 var deposit_transactions = null
+var ignore_buff = null
 var time_offset_token = null
 var duplication_avoider = null
 
@@ -43,6 +44,11 @@ func with_deposit_transactions(v) -> Gs2Money2DepositByUserIdRequest:
     return self
 
 
+func with_ignore_buff(v) -> Gs2Money2DepositByUserIdRequest:
+    ignore_buff = v
+    return self
+
+
 func with_time_offset_token(v) -> Gs2Money2DepositByUserIdRequest:
     time_offset_token = v
     return self
@@ -61,6 +67,7 @@ static func from_dict(data) -> Gs2Money2DepositByUserIdRequest:
     ret.user_id = null if data.get("userId") == null else str(data.get("userId"))
     ret.slot = null if data.get("slot") == null else int(data.get("slot"))
     ret.deposit_transactions = null if data.get("depositTransactions") == null else data.get("depositTransactions").map(func(v): return Gs2Money2DepositTransaction.from_dict(v))
+    ret.ignore_buff = null if data.get("ignoreBuff") == null else bool(data.get("ignoreBuff"))
     ret.time_offset_token = null if data.get("timeOffsetToken") == null else str(data.get("timeOffsetToken"))
     return ret
 
@@ -71,5 +78,6 @@ func to_dict() -> Dictionary:
     ret["userId"] = user_id
     ret["slot"] = slot
     ret["depositTransactions"] = null if deposit_transactions == null else deposit_transactions.map(func(v): return null if v == null else v.to_dict())
+    ret["ignoreBuff"] = ignore_buff
     ret["timeOffsetToken"] = time_offset_token
     return ret

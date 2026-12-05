@@ -17,10 +17,12 @@ extends RefCounted
 
 var item = null
 var campaign_model = null
+var revert_acquire_actions = []
 
 
 static func from_model(model) -> Gs2SerialKeyEzUseSerialCodeResult:
     var ret = Gs2SerialKeyEzUseSerialCodeResult.new()
     ret.item = null if model.item == null else Gs2SerialKeyEzSerialKey.from_model(model.item)
     ret.campaign_model = null if model.campaign_model == null else Gs2SerialKeyEzCampaignModel.from_model(model.campaign_model)
+    ret.revert_acquire_actions = [] if model.revert_acquire_actions == null else model.revert_acquire_actions.map(func(v): return Gs2EzAcquireAction.from_model(v))
     return ret

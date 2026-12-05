@@ -161,6 +161,15 @@ static func put_cache(
             Gs2MissionRevertReceiveByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "batchRevertReceiveByUserId":
+        Gs2MissionBatchRevertReceiveByUserIdMethodCache.put_cache(
+            Gs2MissionBatchRevertReceiveByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2MissionBatchRevertReceiveByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "getComplete":
         Gs2MissionGetCompleteMethodCache.put_cache(
             Gs2MissionGetCompleteResult.from_dict(_parse(result_payload)),

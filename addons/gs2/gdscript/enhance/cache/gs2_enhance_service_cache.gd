@@ -417,6 +417,15 @@ static func put_cache(
             Gs2EnhanceEndByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "restoreProgressByUserId":
+        Gs2EnhanceRestoreProgressByUserIdMethodCache.put_cache(
+            Gs2EnhanceRestoreProgressByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2EnhanceRestoreProgressByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "deleteProgress":
         Gs2EnhanceDeleteProgressMethodCache.put_cache(
             Gs2EnhanceDeleteProgressResult.from_dict(_parse(result_payload)),

@@ -19,6 +19,7 @@ var status_id = null
 var user_id = null
 var property_id = null
 var released_node_names = null
+var revert_acquire_actions = null
 var created_at = null
 var updated_at = null
 var revision = null
@@ -41,6 +42,11 @@ func with_property_id(v) -> Gs2SkillTreeStatus:
 
 func with_released_node_names(v) -> Gs2SkillTreeStatus:
     released_node_names = v
+    return self
+
+
+func with_revert_acquire_actions(v) -> Gs2SkillTreeStatus:
+    revert_acquire_actions = v
     return self
 
 
@@ -122,6 +128,7 @@ static func from_dict(data) -> Gs2SkillTreeStatus:
     ret.user_id = null if data.get("userId") == null else str(data.get("userId"))
     ret.property_id = null if data.get("propertyId") == null else str(data.get("propertyId"))
     ret.released_node_names = null if data.get("releasedNodeNames") == null else data.get("releasedNodeNames").map(func(v): return str(v))
+    ret.revert_acquire_actions = null if data.get("revertAcquireActions") == null else data.get("revertAcquireActions").map(func(v): return Gs2AcquireAction.from_dict(v))
     ret.created_at = null if data.get("createdAt") == null else int(data.get("createdAt"))
     ret.updated_at = null if data.get("updatedAt") == null else int(data.get("updatedAt"))
     ret.revision = null if data.get("revision") == null else int(data.get("revision"))
@@ -134,6 +141,7 @@ func to_dict() -> Dictionary:
     ret["userId"] = user_id
     ret["propertyId"] = property_id
     ret["releasedNodeNames"] = released_node_names
+    ret["revertAcquireActions"] = null if revert_acquire_actions == null else revert_acquire_actions.map(func(v): return null if v == null else v.to_dict())
     ret["createdAt"] = created_at
     ret["updatedAt"] = updated_at
     ret["revision"] = revision

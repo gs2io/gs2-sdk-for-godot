@@ -18,6 +18,9 @@ extends RefCounted
 var _domain: Gs2ExchangeAwaitAccessTokenDomain
 var _game_session: Variant
 var _connection: Gs2Connection
+var revert_acquire_actions: Variant:
+    get:
+        return null if _domain.revert_acquire_actions == null else _domain.revert_acquire_actions.map(func(v): return Gs2EzAcquireAction.from_model(v))
 var namespace_name: Variant:
     get:
         return null if _domain == null else _domain.namespace_name
@@ -44,6 +47,21 @@ func acquire(
         _game_session,
         func(): return await _domain.acquire(
             Gs2ExchangeAcquireRequest.new(),
+            speculative_execute
+        )
+    )
+    if async_result.error != null:
+        return async_result
+    return Gs2AsyncResult.new(null if async_result.result == null else Gs2EzTransactionDomain.new(async_result.result), null)
+func cancel_await(
+    config = null,
+    speculative_execute: bool = true
+) -> Gs2AsyncResult:
+    var async_result = await _connection.run(
+        _game_session,
+        func(): return await _domain.cancel(
+            Gs2ExchangeCancelAwaitRequest.new()
+                .with_config(null if config == null else config.map(func(v): return null if v == null else v.to_model())),
             speculative_execute
         )
     )

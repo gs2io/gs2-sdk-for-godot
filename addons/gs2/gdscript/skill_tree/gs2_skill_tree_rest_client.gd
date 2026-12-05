@@ -374,8 +374,6 @@ func create_node_model_master(request: Gs2SkillTreeCreateNodeModelMasterRequest)
         body["releaseVerifyActions"] = request.release_verify_actions.map(func(v): return null if v == null else v.to_dict())
     if request.release_consume_actions != null:
         body["releaseConsumeActions"] = request.release_consume_actions.map(func(v): return null if v == null else v.to_dict())
-    if request.restrain_return_rate != null:
-        body["restrainReturnRate"] = request.restrain_return_rate
     if request.premise_node_names != null:
         body["premiseNodeNames"] = request.premise_node_names
     if request.request_id != null:
@@ -422,8 +420,6 @@ func update_node_model_master(request: Gs2SkillTreeUpdateNodeModelMasterRequest)
         body["releaseVerifyActions"] = request.release_verify_actions.map(func(v): return null if v == null else v.to_dict())
     if request.release_consume_actions != null:
         body["releaseConsumeActions"] = request.release_consume_actions.map(func(v): return null if v == null else v.to_dict())
-    if request.restrain_return_rate != null:
-        body["restrainReturnRate"] = request.restrain_return_rate
     if request.premise_node_names != null:
         body["premiseNodeNames"] = request.premise_node_names
     if request.request_id != null:
@@ -465,6 +461,8 @@ func mark_release_by_user_id(request: Gs2SkillTreeMarkReleaseByUserIdRequest) ->
         body["contextStack"] = request.context_stack
     if request.node_model_names != null:
         body["nodeModelNames"] = request.node_model_names
+    if request.revert_acquire_actions != null:
+        body["revertAcquireActions"] = request.revert_acquire_actions.map(func(v): return null if v == null else v.to_dict())
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:
@@ -530,108 +528,6 @@ func release_by_user_id(request: Gs2SkillTreeReleaseByUserIdRequest) -> Gs2Async
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2SkillTreeReleaseByUserIdResult.from_dict(response.body), null)
-
-
-func mark_restrain(request: Gs2SkillTreeMarkRestrainRequest) -> Gs2AsyncResult:
-    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "skill-tree").replace("{region}", session.region) + "/{namespaceName}/user/me/status/{propertyId}/node/restrain/mark"
-    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
-    url = url.replace("{propertyId}", "null" if (request.property_id == null or str(request.property_id) == "") else str(request.property_id))
-    var headers = create_authorized_headers()
-    var body = {}
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.node_model_names != null:
-        body["nodeModelNames"] = request.node_model_names
-    if request.request_id != null:
-        headers["X-GS2-REQUEST-ID"] = request.request_id
-    if request.access_token != null:
-        headers["X-GS2-ACCESS-TOKEN"] = request.access_token
-    if request.duplication_avoider != null:
-        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
-    if request.dry_run:
-        headers["X-GS2-DRY-RUN"] = "true"
-    var response = await session.send("POST", url, headers, {}, body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2SkillTreeMarkRestrainResult.from_dict(response.body), null)
-
-
-func mark_restrain_by_user_id(request: Gs2SkillTreeMarkRestrainByUserIdRequest) -> Gs2AsyncResult:
-    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "skill-tree").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/status/{propertyId}/node/restrain/mark"
-    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
-    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
-    url = url.replace("{propertyId}", "null" if (request.property_id == null or str(request.property_id) == "") else str(request.property_id))
-    var headers = create_authorized_headers()
-    var body = {}
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.node_model_names != null:
-        body["nodeModelNames"] = request.node_model_names
-    if request.request_id != null:
-        headers["X-GS2-REQUEST-ID"] = request.request_id
-    if request.duplication_avoider != null:
-        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
-    if request.time_offset_token != null:
-        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
-    if request.dry_run:
-        headers["X-GS2-DRY-RUN"] = "true"
-    var response = await session.send("POST", url, headers, {}, body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2SkillTreeMarkRestrainByUserIdResult.from_dict(response.body), null)
-
-
-func restrain(request: Gs2SkillTreeRestrainRequest) -> Gs2AsyncResult:
-    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "skill-tree").replace("{region}", session.region) + "/{namespaceName}/user/me/status/{propertyId}/node/restrain"
-    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
-    url = url.replace("{propertyId}", "null" if (request.property_id == null or str(request.property_id) == "") else str(request.property_id))
-    var headers = create_authorized_headers()
-    var body = {}
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.node_model_names != null:
-        body["nodeModelNames"] = request.node_model_names
-    if request.config != null:
-        body["config"] = request.config.map(func(v): return null if v == null else v.to_dict())
-    if request.request_id != null:
-        headers["X-GS2-REQUEST-ID"] = request.request_id
-    if request.access_token != null:
-        headers["X-GS2-ACCESS-TOKEN"] = request.access_token
-    if request.duplication_avoider != null:
-        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
-    if request.dry_run:
-        headers["X-GS2-DRY-RUN"] = "true"
-    var response = await session.send("POST", url, headers, {}, body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2SkillTreeRestrainResult.from_dict(response.body), null)
-
-
-func restrain_by_user_id(request: Gs2SkillTreeRestrainByUserIdRequest) -> Gs2AsyncResult:
-    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "skill-tree").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/status/{propertyId}/node/restrain"
-    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
-    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
-    url = url.replace("{propertyId}", "null" if (request.property_id == null or str(request.property_id) == "") else str(request.property_id))
-    var headers = create_authorized_headers()
-    var body = {}
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.node_model_names != null:
-        body["nodeModelNames"] = request.node_model_names
-    if request.config != null:
-        body["config"] = request.config.map(func(v): return null if v == null else v.to_dict())
-    if request.request_id != null:
-        headers["X-GS2-REQUEST-ID"] = request.request_id
-    if request.duplication_avoider != null:
-        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
-    if request.time_offset_token != null:
-        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
-    if request.dry_run:
-        headers["X-GS2-DRY-RUN"] = "true"
-    var response = await session.send("POST", url, headers, {}, body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2SkillTreeRestrainByUserIdResult.from_dict(response.body), null)
 
 
 func describe_statuses(request: Gs2SkillTreeDescribeStatusesRequest) -> Gs2AsyncResult:
@@ -818,6 +714,53 @@ func reset_by_user_id(request: Gs2SkillTreeResetByUserIdRequest) -> Gs2AsyncResu
     return Gs2AsyncResult.new(Gs2SkillTreeResetByUserIdResult.from_dict(response.body), null)
 
 
+func mark_reset_by_user_id(request: Gs2SkillTreeMarkResetByUserIdRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "skill-tree").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/status/{propertyId}/reset/mark"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    url = url.replace("{propertyId}", "null" if (request.property_id == null or str(request.property_id) == "") else str(request.property_id))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2SkillTreeMarkResetByUserIdResult.from_dict(response.body), null)
+
+
+func restore_status_by_user_id(request: Gs2SkillTreeRestoreStatusByUserIdRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "skill-tree").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/status/restore"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.status != null:
+        body["status"] = request.status.to_dict()
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2SkillTreeRestoreStatusByUserIdResult.from_dict(response.body), null)
+
+
 func mark_release_by_stamp_sheet(request: Gs2SkillTreeMarkReleaseByStampSheetRequest) -> Gs2AsyncResult:
     var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "skill-tree").replace("{region}", session.region) + "/stamp/status/release"
     var headers = create_authorized_headers()
@@ -838,8 +781,8 @@ func mark_release_by_stamp_sheet(request: Gs2SkillTreeMarkReleaseByStampSheetReq
     return Gs2AsyncResult.new(Gs2SkillTreeMarkReleaseByStampSheetResult.from_dict(response.body), null)
 
 
-func mark_restrain_by_stamp_task(request: Gs2SkillTreeMarkRestrainByStampTaskRequest) -> Gs2AsyncResult:
-    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "skill-tree").replace("{region}", session.region) + "/stamp/status/restrain"
+func mark_reset_by_stamp_task(request: Gs2SkillTreeMarkResetByStampTaskRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "skill-tree").replace("{region}", session.region) + "/stamp/status/reset/mark"
     var headers = create_authorized_headers()
     var body = {}
     if request.context_stack != null:
@@ -855,7 +798,27 @@ func mark_restrain_by_stamp_task(request: Gs2SkillTreeMarkRestrainByStampTaskReq
     var response = await session.send("POST", url, headers, {}, body)
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2SkillTreeMarkRestrainByStampTaskResult.from_dict(response.body), null)
+    return Gs2AsyncResult.new(Gs2SkillTreeMarkResetByStampTaskResult.from_dict(response.body), null)
+
+
+func restore_status_by_stamp_sheet(request: Gs2SkillTreeRestoreStatusByStampSheetRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "skill-tree").replace("{region}", session.region) + "/stamp/status/restore"
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.stamp_sheet != null:
+        body["stampSheet"] = request.stamp_sheet
+    if request.key_id != null:
+        body["keyId"] = request.key_id
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2SkillTreeRestoreStatusByStampSheetResult.from_dict(response.body), null)
 
 
 func verify_status_by_stamp_task(request: Gs2SkillTreeVerifyStatusByStampTaskRequest) -> Gs2AsyncResult:

@@ -546,6 +546,10 @@ func trigger_by_user_id(request: Gs2ScheduleTriggerByUserIdRequest) -> Gs2AsyncR
         body["ttl"] = request.ttl
     if request.event_id != null:
         body["eventId"] = request.event_id
+    if request.triggered_at != null:
+        body["triggeredAt"] = request.triggered_at
+    if request.expires_at != null:
+        body["expiresAt"] = request.expires_at
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:

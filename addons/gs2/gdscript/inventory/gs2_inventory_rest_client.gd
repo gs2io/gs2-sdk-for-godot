@@ -1743,6 +1743,8 @@ func acquire_item_set_by_user_id(request: Gs2InventoryAcquireItemSetByUserIdRequ
         body["createNewItemSet"] = request.create_new_item_set
     if request.item_set_name != null:
         body["itemSetName"] = request.item_set_name
+    if request.ignore_buff != null:
+        body["ignoreBuff"] = request.ignore_buff
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:
@@ -1826,6 +1828,8 @@ func consume_item_set_by_user_id(request: Gs2InventoryConsumeItemSetByUserIdRequ
         body["consumeCount"] = request.consume_count
     if request.item_set_name != null:
         body["itemSetName"] = request.item_set_name
+    if request.ignore_buff != null:
+        body["ignoreBuff"] = request.ignore_buff
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:
@@ -2466,6 +2470,8 @@ func acquire_simple_items_by_user_id(request: Gs2InventoryAcquireSimpleItemsByUs
         body["contextStack"] = request.context_stack
     if request.acquire_counts != null:
         body["acquireCounts"] = request.acquire_counts.map(func(v): return null if v == null else v.to_dict())
+    if request.ignore_buff != null:
+        body["ignoreBuff"] = request.ignore_buff
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:
@@ -2515,6 +2521,8 @@ func consume_simple_items_by_user_id(request: Gs2InventoryConsumeSimpleItemsByUs
         body["contextStack"] = request.context_stack
     if request.consume_counts != null:
         body["consumeCounts"] = request.consume_counts.map(func(v): return null if v == null else v.to_dict())
+    if request.ignore_buff != null:
+        body["ignoreBuff"] = request.ignore_buff
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:
@@ -2818,6 +2826,8 @@ func acquire_big_item_by_user_id(request: Gs2InventoryAcquireBigItemByUserIdRequ
         body["contextStack"] = request.context_stack
     if request.acquire_count != null:
         body["acquireCount"] = request.acquire_count
+    if request.ignore_buff != null:
+        body["ignoreBuff"] = request.ignore_buff
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:
@@ -2869,6 +2879,8 @@ func consume_big_item_by_user_id(request: Gs2InventoryConsumeBigItemByUserIdRequ
         body["contextStack"] = request.context_stack
     if request.consume_count != null:
         body["consumeCount"] = request.consume_count
+    if request.ignore_buff != null:
+        body["ignoreBuff"] = request.ignore_buff
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:

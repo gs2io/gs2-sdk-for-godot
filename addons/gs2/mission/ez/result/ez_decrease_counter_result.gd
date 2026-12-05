@@ -17,10 +17,12 @@ extends RefCounted
 
 var item = null
 var changed_completes = []
+var revert_acquire_actions = []
 
 
 static func from_model(model) -> Gs2MissionEzDecreaseCounterResult:
     var ret = Gs2MissionEzDecreaseCounterResult.new()
     ret.item = null if model.item == null else Gs2MissionEzCounter.from_model(model.item)
     ret.changed_completes = [] if model.changed_completes == null else model.changed_completes.map(func(v): return Gs2MissionEzComplete.from_model(v))
+    ret.revert_acquire_actions = [] if model.revert_acquire_actions == null else model.revert_acquire_actions.map(func(v): return Gs2EzAcquireAction.from_model(v))
     return ret

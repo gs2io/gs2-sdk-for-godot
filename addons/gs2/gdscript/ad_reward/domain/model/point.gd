@@ -18,6 +18,7 @@ var _gs2: Gs2DomainCore
 var _client: Gs2AdRewardRestClient
 var namespace_name: Variant = null
 var user_id: Variant = null
+var revert_acquire_actions: Variant = null
 
 
 func _init(

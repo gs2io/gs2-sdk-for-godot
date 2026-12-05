@@ -18,6 +18,7 @@ var _gs2: Gs2DomainCore
 var _client: Gs2DictionaryRestClient
 var namespace_name: Variant = null
 var user_id: Variant = null
+var revert_acquire_actions: Variant = null
 var next_page_token: Variant = null
 
 
@@ -105,6 +106,7 @@ func delete_entries(
                 (null if v == null else v.user_id),
                 (null if v == null else v.name)
             ))
+    self.revert_acquire_actions = null if result == null else result.revert_acquire_actions
     return Gs2AsyncResult.new(domain, null)
 
 

@@ -1060,6 +1060,8 @@ func consume_stamina_by_user_id(request: Gs2StaminaConsumeStaminaByUserIdRequest
         body["contextStack"] = request.context_stack
     if request.consume_value != null:
         body["consumeValue"] = request.consume_value
+    if request.ignore_buff != null:
+        body["ignoreBuff"] = request.ignore_buff
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:
@@ -1130,6 +1132,8 @@ func recover_stamina_by_user_id(request: Gs2StaminaRecoverStaminaByUserIdRequest
         body["contextStack"] = request.context_stack
     if request.recover_value != null:
         body["recoverValue"] = request.recover_value
+    if request.ignore_buff != null:
+        body["ignoreBuff"] = request.ignore_buff
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:

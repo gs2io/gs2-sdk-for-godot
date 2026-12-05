@@ -22,6 +22,7 @@ var user_id: Variant:
     get:
         return null if access_token == null else access_token.user_id
 var stamina_name: Variant = null
+var revert_acquire_actions: Variant = null
 var overflow_value: Variant = null
 
 

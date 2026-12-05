@@ -20,6 +20,7 @@ var namespace_name: Variant = null
 var user_id: Variant = null
 var slot: Variant = null
 var price: Variant = null
+var revert_acquire_actions: Variant = null
 
 
 func _init(

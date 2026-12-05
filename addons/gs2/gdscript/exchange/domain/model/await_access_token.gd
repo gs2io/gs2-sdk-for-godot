@@ -22,6 +22,7 @@ var user_id: Variant:
     get:
         return null if access_token == null else access_token.user_id
 var await_name: Variant = null
+var revert_acquire_actions: Variant = null
 
 
 func _init(
@@ -81,6 +82,52 @@ func acquire(
         (null if access_token == null else access_token.time_offset),
         request,
         func(): return await _client.acquire(request)
+    )
+    if async_result.error != null:
+        return async_result
+    var result = async_result.result
+    var transaction = Gs2TransactionDomainFactory.to_transaction(
+        _gs2,
+        access_token,
+        false if result.auto_run_stamp_sheet == null else result.auto_run_stamp_sheet,
+        result.transaction_id,
+        result.stamp_sheet,
+        result.stamp_sheet_encryption_key_id,
+        result.atomic_commit,
+        result.transaction_result,
+        result.metadata
+    )
+    if result.stamp_sheet != null:
+        var wait_result = await transaction.wait(true)
+        if wait_result.error != null:
+            return wait_result
+    return Gs2AsyncResult.new(transaction, null)
+
+
+func cancel(
+    request: Gs2ExchangeCancelAwaitRequest,
+    speculative_execute: bool = true
+) -> Gs2AsyncResult:
+    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
+    request = request.with_namespace_name(namespace_name)
+    request = request.with_access_token(null if access_token == null else access_token.token)
+    request = request.with_await_name(await_name)
+    if speculative_execute:
+        var speculative_result = await Gs2ExchangeCancelAwaitByUserIdTransactionSpeculativeExecutor.execute(
+            _gs2,
+            access_token,
+            Gs2ExchangeCancelAwaitByUserIdRequest.from_dict(request.to_dict())
+        )
+        if speculative_result.error != null:
+            return speculative_result
+        if speculative_result.result is Callable:
+            speculative_result.result.call()
+    var async_result = await Gs2ExchangeCancelAwaitMethodCache.invoke(
+        _gs2.cache,
+        user_id,
+        (null if access_token == null else access_token.time_offset),
+        request,
+        func(): return await _client.cancel_await(request)
     )
     if async_result.error != null:
         return async_result

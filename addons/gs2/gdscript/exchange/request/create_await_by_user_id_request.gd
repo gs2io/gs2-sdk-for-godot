@@ -20,6 +20,7 @@ var user_id = null
 var rate_name = null
 var count = null
 var config = null
+var revert_acquire_actions = null
 var time_offset_token = null
 var duplication_avoider = null
 
@@ -49,6 +50,11 @@ func with_config(v) -> Gs2ExchangeCreateAwaitByUserIdRequest:
     return self
 
 
+func with_revert_acquire_actions(v) -> Gs2ExchangeCreateAwaitByUserIdRequest:
+    revert_acquire_actions = v
+    return self
+
+
 func with_time_offset_token(v) -> Gs2ExchangeCreateAwaitByUserIdRequest:
     time_offset_token = v
     return self
@@ -68,6 +74,7 @@ static func from_dict(data) -> Gs2ExchangeCreateAwaitByUserIdRequest:
     ret.rate_name = null if data.get("rateName") == null else str(data.get("rateName"))
     ret.count = null if data.get("count") == null else int(data.get("count"))
     ret.config = null if data.get("config") == null else data.get("config").map(func(v): return Gs2ExchangeConfig.from_dict(v))
+    ret.revert_acquire_actions = null if data.get("revertAcquireActions") == null else data.get("revertAcquireActions").map(func(v): return Gs2AcquireAction.from_dict(v))
     ret.time_offset_token = null if data.get("timeOffsetToken") == null else str(data.get("timeOffsetToken"))
     return ret
 
@@ -79,5 +86,6 @@ func to_dict() -> Dictionary:
     ret["rateName"] = rate_name
     ret["count"] = count
     ret["config"] = null if config == null else config.map(func(v): return null if v == null else v.to_dict())
+    ret["revertAcquireActions"] = null if revert_acquire_actions == null else revert_acquire_actions.map(func(v): return null if v == null else v.to_dict())
     ret["timeOffsetToken"] = time_offset_token
     return ret

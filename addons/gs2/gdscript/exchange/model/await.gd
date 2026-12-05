@@ -22,6 +22,7 @@ var name = null
 var count = null
 var skip_seconds = null
 var config = null
+var revert_acquire_actions = null
 var acquirable_at = null
 var exchanged_at = null
 var created_at = null
@@ -60,6 +61,11 @@ func with_skip_seconds(v) -> Gs2ExchangeAwait:
 
 func with_config(v) -> Gs2ExchangeAwait:
     config = v
+    return self
+
+
+func with_revert_acquire_actions(v) -> Gs2ExchangeAwait:
+    revert_acquire_actions = v
     return self
 
 
@@ -149,6 +155,7 @@ static func from_dict(data) -> Gs2ExchangeAwait:
     ret.count = null if data.get("count") == null else int(data.get("count"))
     ret.skip_seconds = null if data.get("skipSeconds") == null else int(data.get("skipSeconds"))
     ret.config = null if data.get("config") == null else data.get("config").map(func(v): return Gs2ExchangeConfig.from_dict(v))
+    ret.revert_acquire_actions = null if data.get("revertAcquireActions") == null else data.get("revertAcquireActions").map(func(v): return Gs2AcquireAction.from_dict(v))
     ret.acquirable_at = null if data.get("acquirableAt") == null else int(data.get("acquirableAt"))
     ret.exchanged_at = null if data.get("exchangedAt") == null else int(data.get("exchangedAt"))
     ret.created_at = null if data.get("createdAt") == null else int(data.get("createdAt"))
@@ -165,6 +172,7 @@ func to_dict() -> Dictionary:
     ret["count"] = count
     ret["skipSeconds"] = skip_seconds
     ret["config"] = null if config == null else config.map(func(v): return null if v == null else v.to_dict())
+    ret["revertAcquireActions"] = null if revert_acquire_actions == null else revert_acquire_actions.map(func(v): return null if v == null else v.to_dict())
     ret["acquirableAt"] = acquirable_at
     ret["exchangedAt"] = exchanged_at
     ret["createdAt"] = created_at

@@ -277,62 +277,6 @@ func get_counter_by_user_id(request: Gs2LimitGetCounterByUserIdRequest) -> Gs2As
     return Gs2AsyncResult.new(Gs2LimitGetCounterByUserIdResult.from_dict(response.body), null)
 
 
-func count_up(request: Gs2LimitCountUpRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.limit_name != null:
-        body["limitName"] = request.limit_name
-    if request.counter_name != null:
-        body["counterName"] = request.counter_name
-    if request.access_token != null:
-        body["accessToken"] = request.access_token
-    if request.count_up_value != null:
-        body["countUpValue"] = request.count_up_value
-    if request.max_value != null:
-        body["maxValue"] = request.max_value
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.access_token != null:
-        body["xGs2AccessToken"] = request.access_token
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("limit", "counter", "countUp", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, Gs2LimitErrorResolver.resolve("CountUp", response.error))
-    return Gs2AsyncResult.new(Gs2LimitCountUpResult.from_dict(response.body), null)
-
-
-func count_up_by_user_id(request: Gs2LimitCountUpByUserIdRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.limit_name != null:
-        body["limitName"] = request.limit_name
-    if request.counter_name != null:
-        body["counterName"] = request.counter_name
-    if request.user_id != null:
-        body["userId"] = request.user_id
-    if request.count_up_value != null:
-        body["countUpValue"] = request.count_up_value
-    if request.max_value != null:
-        body["maxValue"] = request.max_value
-    if request.time_offset_token != null:
-        body["timeOffsetToken"] = request.time_offset_token
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("limit", "counter", "countUpByUserId", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, Gs2LimitErrorResolver.resolve("CountUpByUserId", response.error))
-    return Gs2AsyncResult.new(Gs2LimitCountUpByUserIdResult.from_dict(response.body), null)
-
-
 func count_down_by_user_id(request: Gs2LimitCountDownByUserIdRequest) -> Gs2AsyncResult:
     var body = {}
     if request.namespace_name != null:

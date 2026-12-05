@@ -22,6 +22,7 @@ var lock_time = 0
 var verify_actions = []
 var consume_actions = []
 var acquire_actions = []
+var cancel_mode = null
 
 
 func with_name(v) -> Gs2ExchangeEzRateModel:
@@ -59,6 +60,11 @@ func with_acquire_actions(v) -> Gs2ExchangeEzRateModel:
     return self
 
 
+func with_cancel_mode(v) -> Gs2ExchangeEzRateModel:
+    cancel_mode = v
+    return self
+
+
 func to_model() -> Gs2ExchangeRateModel:
     var ret = Gs2ExchangeRateModel.new()
     ret.name = name
@@ -68,6 +74,7 @@ func to_model() -> Gs2ExchangeRateModel:
     ret.verify_actions = null if verify_actions == null else verify_actions.map(func(v): return null if v == null else v.to_model())
     ret.consume_actions = null if consume_actions == null else consume_actions.map(func(v): return null if v == null else v.to_model())
     ret.acquire_actions = null if acquire_actions == null else acquire_actions.map(func(v): return null if v == null else v.to_model())
+    ret.cancel_mode = cancel_mode
     return ret
 
 
@@ -80,4 +87,5 @@ static func from_model(model) -> Gs2ExchangeEzRateModel:
     ret.verify_actions = [] if model.verify_actions == null else model.verify_actions.map(func(v): return Gs2EzVerifyAction.from_model(v))
     ret.consume_actions = [] if model.consume_actions == null else model.consume_actions.map(func(v): return Gs2EzConsumeAction.from_model(v))
     ret.acquire_actions = [] if model.acquire_actions == null else model.acquire_actions.map(func(v): return Gs2EzAcquireAction.from_model(v))
+    ret.cancel_mode = model.cancel_mode
     return ret

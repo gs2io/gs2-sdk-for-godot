@@ -19,6 +19,7 @@ var namespace_name = null
 var user_id = null
 var property_id = null
 var node_model_names = null
+var revert_acquire_actions = null
 var time_offset_token = null
 var duplication_avoider = null
 
@@ -43,6 +44,11 @@ func with_node_model_names(v) -> Gs2SkillTreeMarkReleaseByUserIdRequest:
     return self
 
 
+func with_revert_acquire_actions(v) -> Gs2SkillTreeMarkReleaseByUserIdRequest:
+    revert_acquire_actions = v
+    return self
+
+
 func with_time_offset_token(v) -> Gs2SkillTreeMarkReleaseByUserIdRequest:
     time_offset_token = v
     return self
@@ -61,6 +67,7 @@ static func from_dict(data) -> Gs2SkillTreeMarkReleaseByUserIdRequest:
     ret.user_id = null if data.get("userId") == null else str(data.get("userId"))
     ret.property_id = null if data.get("propertyId") == null else str(data.get("propertyId"))
     ret.node_model_names = null if data.get("nodeModelNames") == null else data.get("nodeModelNames").map(func(v): return str(v))
+    ret.revert_acquire_actions = null if data.get("revertAcquireActions") == null else data.get("revertAcquireActions").map(func(v): return Gs2AcquireAction.from_dict(v))
     ret.time_offset_token = null if data.get("timeOffsetToken") == null else str(data.get("timeOffsetToken"))
     return ret
 
@@ -71,5 +78,6 @@ func to_dict() -> Dictionary:
     ret["userId"] = user_id
     ret["propertyId"] = property_id
     ret["nodeModelNames"] = node_model_names
+    ret["revertAcquireActions"] = null if revert_acquire_actions == null else revert_acquire_actions.map(func(v): return null if v == null else v.to_dict())
     ret["timeOffsetToken"] = time_offset_token
     return ret

@@ -21,6 +21,8 @@ var user_id = null
 var trigger_strategy = null
 var ttl = null
 var event_id = null
+var triggered_at = null
+var expires_at = null
 var time_offset_token = null
 var duplication_avoider = null
 
@@ -55,6 +57,16 @@ func with_event_id(v) -> Gs2ScheduleTriggerByUserIdRequest:
     return self
 
 
+func with_triggered_at(v) -> Gs2ScheduleTriggerByUserIdRequest:
+    triggered_at = v
+    return self
+
+
+func with_expires_at(v) -> Gs2ScheduleTriggerByUserIdRequest:
+    expires_at = v
+    return self
+
+
 func with_time_offset_token(v) -> Gs2ScheduleTriggerByUserIdRequest:
     time_offset_token = v
     return self
@@ -75,6 +87,8 @@ static func from_dict(data) -> Gs2ScheduleTriggerByUserIdRequest:
     ret.trigger_strategy = null if data.get("triggerStrategy") == null else str(data.get("triggerStrategy"))
     ret.ttl = null if data.get("ttl") == null else int(data.get("ttl"))
     ret.event_id = null if data.get("eventId") == null else str(data.get("eventId"))
+    ret.triggered_at = null if data.get("triggeredAt") == null else int(data.get("triggeredAt"))
+    ret.expires_at = null if data.get("expiresAt") == null else int(data.get("expiresAt"))
     ret.time_offset_token = null if data.get("timeOffsetToken") == null else str(data.get("timeOffsetToken"))
     return ret
 
@@ -87,5 +101,7 @@ func to_dict() -> Dictionary:
     ret["triggerStrategy"] = trigger_strategy
     ret["ttl"] = ttl
     ret["eventId"] = event_id
+    ret["triggeredAt"] = triggered_at
+    ret["expiresAt"] = expires_at
     ret["timeOffsetToken"] = time_offset_token
     return ret

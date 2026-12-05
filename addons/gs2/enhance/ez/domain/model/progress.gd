@@ -23,6 +23,9 @@ var acquire_experience: Variant:
 var bonus_rate: Variant:
     get:
         return _domain.bonus_rate
+var revert_acquire_actions: Variant:
+    get:
+        return null if _domain.revert_acquire_actions == null else _domain.revert_acquire_actions.map(func(v): return Gs2EzAcquireAction.from_model(v))
 var namespace_name: Variant:
     get:
         return null if _domain == null else _domain.namespace_name

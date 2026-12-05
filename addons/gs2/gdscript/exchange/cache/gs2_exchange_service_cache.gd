@@ -462,6 +462,24 @@ static func put_cache(
             Gs2ExchangeAcquireByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "cancelAwait":
+        Gs2ExchangeCancelAwaitMethodCache.put_cache(
+            Gs2ExchangeCancelAwaitResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2ExchangeCancelAwaitRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "cancelAwaitByUserId":
+        Gs2ExchangeCancelAwaitByUserIdMethodCache.put_cache(
+            Gs2ExchangeCancelAwaitByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2ExchangeCancelAwaitByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "acquireForceByUserId":
         Gs2ExchangeAcquireForceByUserIdMethodCache.put_cache(
             Gs2ExchangeAcquireForceByUserIdResult.from_dict(_parse(result_payload)),
@@ -478,6 +496,15 @@ static func put_cache(
             user_id,
             null,
             Gs2ExchangeSkipByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "restoreAwaitByUserId":
+        Gs2ExchangeRestoreAwaitByUserIdMethodCache.put_cache(
+            Gs2ExchangeRestoreAwaitByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2ExchangeRestoreAwaitByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
     if method == "deleteAwait":

@@ -421,32 +421,14 @@ func get_progress_by_user_id(request: Gs2EnhanceGetProgressByUserIdRequest) -> G
     return Gs2AsyncResult.new(Gs2EnhanceGetProgressByUserIdResult.from_dict(response.body), null)
 
 
-func delete_progress(request: Gs2EnhanceDeleteProgressRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.access_token != null:
-        body["accessToken"] = request.access_token
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.access_token != null:
-        body["xGs2AccessToken"] = request.access_token
-    if request.duplication_avoider != null:
-        body["xGs2DuplicationAvoider"] = request.duplication_avoider
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("enhance", "progress", "deleteProgress", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2EnhanceDeleteProgressResult.from_dict(response.body), null)
-
-
-func delete_progress_by_user_id(request: Gs2EnhanceDeleteProgressByUserIdRequest) -> Gs2AsyncResult:
+func restore_progress_by_user_id(request: Gs2EnhanceRestoreProgressByUserIdRequest) -> Gs2AsyncResult:
     var body = {}
     if request.namespace_name != null:
         body["namespaceName"] = request.namespace_name
     if request.user_id != null:
         body["userId"] = request.user_id
+    if request.progress != null:
+        body["progress"] = request.progress.to_dict()
     if request.time_offset_token != null:
         body["timeOffsetToken"] = request.time_offset_token
     if request.context_stack != null:
@@ -455,10 +437,10 @@ func delete_progress_by_user_id(request: Gs2EnhanceDeleteProgressByUserIdRequest
         body["xGs2DuplicationAvoider"] = request.duplication_avoider
     if request.dry_run:
         body["xGs2DryRun"] = "true"
-    var response = await session.send("enhance", "progress", "deleteProgressByUserId", body)
+    var response = await session.send("enhance", "progress", "restoreProgressByUserId", body)
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2EnhanceDeleteProgressByUserIdResult.from_dict(response.body), null)
+    return Gs2AsyncResult.new(Gs2EnhanceRestoreProgressByUserIdResult.from_dict(response.body), null)
 
 
 func create_progress_by_stamp_sheet(request: Gs2EnhanceCreateProgressByStampSheetRequest) -> Gs2AsyncResult:
@@ -475,6 +457,22 @@ func create_progress_by_stamp_sheet(request: Gs2EnhanceCreateProgressByStampShee
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2EnhanceCreateProgressByStampSheetResult.from_dict(response.body), null)
+
+
+func restore_progress_by_stamp_sheet(request: Gs2EnhanceRestoreProgressByStampSheetRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.stamp_sheet != null:
+        body["stampSheet"] = request.stamp_sheet
+    if request.key_id != null:
+        body["keyId"] = request.key_id
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("enhance", "progress", "restoreProgressByStampSheet", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2EnhanceRestoreProgressByStampSheetResult.from_dict(response.body), null)
 
 
 func pre_update_current_rate_master(request: Gs2EnhancePreUpdateCurrentRateMasterRequest) -> Gs2AsyncResult:

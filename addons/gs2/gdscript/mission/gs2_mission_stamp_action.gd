@@ -44,6 +44,8 @@ static func verify_action_to_request(action: Gs2VerifyAction):
 static func acquire_action_to_request(action: Gs2AcquireAction):
     if action.action == "Gs2Mission:RevertReceiveByUserId":
         return Gs2MissionRevertReceiveByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2Mission:BatchRevertReceiveByUserId":
+        return Gs2MissionBatchRevertReceiveByUserIdRequest.from_dict(JSON.parse_string(action.request))
     if action.action == "Gs2Mission:IncreaseCounterByUserId":
         return Gs2MissionIncreaseCounterByUserIdRequest.from_dict(JSON.parse_string(action.request))
     if action.action == "Gs2Mission:SetCounterByUserId":

@@ -21,6 +21,7 @@ var access_token: Gs2AuthAccessToken
 var user_id: Variant:
     get:
         return null if access_token == null else access_token.user_id
+var revert_acquire_actions: Variant = null
 var next_page_token: Variant = null
 
 
@@ -60,6 +61,7 @@ func delete_entries(
                 access_token,
                 (null if v == null else v.name)
             ))
+    self.revert_acquire_actions = null if result == null else result.revert_acquire_actions
     return Gs2AsyncResult.new(domain, null)
 
 

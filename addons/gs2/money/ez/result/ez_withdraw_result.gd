@@ -17,10 +17,12 @@ extends RefCounted
 
 var item = null
 var price = 0
+var revert_acquire_actions = []
 
 
 static func from_model(model) -> Gs2MoneyEzWithdrawResult:
     var ret = Gs2MoneyEzWithdrawResult.new()
     ret.item = null if model.item == null else Gs2MoneyEzWallet.from_model(model.item)
     ret.price = 0 if model.price == null else model.price
+    ret.revert_acquire_actions = [] if model.revert_acquire_actions == null else model.revert_acquire_actions.map(func(v): return Gs2EzAcquireAction.from_model(v))
     return ret
