@@ -430,4 +430,22 @@ static func put_cache(
             Gs2LogDescribeLabelValuesRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "queryResourceFlow":
+        Gs2LogQueryResourceFlowMethodCache.put_cache(
+            Gs2LogQueryResourceFlowResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2LogQueryResourceFlowRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "describeResourceFlowPivots":
+        Gs2LogDescribeResourceFlowPivotsMethodCache.put_cache(
+            Gs2LogDescribeResourceFlowPivotsResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2LogDescribeResourceFlowPivotsRequest.from_dict(_parse(request_payload))
+        )
+        return
     pass

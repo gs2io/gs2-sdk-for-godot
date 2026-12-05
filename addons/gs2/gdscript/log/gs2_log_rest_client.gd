@@ -1099,3 +1099,51 @@ func describe_label_values(request: Gs2LogDescribeLabelValuesRequest) -> Gs2Asyn
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2LogDescribeLabelValuesResult.from_dict(response.body), null)
+
+
+func query_resource_flow(request: Gs2LogQueryResourceFlowRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "log").replace("{region}", session.region) + "/{namespaceName}/metrics/resourceFlow"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.begin != null:
+        body["begin"] = request.begin
+    if request.end != null:
+        body["end"] = request.end
+    if request.pivot_type != null:
+        body["pivotType"] = request.pivot_type
+    if request.pivot_key != null:
+        body["pivotKey"] = request.pivot_key
+    if request.max_nodes_per_column != null:
+        body["maxNodesPerColumn"] = request.max_nodes_per_column
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2LogQueryResourceFlowResult.from_dict(response.body), null)
+
+
+func describe_resource_flow_pivots(request: Gs2LogDescribeResourceFlowPivotsRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "log").replace("{region}", session.region) + "/{namespaceName}/metrics/resourceFlow/pivots"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.begin != null:
+        body["begin"] = request.begin
+    if request.end != null:
+        body["end"] = request.end
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2LogDescribeResourceFlowPivotsResult.from_dict(response.body), null)

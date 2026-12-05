@@ -20,6 +20,24 @@ var _connection: Gs2Connection
 var status: Variant:
     get:
         return _domain.status
+var nodes: Variant:
+    get:
+        return null if _domain.nodes == null else _domain.nodes.map(func(v): return Gs2LogEzResourceFlowNode.from_model(v))
+var links: Variant:
+    get:
+        return null if _domain.links == null else _domain.links.map(func(v): return Gs2LogEzResourceFlowLink.from_model(v))
+var triggers: Variant:
+    get:
+        return null if _domain.triggers == null else _domain.triggers.map(func(v): return Gs2LogEzResourceFlowTrigger.from_model(v))
+var acquired: Variant:
+    get:
+        return _domain.acquired
+var consumed: Variant:
+    get:
+        return _domain.consumed
+var units: Variant:
+    get:
+        return _domain.units
 var next_page_token: Variant:
     get:
         return _domain.next_page_token

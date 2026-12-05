@@ -18,6 +18,12 @@ var _gs2: Gs2DomainCore
 var _client: Gs2LogRestClient
 var namespace_name: Variant = null
 var name: Variant = null
+var nodes: Variant = null
+var links: Variant = null
+var triggers: Variant = null
+var acquired: Variant = null
+var consumed: Variant = null
+var units: Variant = null
 
 
 func _init(
