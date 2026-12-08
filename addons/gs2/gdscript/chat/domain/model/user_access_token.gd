@@ -135,3 +135,62 @@ func subscribe(
         access_token,
         room_name
     )
+
+
+func post_bans(
+) -> Gs2ChatDescribePostBansIterator:
+    return Gs2ChatDescribePostBansIterator.new(
+        _gs2,
+        _client,
+        namespace_name,
+        access_token
+    )
+
+
+func subscribe_post_bans(
+    callback: Callable
+) -> int:
+    return _gs2.cache.list_subscribe(
+        "Gs2ChatPostBan",
+        Gs2ChatPostBanCache.cache_parent_key(
+            namespace_name,
+            user_id,
+            null if access_token == null else access_token.time_offset
+        ),
+        callback
+    )
+
+
+func unsubscribe_post_bans(
+    callback_id: int
+) -> void:
+    _gs2.cache.list_unsubscribe(
+        "Gs2ChatPostBan",
+        Gs2ChatPostBanCache.cache_parent_key(
+            namespace_name,
+            user_id,
+            null if access_token == null else access_token.time_offset
+        ),
+        callback_id
+    )
+
+
+func invalidate_post_bans(
+) -> void:
+    _gs2.cache.clear_list_cache(
+        "Gs2ChatPostBan",
+        Gs2ChatPostBanCache.cache_parent_key(
+            namespace_name,
+            user_id,
+            null if access_token == null else access_token.time_offset
+        )
+    )
+func post_ban(
+    post_ban_name
+) -> Gs2ChatPostBanAccessTokenDomain:
+    return Gs2ChatPostBanAccessTokenDomain.new(
+        _gs2,
+        namespace_name,
+        access_token,
+        post_ban_name
+    )

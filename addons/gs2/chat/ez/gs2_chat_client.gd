@@ -186,6 +186,20 @@ func update_subscribe_setting(game_session, namespace_name, room_name, notificat
     return Gs2AsyncResult.new(null if async_result.result == null else Gs2ChatEzUpdateSubscribeSettingResult.from_model(async_result.result), null)
 
 
+func list_post_bans(game_session, namespace_name, page_token = null, limit = null) -> Gs2AsyncResult:
+    var request_action = func():
+        var request = Gs2ChatDescribePostBansRequest.new()
+        request.namespace_name = namespace_name
+        request.access_token = game_session.access_token.token
+        request.page_token = page_token
+        request.limit = limit
+        return await _rest_client.describe_post_bans(request)
+    var async_result = await _connection.run(game_session, request_action)
+    if async_result.error != null:
+        return Gs2AsyncResult.new(null, async_result.error)
+    return Gs2AsyncResult.new(null if async_result.result == null else Gs2ChatEzListPostBansResult.from_model(async_result.result), null)
+
+
 func get_category_model(namespace_name, category) -> Gs2AsyncResult:
     var request_action = func():
         var request = Gs2ChatGetCategoryModelRequest.new()

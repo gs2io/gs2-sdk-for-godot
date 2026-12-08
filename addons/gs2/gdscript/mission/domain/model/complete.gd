@@ -20,6 +20,7 @@ var namespace_name: Variant = null
 var user_id: Variant = null
 var mission_group_name: Variant = null
 var revert_acquire_actions: Variant = null
+var newly_completed_mission_tasks: Variant = null
 
 
 func _init(

@@ -21,6 +21,9 @@ var _connection: Gs2Connection
 var changed_completes: Variant:
     get:
         return null if _domain.changed_completes == null else _domain.changed_completes.map(func(v): return Gs2MissionEzComplete.from_model(v))
+var newly_completed_mission_tasks: Variant:
+    get:
+        return null if _domain.newly_completed_mission_tasks == null else _domain.newly_completed_mission_tasks.map(func(v): return Gs2MissionEzCompletedMissionTask.from_model(v))
 var next_page_token: Variant:
     get:
         return _domain.next_page_token

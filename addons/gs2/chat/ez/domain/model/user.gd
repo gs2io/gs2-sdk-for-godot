@@ -58,3 +58,14 @@ func subscribe(
         ),
         _connection
     )
+
+
+func post_ban(
+    post_ban_name
+) -> Gs2ChatEzPostBanDomain:
+    return Gs2ChatEzPostBanDomain.new(
+        _domain.post_ban(
+            post_ban_name
+        ),
+        _connection
+    )

@@ -32,6 +32,32 @@ func _init(
     user_id = user_id_
 
 
+func add_post_ban(
+    request: Gs2ChatAddPostBanByUserIdRequest
+) -> Gs2AsyncResult:
+    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
+    request = request.with_namespace_name(namespace_name)
+    request = request.with_user_id(user_id)
+    var async_result = await Gs2ChatAddPostBanByUserIdMethodCache.invoke(
+        _gs2.cache,
+        user_id,
+        null,
+        request,
+        func(): return await _client.add_post_ban_by_user_id(request)
+    )
+    if async_result.error != null:
+        return async_result
+    var result = async_result.result
+    var ref = null if result == null else result.item
+    var domain = Gs2ChatPostBanDomain.new(
+        _gs2,
+        namespace_name,
+        (null if ref == null else ref.user_id),
+        (null if ref == null else ref.name)
+    )
+    return Gs2AsyncResult.new(domain, null)
+
+
 func rooms(
     name_prefix = null
 ) -> Gs2ChatDescribeRoomsIterator:
@@ -214,4 +240,65 @@ func subscribe(
         namespace_name,
         user_id,
         room_name
+    )
+
+
+func post_bans(
+    time_offset_token = null
+) -> Gs2ChatDescribePostBansByUserIdIterator:
+    return Gs2ChatDescribePostBansByUserIdIterator.new(
+        _gs2,
+        _client,
+        namespace_name,
+        user_id,
+        time_offset_token
+    )
+
+
+func subscribe_post_bans(
+    callback: Callable
+) -> int:
+    return _gs2.cache.list_subscribe(
+        "Gs2ChatPostBan",
+        Gs2ChatPostBanCache.cache_parent_key(
+            namespace_name,
+            user_id,
+            null
+        ),
+        callback
+    )
+
+
+func unsubscribe_post_bans(
+    callback_id: int
+) -> void:
+    _gs2.cache.list_unsubscribe(
+        "Gs2ChatPostBan",
+        Gs2ChatPostBanCache.cache_parent_key(
+            namespace_name,
+            user_id,
+            null
+        ),
+        callback_id
+    )
+
+
+func invalidate_post_bans(
+) -> void:
+    _gs2.cache.clear_list_cache(
+        "Gs2ChatPostBan",
+        Gs2ChatPostBanCache.cache_parent_key(
+            namespace_name,
+            user_id,
+            null
+        )
+    )
+func post_ban(
+    post_ban_name
+) -> Gs2ChatPostBanDomain:
+    return Gs2ChatPostBanDomain.new(
+        _gs2,
+        namespace_name,
+        user_id,
+        post_ban_name
     )

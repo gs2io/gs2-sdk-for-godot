@@ -93,6 +93,31 @@ func unsubscribe_subscribes(
     )
 
 
+func post_bans(
+) -> Gs2ChatEzListPostBansIterator:
+    return Gs2ChatEzListPostBansIterator.new(
+        _domain,
+        _game_session,
+        _connection
+    )
+
+
+func subscribe_post_bans(
+    callback: Callable
+) -> int:
+    return _domain.subscribe_post_bans(
+        func(items): callback.call([] if items == null else items.map(func(v): return Gs2ChatEzPostBan.from_model(v)))
+    )
+
+
+func unsubscribe_post_bans(
+    callback_id: int
+) -> void:
+    _domain.unsubscribe_post_bans(
+        callback_id
+    )
+
+
 func room(
     room_name,
     password = null
@@ -113,6 +138,18 @@ func subscribe(
     return Gs2ChatEzSubscribeGameSessionDomain.new(
         _domain.subscribe(
             room_name
+        ),
+        _game_session,
+        _connection
+    )
+
+
+func post_ban(
+    post_ban_name
+) -> Gs2ChatEzPostBanGameSessionDomain:
+    return Gs2ChatEzPostBanGameSessionDomain.new(
+        _domain.post_ban(
+            post_ban_name
         ),
         _game_session,
         _connection

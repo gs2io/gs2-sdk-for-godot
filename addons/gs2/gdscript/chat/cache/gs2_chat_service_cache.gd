@@ -33,6 +33,17 @@ static func put_user_data(
     kind: String,
     payload
 ):
+    if kind == "postBan":
+        var item = Gs2ChatPostBan.from_dict(_parse(payload))
+        if item == null:
+            return null
+        return Gs2ChatPostBanCache.put_user_data(
+            item,
+            cache,
+            namespace_name,
+            user_id,
+            time_offset
+        )
     return null
 
 
@@ -42,6 +53,9 @@ static func set_list_cached(
     kind: String,
     parent_key: String
 ) -> bool:
+    if kind == "postBan":
+        cache.set_list_cached("Gs2ChatPostBan", parent_key)
+        return true
     return false
 
 
@@ -428,6 +442,42 @@ static func put_cache(
             user_id,
             null,
             Gs2ChatUnsubscribeByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "describePostBans":
+        Gs2ChatDescribePostBansMethodCache.put_cache(
+            Gs2ChatDescribePostBansResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2ChatDescribePostBansRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "describePostBansByUserId":
+        Gs2ChatDescribePostBansByUserIdMethodCache.put_cache(
+            Gs2ChatDescribePostBansByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2ChatDescribePostBansByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "addPostBanByUserId":
+        Gs2ChatAddPostBanByUserIdMethodCache.put_cache(
+            Gs2ChatAddPostBanByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2ChatAddPostBanByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "deletePostBanByUserId":
+        Gs2ChatDeletePostBanByUserIdMethodCache.put_cache(
+            Gs2ChatDeletePostBanByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2ChatDeletePostBanByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
     if method == "describeCategoryModels":

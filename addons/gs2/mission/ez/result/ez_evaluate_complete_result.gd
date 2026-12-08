@@ -16,9 +16,11 @@ extends RefCounted
 
 
 var item = null
+var newly_completed_mission_tasks = []
 
 
 static func from_model(model) -> Gs2MissionEzEvaluateCompleteResult:
     var ret = Gs2MissionEzEvaluateCompleteResult.new()
     ret.item = null if model.item == null else Gs2MissionEzComplete.from_model(model.item)
+    ret.newly_completed_mission_tasks = [] if model.newly_completed_mission_tasks == null else model.newly_completed_mission_tasks.map(func(v): return Gs2MissionEzCompletedMissionTask.from_model(v))
     return ret

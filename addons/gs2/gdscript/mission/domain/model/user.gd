@@ -19,6 +19,7 @@ var _client: Gs2MissionRestClient
 var namespace_name: Variant = null
 var user_id: Variant = null
 var changed_completes: Variant = null
+var newly_completed_mission_tasks: Variant = null
 var next_page_token: Variant = null
 
 

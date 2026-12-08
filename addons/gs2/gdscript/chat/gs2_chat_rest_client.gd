@@ -55,6 +55,8 @@ func create_namespace(request: Gs2ChatCreateNamespaceRequest) -> Gs2AsyncResult:
         body["allowCreateRoom"] = request.allow_create_room
     if request.message_life_time_days != null:
         body["messageLifeTimeDays"] = request.message_life_time_days
+    if request.enable_backend_post_ban != null:
+        body["enableBackendPostBan"] = request.enable_backend_post_ban
     if request.post_message_script != null:
         body["postMessageScript"] = request.post_message_script.to_dict()
     if request.create_room_script != null:
@@ -130,6 +132,8 @@ func update_namespace(request: Gs2ChatUpdateNamespaceRequest) -> Gs2AsyncResult:
         body["allowCreateRoom"] = request.allow_create_room
     if request.message_life_time_days != null:
         body["messageLifeTimeDays"] = request.message_life_time_days
+    if request.enable_backend_post_ban != null:
+        body["enableBackendPostBan"] = request.enable_backend_post_ban
     if request.post_message_script != null:
         body["postMessageScript"] = request.post_message_script.to_dict()
     if request.create_room_script != null:
@@ -1033,6 +1037,104 @@ func unsubscribe_by_user_id(request: Gs2ChatUnsubscribeByUserIdRequest) -> Gs2As
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2ChatUnsubscribeByUserIdResult.from_dict(response.body), null)
+
+
+func describe_post_bans(request: Gs2ChatDescribePostBansRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "chat").replace("{region}", session.region) + "/{namespaceName}/user/me/postBan"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    var headers = create_authorized_headers()
+    var query_strings = {}
+    if request.context_stack != null:
+        query_strings["contextStack"] = request.context_stack
+    if request.page_token != null:
+        query_strings["pageToken"] = request.page_token
+    if request.limit != null:
+        query_strings["limit"] = request.limit
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.access_token != null:
+        headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("GET", url, headers, query_strings, null)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2ChatDescribePostBansResult.from_dict(response.body), null)
+
+
+func describe_post_bans_by_user_id(request: Gs2ChatDescribePostBansByUserIdRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "chat").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/postBan"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    var headers = create_authorized_headers()
+    var query_strings = {}
+    if request.context_stack != null:
+        query_strings["contextStack"] = request.context_stack
+    if request.page_token != null:
+        query_strings["pageToken"] = request.page_token
+    if request.limit != null:
+        query_strings["limit"] = request.limit
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("GET", url, headers, query_strings, null)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2ChatDescribePostBansByUserIdResult.from_dict(response.body), null)
+
+
+func add_post_ban_by_user_id(request: Gs2ChatAddPostBanByUserIdRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "chat").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/postBan"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.room_name != null:
+        body["roomName"] = request.room_name
+    if request.reason != null:
+        body["reason"] = request.reason
+    if request.release_at != null:
+        body["releaseAt"] = request.release_at
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2ChatAddPostBanByUserIdResult.from_dict(response.body), null)
+
+
+func delete_post_ban_by_user_id(request: Gs2ChatDeletePostBanByUserIdRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "chat").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/postBan/{postBanName}"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    url = url.replace("{postBanName}", "null" if (request.post_ban_name == null or str(request.post_ban_name) == "") else str(request.post_ban_name))
+    var headers = create_authorized_headers()
+    var query_strings = {}
+    if request.context_stack != null:
+        query_strings["contextStack"] = request.context_stack
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("DELETE", url, headers, query_strings, null)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2ChatDeletePostBanByUserIdResult.from_dict(response.body), null)
 
 
 func describe_category_models(request: Gs2ChatDescribeCategoryModelsRequest) -> Gs2AsyncResult:

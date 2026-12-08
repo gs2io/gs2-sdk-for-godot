@@ -17,6 +17,7 @@ extends RefCounted
 
 var item = null
 var changed_completes = null
+var newly_completed_mission_tasks = null
 var new_context_stack = null
 var metadata = null
 
@@ -28,6 +29,11 @@ func with_item(v) -> Gs2MissionDecreaseByStampTaskResult:
 
 func with_changed_completes(v) -> Gs2MissionDecreaseByStampTaskResult:
     changed_completes = v
+    return self
+
+
+func with_newly_completed_mission_tasks(v) -> Gs2MissionDecreaseByStampTaskResult:
+    newly_completed_mission_tasks = v
     return self
 
 
@@ -47,6 +53,7 @@ static func from_dict(data) -> Gs2MissionDecreaseByStampTaskResult:
     var ret = Gs2MissionDecreaseByStampTaskResult.new()
     ret.item = null if data.get("item") == null else Gs2MissionCounter.from_dict(data.get("item"))
     ret.changed_completes = null if data.get("changedCompletes") == null else data.get("changedCompletes").map(func(v): return Gs2MissionComplete.from_dict(v))
+    ret.newly_completed_mission_tasks = null if data.get("newlyCompletedMissionTasks") == null else data.get("newlyCompletedMissionTasks").map(func(v): return Gs2MissionCompletedMissionTask.from_dict(v))
     ret.new_context_stack = null if data.get("newContextStack") == null else str(data.get("newContextStack"))
     ret.metadata = null if data.get("metadata") == null else Gs2ResultMetadata.from_dict(data.get("metadata"))
     return ret
@@ -56,6 +63,7 @@ func to_dict() -> Dictionary:
     var ret = {}
     ret["item"] = null if item == null else item.to_dict()
     ret["changedCompletes"] = null if changed_completes == null else changed_completes.map(func(v): return null if v == null else v.to_dict())
+    ret["newlyCompletedMissionTasks"] = null if newly_completed_mission_tasks == null else newly_completed_mission_tasks.map(func(v): return null if v == null else v.to_dict())
     ret["newContextStack"] = new_context_stack
     ret["metadata"] = null if metadata == null else metadata.to_dict()
     return ret

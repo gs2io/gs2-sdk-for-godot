@@ -16,11 +16,17 @@ extends RefCounted
 
 
 var item = null
+var newly_completed_mission_tasks = null
 var metadata = null
 
 
 func with_item(v) -> Gs2MissionEvaluateCompleteByUserIdResult:
     item = v
+    return self
+
+
+func with_newly_completed_mission_tasks(v) -> Gs2MissionEvaluateCompleteByUserIdResult:
+    newly_completed_mission_tasks = v
     return self
 
 
@@ -34,6 +40,7 @@ static func from_dict(data) -> Gs2MissionEvaluateCompleteByUserIdResult:
         return null
     var ret = Gs2MissionEvaluateCompleteByUserIdResult.new()
     ret.item = null if data.get("item") == null else Gs2MissionComplete.from_dict(data.get("item"))
+    ret.newly_completed_mission_tasks = null if data.get("newlyCompletedMissionTasks") == null else data.get("newlyCompletedMissionTasks").map(func(v): return Gs2MissionCompletedMissionTask.from_dict(v))
     ret.metadata = null if data.get("metadata") == null else Gs2ResultMetadata.from_dict(data.get("metadata"))
     return ret
 
@@ -41,5 +48,6 @@ static func from_dict(data) -> Gs2MissionEvaluateCompleteByUserIdResult:
 func to_dict() -> Dictionary:
     var ret = {}
     ret["item"] = null if item == null else item.to_dict()
+    ret["newlyCompletedMissionTasks"] = null if newly_completed_mission_tasks == null else newly_completed_mission_tasks.map(func(v): return null if v == null else v.to_dict())
     ret["metadata"] = null if metadata == null else metadata.to_dict()
     return ret

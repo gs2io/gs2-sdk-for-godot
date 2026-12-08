@@ -21,6 +21,7 @@ var transaction_setting = null
 var transaction_setting_v2 = null
 var allow_create_room = null
 var message_life_time_days = null
+var enable_backend_post_ban = null
 var post_message_script = null
 var create_room_script = null
 var delete_room_script = null
@@ -57,6 +58,11 @@ func with_allow_create_room(v) -> Gs2ChatUpdateNamespaceRequest:
 
 func with_message_life_time_days(v) -> Gs2ChatUpdateNamespaceRequest:
     message_life_time_days = v
+    return self
+
+
+func with_enable_backend_post_ban(v) -> Gs2ChatUpdateNamespaceRequest:
+    enable_backend_post_ban = v
     return self
 
 
@@ -105,6 +111,7 @@ static func from_dict(data) -> Gs2ChatUpdateNamespaceRequest:
     ret.transaction_setting_v2 = null if data.get("transactionSettingV2") == null else Gs2ChatTransactionSettingV2.from_dict(data.get("transactionSettingV2"))
     ret.allow_create_room = null if data.get("allowCreateRoom") == null else bool(data.get("allowCreateRoom"))
     ret.message_life_time_days = null if data.get("messageLifeTimeDays") == null else int(data.get("messageLifeTimeDays"))
+    ret.enable_backend_post_ban = null if data.get("enableBackendPostBan") == null else bool(data.get("enableBackendPostBan"))
     ret.post_message_script = null if data.get("postMessageScript") == null else Gs2ChatScriptSetting.from_dict(data.get("postMessageScript"))
     ret.create_room_script = null if data.get("createRoomScript") == null else Gs2ChatScriptSetting.from_dict(data.get("createRoomScript"))
     ret.delete_room_script = null if data.get("deleteRoomScript") == null else Gs2ChatScriptSetting.from_dict(data.get("deleteRoomScript"))
@@ -123,6 +130,7 @@ func to_dict() -> Dictionary:
     ret["transactionSettingV2"] = null if transaction_setting_v2 == null else transaction_setting_v2.to_dict()
     ret["allowCreateRoom"] = allow_create_room
     ret["messageLifeTimeDays"] = message_life_time_days
+    ret["enableBackendPostBan"] = enable_backend_post_ban
     ret["postMessageScript"] = null if post_message_script == null else post_message_script.to_dict()
     ret["createRoomScript"] = null if create_room_script == null else create_room_script.to_dict()
     ret["deleteRoomScript"] = null if delete_room_script == null else delete_room_script.to_dict()

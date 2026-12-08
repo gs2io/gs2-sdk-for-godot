@@ -465,6 +465,54 @@ func unsubscribe_by_user_id(request: Gs2ChatUnsubscribeByUserIdRequest) -> Gs2As
     return Gs2AsyncResult.new(Gs2ChatUnsubscribeByUserIdResult.from_dict(response.body), null)
 
 
+func add_post_ban_by_user_id(request: Gs2ChatAddPostBanByUserIdRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.user_id != null:
+        body["userId"] = request.user_id
+    if request.room_name != null:
+        body["roomName"] = request.room_name
+    if request.reason != null:
+        body["reason"] = request.reason
+    if request.release_at != null:
+        body["releaseAt"] = request.release_at
+    if request.time_offset_token != null:
+        body["timeOffsetToken"] = request.time_offset_token
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("chat", "postBan", "addPostBanByUserId", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2ChatAddPostBanByUserIdResult.from_dict(response.body), null)
+
+
+func delete_post_ban_by_user_id(request: Gs2ChatDeletePostBanByUserIdRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.user_id != null:
+        body["userId"] = request.user_id
+    if request.post_ban_name != null:
+        body["postBanName"] = request.post_ban_name
+    if request.time_offset_token != null:
+        body["timeOffsetToken"] = request.time_offset_token
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("chat", "postBan", "deletePostBanByUserId", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2ChatDeletePostBanByUserIdResult.from_dict(response.body), null)
+
+
 func get_category_model(request: Gs2ChatGetCategoryModelRequest) -> Gs2AsyncResult:
     var body = {}
     if request.namespace_name != null:
