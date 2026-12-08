@@ -11,6 +11,7 @@
 # on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
 # express or implied. See the License for the specific language governing
 # permissions and limitations under the License.
+# deny overwrite
 class_name Gs2FriendBlackListDomain
 extends RefCounted
 
@@ -18,6 +19,10 @@ var _gs2: Gs2DomainCore
 var _client: Gs2FriendRestClient
 var namespace_name: Variant = null
 var user_id: Variant = null
+# diff +++ start
+var new_context_stack: Variant = null
+var _new_black_list: Variant = null
+# diff +++ end
 
 
 func _init(
@@ -29,6 +34,63 @@ func _init(
     _client = Gs2FriendRestClient.new(gs2.rest_session)
     namespace_name = namespace_name_
     user_id = user_id_
+
+
+# diff +++ start
+# 新しいコンテキストスタックを既定にした Gs2 を作る。使っている Gs2 は変えない
+func create_gs2_with_new_context_stack() -> Gs2Domain:
+    var new_gs2 = Gs2Domain.new(
+        _gs2.rest_session,
+        _gs2.web_socket_session,
+        _gs2.transaction_configuration.namespace_name
+    )
+    copy_new_context_stack_to(new_gs2)
+    return new_gs2
+
+
+# 新しいコンテキストスタックを gs2 の既定にする
+# （セッションは共有するが、コンテキストスタックで API の応答が変わるのでキャッシュは移さない。
+# 新しいコンテキストスタックと一緒に返ってきたブラックリストだけは反映する）
+func copy_new_context_stack_to(gs2: Gs2DomainCore) -> void:
+    gs2.default_context_stack = new_context_stack
+    if _new_black_list != null:
+        Gs2FriendBlackListCache.put_cache(
+            _new_black_list,
+            gs2.cache,
+            namespace_name,
+            user_id,
+            null
+        )
+# diff +++ end
+
+
+func apply(
+    request: Gs2FriendApplyBlackListByUserIdRequest
+) -> Gs2AsyncResult:
+    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
+    request = request.with_namespace_name(namespace_name)
+    request = request.with_user_id(user_id)
+    var async_result = await Gs2FriendApplyBlackListByUserIdMethodCache.invoke(
+        _gs2.cache,
+        user_id,
+        null,
+        request,
+        func(): return await _client.apply_black_list_by_user_id(request)
+    )
+    if async_result.error != null:
+        return async_result
+    var result = async_result.result
+    var domain = self
+    domain.new_context_stack = null if result == null else result.new_context_stack
+    # diff +++ start
+    domain._new_black_list = null if result == null else result.item
+    # diff +++ end
+    # diff --- start
+    # return Gs2AsyncResult.new(domain, null)
+    # diff --- end
+    # diff +++ start
+    return Gs2AsyncResult.new(create_gs2_with_new_context_stack(), null)
+    # diff +++ end
 
 
 func register(
@@ -48,6 +110,10 @@ func register(
         return async_result
     var result = async_result.result
     var domain = self
+    domain.new_context_stack = null if result == null else result.new_context_stack
+    # diff +++ start
+    domain._new_black_list = null if result == null else result.item
+    # diff +++ end
     return Gs2AsyncResult.new(domain, null)
 
 
@@ -68,6 +134,10 @@ func unregister(
         return async_result
     var result = async_result.result
     var domain = self
+    domain.new_context_stack = null if result == null else result.new_context_stack
+    # diff +++ start
+    domain._new_black_list = null if result == null else result.item
+    # diff +++ end
     return Gs2AsyncResult.new(domain, null)
 
 

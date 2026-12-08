@@ -22,11 +22,20 @@ static func resolve(method: String, error: Gs2Exception) -> Gs2Exception:
         "CreateRoom", "UpdateRoom", "DeleteRoom":
             if error.has_error_code("room.allowUserIds.notInclude"):
                 return Gs2ChatNoAccessPrivilegesException.new(error)
-        "DescribeMessages", "DescribeMessagesByUserId", "DescribeLatestMessages", "DescribeLatestMessagesByUserId", "Post", "PostByUserId", "GetMessage", "GetMessageByUserId":
+        "DescribeMessages", "DescribeMessagesByUserId", "DescribeLatestMessages", "DescribeLatestMessagesByUserId", "GetMessage", "GetMessageByUserId":
             if error.has_error_code("room.allowUserIds.notInclude"):
                 return Gs2ChatNoAccessPrivilegesException.new(error)
             elif error.has_error_code("room.password.require"):
                 return Gs2ChatPasswordRequiredException.new(error)
             elif error.has_error_code("room.password.invalid"):
                 return Gs2ChatPasswordIncorrectException.new(error)
+        "Post", "PostByUserId":
+            if error.has_error_code("room.allowUserIds.notInclude"):
+                return Gs2ChatNoAccessPrivilegesException.new(error)
+            elif error.has_error_code("room.password.require"):
+                return Gs2ChatPasswordRequiredException.new(error)
+            elif error.has_error_code("room.password.invalid"):
+                return Gs2ChatPasswordIncorrectException.new(error)
+            elif error.has_error_code("user.postBan.banned"):
+                return Gs2ChatPostBannedException.new(error)
     return error

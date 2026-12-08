@@ -16,11 +16,17 @@ extends RefCounted
 
 
 var item = null
+var new_context_stack = null
 var metadata = null
 
 
 func with_item(v) -> Gs2FriendRegisterBlackListByUserIdResult:
     item = v
+    return self
+
+
+func with_new_context_stack(v) -> Gs2FriendRegisterBlackListByUserIdResult:
+    new_context_stack = v
     return self
 
 
@@ -34,6 +40,7 @@ static func from_dict(data) -> Gs2FriendRegisterBlackListByUserIdResult:
         return null
     var ret = Gs2FriendRegisterBlackListByUserIdResult.new()
     ret.item = null if data.get("item") == null else Gs2FriendBlackList.from_dict(data.get("item"))
+    ret.new_context_stack = null if data.get("newContextStack") == null else str(data.get("newContextStack"))
     ret.metadata = null if data.get("metadata") == null else Gs2ResultMetadata.from_dict(data.get("metadata"))
     return ret
 
@@ -41,5 +48,6 @@ static func from_dict(data) -> Gs2FriendRegisterBlackListByUserIdResult:
 func to_dict() -> Dictionary:
     var ret = {}
     ret["item"] = null if item == null else item.to_dict()
+    ret["newContextStack"] = new_context_stack
     ret["metadata"] = null if metadata == null else metadata.to_dict()
     return ret

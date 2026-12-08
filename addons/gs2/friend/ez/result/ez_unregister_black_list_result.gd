@@ -16,9 +16,11 @@ extends RefCounted
 
 
 var item = null
+var new_context_stack = null
 
 
 static func from_model(model) -> Gs2FriendEzUnregisterBlackListResult:
     var ret = Gs2FriendEzUnregisterBlackListResult.new()
     ret.item = null if model.item == null else Gs2FriendEzBlackList.from_model(model.item)
+    ret.new_context_stack = model.new_context_stack
     return ret

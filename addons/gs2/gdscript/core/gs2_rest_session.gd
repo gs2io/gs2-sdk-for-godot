@@ -23,11 +23,15 @@ const METHOD_MAP = {
 }
 
 const REQUEST_TIMEOUT_MS = 60 * 1000
+const IDLE_CONNECTION_TIMEOUT_MS = 30 * 1000
+const MAX_IDLE_CONNECTIONS_PER_HOST = 4
 
 var credential: Gs2Credential
 var region: String = Gs2Region.AP_NORTHEAST_1
 var owner_id: Variant = null
 var _opening: bool = false
+## "scheme://host:port" -> [[HTTPClient, 戻した時刻(msec)], ...]
+var _idle_connections: Dictionary = {}
 
 var steady_endpoint: String = "":
     set(value):
@@ -66,6 +70,10 @@ func open() -> Gs2AsyncResult:
 func close() -> void:
     credential.project_token = null
     owner_id = null
+    for key in _idle_connections:
+        for entry in _idle_connections[key]:
+            entry[0].close()
+    _idle_connections.clear()
 
 
 func endpoint_host(service: String) -> String:
@@ -183,7 +191,24 @@ func _request_raw(
         query += str(key).uri_encode() + "=" + str(query_strings[key]).uri_encode()
     var deadline = Time.get_ticks_msec() + REQUEST_TIMEOUT_MS
     var connect_deadline = deadline if connect_timeout_msec < 0 else Time.get_ticks_msec() + connect_timeout_msec
-    var client = HTTPClient.new()
+    var header_list := PackedStringArray()
+    for key in headers:
+        header_list.append(str(key) + ": " + str(headers[key]))
+    if body is PackedByteArray and not headers.has("Content-Length"):
+        header_list.append("Content-Length: " + str(body.size()))
+    var http_method: HTTPClient.Method = METHOD_MAP.get(method, HTTPClient.METHOD_GET)
+    var connection_key = "%s://%s:%d" % ["https" if use_tls else "http", host, port]
+
+    var client = _take_idle_connection(connection_key)
+    if client != null:
+        var result = await _exchange(connection_key, client, http_method, path + query, header_list, body, deadline)
+        if result[0] != null:
+            return result[0]
+        # 使い回した接続がサーバー側で閉じられていた。書き込む前なら、または GET なら新しい接続で送り直す
+        if result[1] and method != "GET":
+            return Gs2RestResponse.network_error("core.network.response.failed")
+
+    client = HTTPClient.new()
     var err = client.connect_to_host(host, port, TLSOptions.client() if use_tls else null)
     if err != OK:
         return Gs2RestResponse.network_error("core.network.connect.failed", true)
@@ -195,43 +220,98 @@ func _request_raw(
         await Engine.get_main_loop().process_frame
     if client.get_status() != HTTPClient.STATUS_CONNECTED:
         # STATUS_CANT_RESOLVE / STATUS_CANT_CONNECT / STATUS_TLS_HANDSHAKE_ERROR / STATUS_CONNECTION_ERROR
+        var status = client.get_status()
+        client.close()
         return Gs2RestResponse.network_error(
             "core.network.connect.failed",
-            Gs2Steady.is_connect_failure_status(client.get_status())
+            Gs2Steady.is_connect_failure_status(status)
         )
-    var header_list := PackedStringArray()
-    for key in headers:
-        header_list.append(str(key) + ": " + str(headers[key]))
-    var http_method: HTTPClient.Method = METHOD_MAP.get(method, HTTPClient.METHOD_GET)
+    var result = await _exchange(connection_key, client, http_method, path + query, header_list, body, deadline)
+    if result[0] != null:
+        return result[0]
+    return Gs2RestResponse.network_error("core.network.response.failed" if result[1] else "core.network.request.failed")
+
+
+## 接続済みの client で 1 往復する。戻り値は [応答, 書き込んだか]。
+## 応答が null なのは応答を受け取る前に接続が切れたとき。
+func _exchange(
+    connection_key: String,
+    client: HTTPClient,
+    http_method: HTTPClient.Method,
+    target: String,
+    header_list: PackedStringArray,
+    body: Variant,
+    deadline: int
+) -> Array:
+    var err: Error
     if body is PackedByteArray:
-        if not headers.has("Content-Length"):
-            header_list.append("Content-Length: " + str(body.size()))
-        err = client.request_raw(http_method, path + query, header_list, body)
+        err = client.request_raw(http_method, target, header_list, body)
     else:
-        err = client.request(http_method, path + query, header_list, "" if body == null else str(body))
+        err = client.request(http_method, target, header_list, "" if body == null else str(body))
     if err != OK:
-        return Gs2RestResponse.network_error("core.network.request.failed")
+        client.close()
+        return [null, false]
     while client.get_status() == HTTPClient.STATUS_REQUESTING:
         if Time.get_ticks_msec() > deadline:
             client.close()
-            return Gs2RestResponse.network_error("core.network.timeout")
+            return [Gs2RestResponse.network_error("core.network.timeout"), true]
         client.poll()
         await Engine.get_main_loop().process_frame
     if client.get_status() != HTTPClient.STATUS_BODY and client.get_status() != HTTPClient.STATUS_CONNECTED:
-        return Gs2RestResponse.network_error("core.network.response.failed")
+        client.close()
+        return [null, true]
     var status_code = client.get_response_code()
+    var reusable = true
+    for header in client.get_response_headers():
+        var lower = header.to_lower()
+        if lower.begins_with("connection:") and lower.contains("close"):
+            reusable = false
     var body_bytes = PackedByteArray()
     while client.get_status() == HTTPClient.STATUS_BODY:
         if Time.get_ticks_msec() > deadline:
             client.close()
-            return Gs2RestResponse.network_error("core.network.timeout")
+            return [Gs2RestResponse.network_error("core.network.timeout"), true]
         client.poll()
         var chunk = client.read_response_body_chunk()
         if chunk.size() == 0:
             await Engine.get_main_loop().process_frame
         else:
             body_bytes.append_array(chunk)
-    client.close()
+    if reusable and client.get_status() == HTTPClient.STATUS_CONNECTED:
+        _put_idle_connection(connection_key, client)
+    else:
+        client.close()
     var response = Gs2RestResponse.from_response(status_code, body_bytes.get_string_from_utf8())
     response.body_bytes = body_bytes
-    return response
+    return [response, true]
+
+
+func _take_idle_connection(connection_key: String) -> HTTPClient:
+    _close_expired_idle_connections()
+    var idle: Array = _idle_connections.get(connection_key, [])
+    while not idle.is_empty():
+        var client: HTTPClient = idle.pop_back()[0]
+        client.poll()
+        if client.get_status() == HTTPClient.STATUS_CONNECTED:
+            return client
+        client.close()
+    return null
+
+
+func _put_idle_connection(connection_key: String, client: HTTPClient) -> void:
+    _close_expired_idle_connections()
+    var idle: Array = _idle_connections.get_or_add(connection_key, [])
+    if idle.size() >= MAX_IDLE_CONNECTIONS_PER_HOST:
+        client.close()
+        return
+    idle.append([client, Time.get_ticks_msec()])
+
+
+func _close_expired_idle_connections() -> void:
+    var now = Time.get_ticks_msec()
+    for key in _idle_connections.keys():
+        var idle: Array = _idle_connections[key]
+        while not idle.is_empty() and now - idle[0][1] > IDLE_CONNECTION_TIMEOUT_MS:
+            idle.pop_front()[0].close()
+        if idle.is_empty():
+            _idle_connections.erase(key)

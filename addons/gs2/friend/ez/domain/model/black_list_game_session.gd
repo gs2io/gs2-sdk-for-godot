@@ -11,6 +11,7 @@
 # on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
 # express or implied. See the License for the specific language governing
 # permissions and limitations under the License.
+# deny overwrite
 class_name Gs2FriendEzBlackListGameSessionDomain
 extends RefCounted
 
@@ -34,6 +35,29 @@ func _init(
     _domain = domain
     _game_session = game_session
     _connection = connection
+func apply_black_list(
+) -> Gs2AsyncResult:
+    var async_result = await _connection.run(
+        _game_session,
+        func(): return await _domain.apply(
+            Gs2FriendApplyBlackListRequest.new()
+        )
+    )
+    if async_result.error != null:
+        return async_result
+    # diff --- start
+    # return Gs2AsyncResult.new(Gs2FriendEzBlackListGameSessionDomain.new(
+    #     async_result.result,
+    #     _game_session,
+    #     _connection
+    # ), null)
+    # diff --- end
+    # diff +++ start
+    # 新しいコンテキストスタックを既定にした、新しいクライアントを返す。使っているクライアントは変えない
+    var ez = Gs2EzDomain.new(_connection, _domain._gs2.transaction_configuration.namespace_name)
+    _domain.copy_new_context_stack_to(ez.gs2)
+    return Gs2AsyncResult.new(ez, null)
+    # diff +++ end
 func register_black_list(
     target_user_id
 ) -> Gs2AsyncResult:
@@ -46,11 +70,19 @@ func register_black_list(
     )
     if async_result.error != null:
         return async_result
-    return Gs2AsyncResult.new(Gs2FriendEzBlackListGameSessionDomain.new(
-        async_result.result,
-        _game_session,
-        _connection
-    ), null)
+    # diff --- start
+    # return Gs2AsyncResult.new(Gs2FriendEzBlackListGameSessionDomain.new(
+    #     async_result.result,
+    #     _game_session,
+    #     _connection
+    # ), null)
+    # diff --- end
+    # diff +++ start
+    # 新しいコンテキストスタックを既定にした、新しいクライアントを返す。使っているクライアントは変えない
+    var ez = Gs2EzDomain.new(_connection, _domain._gs2.transaction_configuration.namespace_name)
+    _domain.copy_new_context_stack_to(ez.gs2)
+    return Gs2AsyncResult.new(ez, null)
+    # diff +++ end
 func unregister_black_list(
     target_user_id
 ) -> Gs2AsyncResult:
@@ -63,11 +95,19 @@ func unregister_black_list(
     )
     if async_result.error != null:
         return async_result
-    return Gs2AsyncResult.new(Gs2FriendEzBlackListGameSessionDomain.new(
-        async_result.result,
-        _game_session,
-        _connection
-    ), null)
+    # diff --- start
+    # return Gs2AsyncResult.new(Gs2FriendEzBlackListGameSessionDomain.new(
+    #     async_result.result,
+    #     _game_session,
+    #     _connection
+    # ), null)
+    # diff --- end
+    # diff +++ start
+    # 新しいコンテキストスタックを既定にした、新しいクライアントを返す。使っているクライアントは変えない
+    var ez = Gs2EzDomain.new(_connection, _domain._gs2.transaction_configuration.namespace_name)
+    _domain.copy_new_context_stack_to(ez.gs2)
+    return Gs2AsyncResult.new(ez, null)
+    # diff +++ end
 
 
 func model() -> Gs2AsyncResult:
