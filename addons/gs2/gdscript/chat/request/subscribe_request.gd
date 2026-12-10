@@ -20,6 +20,7 @@ var room_name = null
 var password = null
 var access_token = null
 var notification_types = null
+var ttl = null
 var duplication_avoider = null
 
 
@@ -48,6 +49,11 @@ func with_notification_types(v) -> Gs2ChatSubscribeRequest:
     return self
 
 
+func with_ttl(v) -> Gs2ChatSubscribeRequest:
+    ttl = v
+    return self
+
+
 func with_duplication_avoider(v) -> Gs2ChatSubscribeRequest:
     duplication_avoider = v
     return self
@@ -62,6 +68,7 @@ static func from_dict(data) -> Gs2ChatSubscribeRequest:
     ret.password = null if data.get("password") == null else str(data.get("password"))
     ret.access_token = null if data.get("accessToken") == null else str(data.get("accessToken"))
     ret.notification_types = null if data.get("notificationTypes") == null else data.get("notificationTypes").map(func(v): return Gs2ChatNotificationType.from_dict(v))
+    ret.ttl = null if data.get("ttl") == null else Gs2ChatTimeSpan.from_dict(data.get("ttl"))
     return ret
 
 
@@ -72,4 +79,5 @@ func to_dict() -> Dictionary:
     ret["password"] = password
     ret["accessToken"] = access_token
     ret["notificationTypes"] = null if notification_types == null else notification_types.map(func(v): return null if v == null else v.to_dict())
+    ret["ttl"] = null if ttl == null else ttl.to_dict()
     return ret

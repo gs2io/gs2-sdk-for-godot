@@ -297,6 +297,8 @@ func subscribe(request: Gs2ChatSubscribeRequest) -> Gs2AsyncResult:
         body["accessToken"] = request.access_token
     if request.notification_types != null:
         body["notificationTypes"] = request.notification_types.map(func(v): return null if v == null else v.to_dict())
+    if request.ttl != null:
+        body["ttl"] = request.ttl.to_dict()
     if request.context_stack != null:
         body["contextStack"] = request.context_stack
     if request.access_token != null:
@@ -323,6 +325,8 @@ func subscribe_by_user_id(request: Gs2ChatSubscribeByUserIdRequest) -> Gs2AsyncR
         body["userId"] = request.user_id
     if request.notification_types != null:
         body["notificationTypes"] = request.notification_types.map(func(v): return null if v == null else v.to_dict())
+    if request.ttl != null:
+        body["ttl"] = request.ttl.to_dict()
     if request.time_offset_token != null:
         body["timeOffsetToken"] = request.time_offset_token
     if request.context_stack != null:

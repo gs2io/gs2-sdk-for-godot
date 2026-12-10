@@ -39,7 +39,8 @@ func _init(
     _connection = connection
 func subscribe(
     notification_types = null,
-    password = null
+    password = null,
+    ttl = null
 ) -> Gs2AsyncResult:
     var async_result = await _connection.run(
         _game_session,
@@ -47,6 +48,7 @@ func subscribe(
             Gs2ChatSubscribeRequest.new()
                 .with_notification_types(null if notification_types == null else notification_types.map(func(v): return null if v == null else v.to_model()))
                 .with_password(password)
+                .with_ttl(null if ttl == null else ttl.to_model())
         )
     )
     if async_result.error != null:

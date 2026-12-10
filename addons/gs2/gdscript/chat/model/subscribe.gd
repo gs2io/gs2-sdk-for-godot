@@ -20,6 +20,7 @@ var user_id = null
 var room_name = null
 var notification_types = null
 var created_at = null
+var expires_at = null
 var revision = null
 
 
@@ -45,6 +46,11 @@ func with_notification_types(v) -> Gs2ChatSubscribe:
 
 func with_created_at(v) -> Gs2ChatSubscribe:
     created_at = v
+    return self
+
+
+func with_expires_at(v) -> Gs2ChatSubscribe:
+    expires_at = v
     return self
 
 
@@ -117,6 +123,7 @@ static func from_dict(data) -> Gs2ChatSubscribe:
     ret.room_name = null if data.get("roomName") == null else str(data.get("roomName"))
     ret.notification_types = null if data.get("notificationTypes") == null else data.get("notificationTypes").map(func(v): return Gs2ChatNotificationType.from_dict(v))
     ret.created_at = null if data.get("createdAt") == null else int(data.get("createdAt"))
+    ret.expires_at = null if data.get("expiresAt") == null else int(data.get("expiresAt"))
     ret.revision = null if data.get("revision") == null else int(data.get("revision"))
     return ret
 
@@ -128,5 +135,6 @@ func to_dict() -> Dictionary:
     ret["roomName"] = room_name
     ret["notificationTypes"] = null if notification_types == null else notification_types.map(func(v): return null if v == null else v.to_dict())
     ret["createdAt"] = created_at
+    ret["expiresAt"] = expires_at
     ret["revision"] = revision
     return ret
