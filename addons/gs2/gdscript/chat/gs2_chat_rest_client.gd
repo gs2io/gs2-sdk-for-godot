@@ -863,6 +863,8 @@ func subscribe(request: Gs2ChatSubscribeRequest) -> Gs2AsyncResult:
     var body = {}
     if request.context_stack != null:
         body["contextStack"] = request.context_stack
+    if request.password != null:
+        body["password"] = request.password
     if request.notification_types != null:
         body["notificationTypes"] = request.notification_types.map(func(v): return null if v == null else v.to_dict())
     if request.request_id != null:
@@ -875,7 +877,7 @@ func subscribe(request: Gs2ChatSubscribeRequest) -> Gs2AsyncResult:
         headers["X-GS2-DRY-RUN"] = "true"
     var response = await session.send("POST", url, headers, {}, body)
     if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
+        return Gs2AsyncResult.new(null, Gs2ChatErrorResolver.resolve("Subscribe", response.error))
     return Gs2AsyncResult.new(Gs2ChatSubscribeResult.from_dict(response.body), null)
 
 
@@ -888,6 +890,8 @@ func subscribe_by_user_id(request: Gs2ChatSubscribeByUserIdRequest) -> Gs2AsyncR
     var body = {}
     if request.context_stack != null:
         body["contextStack"] = request.context_stack
+    if request.password != null:
+        body["password"] = request.password
     if request.notification_types != null:
         body["notificationTypes"] = request.notification_types.map(func(v): return null if v == null else v.to_dict())
     if request.request_id != null:
@@ -900,7 +904,7 @@ func subscribe_by_user_id(request: Gs2ChatSubscribeByUserIdRequest) -> Gs2AsyncR
         headers["X-GS2-DRY-RUN"] = "true"
     var response = await session.send("POST", url, headers, {}, body)
     if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
+        return Gs2AsyncResult.new(null, Gs2ChatErrorResolver.resolve("SubscribeByUserId", response.error))
     return Gs2AsyncResult.new(Gs2ChatSubscribeByUserIdResult.from_dict(response.body), null)
 
 

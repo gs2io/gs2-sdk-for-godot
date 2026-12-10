@@ -33,6 +33,8 @@ static func resolve(method: String, error: Gs2Exception) -> Gs2Exception:
                 return Gs2GuildMaximumJoinedGuildsReachedException.new(error)
             elif error.has_error_code("guild.members.tooMany"):
                 return Gs2GuildMaximumMembersReachedException.new(error)
+            elif error.has_error_code("guild.blackList.blocked"):
+                return Gs2GuildBlockedByBlackListException.new(error)
         "SendRequest", "SendRequestByUserId":
             if error.has_error_code("guild.members.tooMany"):
                 return Gs2GuildMaximumMembersReachedException.new(error)
@@ -44,4 +46,6 @@ static func resolve(method: String, error: Gs2Exception) -> Gs2Exception:
                 return Gs2GuildMaximumSendRequestsReachedException.new(error)
             elif error.has_error_code("guild.sendRequests.notMeetJoinRequirements"):
                 return Gs2GuildDotMeetJoinRequirementsException.new(error)
+            elif error.has_error_code("guild.blackList.blocked"):
+                return Gs2GuildBlockedByBlackListException.new(error)
     return error

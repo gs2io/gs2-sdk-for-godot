@@ -19,6 +19,7 @@ var name = null
 var description = null
 var transaction_setting = null
 var transaction_setting_v2 = null
+var enable_black_list_restriction = null
 var follow_script = null
 var unfollow_script = null
 var send_request_script = null
@@ -53,6 +54,11 @@ func with_transaction_setting(v) -> Gs2FriendCreateNamespaceRequest:
 
 func with_transaction_setting_v2(v) -> Gs2FriendCreateNamespaceRequest:
     transaction_setting_v2 = v
+    return self
+
+
+func with_enable_black_list_restriction(v) -> Gs2FriendCreateNamespaceRequest:
+    enable_black_list_restriction = v
     return self
 
 
@@ -139,6 +145,7 @@ static func from_dict(data) -> Gs2FriendCreateNamespaceRequest:
     ret.description = null if data.get("description") == null else str(data.get("description"))
     ret.transaction_setting = null if data.get("transactionSetting") == null else Gs2FriendTransactionSetting.from_dict(data.get("transactionSetting"))
     ret.transaction_setting_v2 = null if data.get("transactionSettingV2") == null else Gs2FriendTransactionSettingV2.from_dict(data.get("transactionSettingV2"))
+    ret.enable_black_list_restriction = null if data.get("enableBlackListRestriction") == null else bool(data.get("enableBlackListRestriction"))
     ret.follow_script = null if data.get("followScript") == null else Gs2FriendScriptSetting.from_dict(data.get("followScript"))
     ret.unfollow_script = null if data.get("unfollowScript") == null else Gs2FriendScriptSetting.from_dict(data.get("unfollowScript"))
     ret.send_request_script = null if data.get("sendRequestScript") == null else Gs2FriendScriptSetting.from_dict(data.get("sendRequestScript"))
@@ -163,6 +170,7 @@ func to_dict() -> Dictionary:
     ret["description"] = description
     ret["transactionSetting"] = null if transaction_setting == null else transaction_setting.to_dict()
     ret["transactionSettingV2"] = null if transaction_setting_v2 == null else transaction_setting_v2.to_dict()
+    ret["enableBlackListRestriction"] = enable_black_list_restriction
     ret["followScript"] = null if follow_script == null else follow_script.to_dict()
     ret["unfollowScript"] = null if unfollow_script == null else unfollow_script.to_dict()
     ret["sendRequestScript"] = null if send_request_script == null else send_request_script.to_dict()

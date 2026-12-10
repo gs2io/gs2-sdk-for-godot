@@ -145,13 +145,14 @@ func list_subscribe_rooms(game_session, namespace_name, page_token = null, limit
     return Gs2AsyncResult.new(null if async_result.result == null else Gs2ChatEzListSubscribeRoomsResult.from_model(async_result.result), null)
 
 
-func subscribe(game_session, namespace_name, room_name, notification_types = null) -> Gs2AsyncResult:
+func subscribe(game_session, namespace_name, room_name, notification_types = null, password = null) -> Gs2AsyncResult:
     var request_action = func():
         var request = Gs2ChatSubscribeRequest.new()
         request.namespace_name = namespace_name
         request.room_name = room_name
         request.access_token = game_session.access_token.token
         request.notification_types = null if notification_types == null else notification_types.map(func(v): return null if v == null else v.to_model())
+        request.password = password
         return await _rest_client.subscribe(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:

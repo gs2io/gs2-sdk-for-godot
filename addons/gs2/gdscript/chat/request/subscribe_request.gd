@@ -17,6 +17,7 @@ extends Gs2Request
 
 var namespace_name = null
 var room_name = null
+var password = null
 var access_token = null
 var notification_types = null
 var duplication_avoider = null
@@ -29,6 +30,11 @@ func with_namespace_name(v) -> Gs2ChatSubscribeRequest:
 
 func with_room_name(v) -> Gs2ChatSubscribeRequest:
     room_name = v
+    return self
+
+
+func with_password(v) -> Gs2ChatSubscribeRequest:
+    password = v
     return self
 
 
@@ -53,6 +59,7 @@ static func from_dict(data) -> Gs2ChatSubscribeRequest:
     var ret = Gs2ChatSubscribeRequest.new()
     ret.namespace_name = null if data.get("namespaceName") == null else str(data.get("namespaceName"))
     ret.room_name = null if data.get("roomName") == null else str(data.get("roomName"))
+    ret.password = null if data.get("password") == null else str(data.get("password"))
     ret.access_token = null if data.get("accessToken") == null else str(data.get("accessToken"))
     ret.notification_types = null if data.get("notificationTypes") == null else data.get("notificationTypes").map(func(v): return Gs2ChatNotificationType.from_dict(v))
     return ret
@@ -62,6 +69,7 @@ func to_dict() -> Dictionary:
     var ret = {}
     ret["namespaceName"] = namespace_name
     ret["roomName"] = room_name
+    ret["password"] = password
     ret["accessToken"] = access_token
     ret["notificationTypes"] = null if notification_types == null else notification_types.map(func(v): return null if v == null else v.to_dict())
     return ret

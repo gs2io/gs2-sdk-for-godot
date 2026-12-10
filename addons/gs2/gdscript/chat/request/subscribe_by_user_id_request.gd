@@ -17,6 +17,7 @@ extends Gs2Request
 
 var namespace_name = null
 var room_name = null
+var password = null
 var user_id = null
 var notification_types = null
 var time_offset_token = null
@@ -30,6 +31,11 @@ func with_namespace_name(v) -> Gs2ChatSubscribeByUserIdRequest:
 
 func with_room_name(v) -> Gs2ChatSubscribeByUserIdRequest:
     room_name = v
+    return self
+
+
+func with_password(v) -> Gs2ChatSubscribeByUserIdRequest:
+    password = v
     return self
 
 
@@ -59,6 +65,7 @@ static func from_dict(data) -> Gs2ChatSubscribeByUserIdRequest:
     var ret = Gs2ChatSubscribeByUserIdRequest.new()
     ret.namespace_name = null if data.get("namespaceName") == null else str(data.get("namespaceName"))
     ret.room_name = null if data.get("roomName") == null else str(data.get("roomName"))
+    ret.password = null if data.get("password") == null else str(data.get("password"))
     ret.user_id = null if data.get("userId") == null else str(data.get("userId"))
     ret.notification_types = null if data.get("notificationTypes") == null else data.get("notificationTypes").map(func(v): return Gs2ChatNotificationType.from_dict(v))
     ret.time_offset_token = null if data.get("timeOffsetToken") == null else str(data.get("timeOffsetToken"))
@@ -69,6 +76,7 @@ func to_dict() -> Dictionary:
     var ret = {}
     ret["namespaceName"] = namespace_name
     ret["roomName"] = room_name
+    ret["password"] = password
     ret["userId"] = user_id
     ret["notificationTypes"] = null if notification_types == null else notification_types.map(func(v): return null if v == null else v.to_dict())
     ret["timeOffsetToken"] = time_offset_token

@@ -51,6 +51,8 @@ func create_namespace(request: Gs2FriendCreateNamespaceRequest) -> Gs2AsyncResul
         body["transactionSetting"] = request.transaction_setting.to_dict()
     if request.transaction_setting_v2 != null:
         body["transactionSettingV2"] = request.transaction_setting_v2.to_dict()
+    if request.enable_black_list_restriction != null:
+        body["enableBlackListRestriction"] = request.enable_black_list_restriction
     if request.follow_script != null:
         body["followScript"] = request.follow_script.to_dict()
     if request.unfollow_script != null:
@@ -138,6 +140,8 @@ func update_namespace(request: Gs2FriendUpdateNamespaceRequest) -> Gs2AsyncResul
         body["transactionSetting"] = request.transaction_setting.to_dict()
     if request.transaction_setting_v2 != null:
         body["transactionSettingV2"] = request.transaction_setting_v2.to_dict()
+    if request.enable_black_list_restriction != null:
+        body["enableBlackListRestriction"] = request.enable_black_list_restriction
     if request.follow_script != null:
         body["followScript"] = request.follow_script.to_dict()
     if request.unfollow_script != null:

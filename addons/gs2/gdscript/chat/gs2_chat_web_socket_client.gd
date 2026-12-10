@@ -291,6 +291,8 @@ func subscribe(request: Gs2ChatSubscribeRequest) -> Gs2AsyncResult:
         body["namespaceName"] = request.namespace_name
     if request.room_name != null:
         body["roomName"] = request.room_name
+    if request.password != null:
+        body["password"] = request.password
     if request.access_token != null:
         body["accessToken"] = request.access_token
     if request.notification_types != null:
@@ -305,7 +307,7 @@ func subscribe(request: Gs2ChatSubscribeRequest) -> Gs2AsyncResult:
         body["xGs2DryRun"] = "true"
     var response = await session.send("chat", "subscribe", "subscribe", body)
     if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
+        return Gs2AsyncResult.new(null, Gs2ChatErrorResolver.resolve("Subscribe", response.error))
     return Gs2AsyncResult.new(Gs2ChatSubscribeResult.from_dict(response.body), null)
 
 
@@ -315,6 +317,8 @@ func subscribe_by_user_id(request: Gs2ChatSubscribeByUserIdRequest) -> Gs2AsyncR
         body["namespaceName"] = request.namespace_name
     if request.room_name != null:
         body["roomName"] = request.room_name
+    if request.password != null:
+        body["password"] = request.password
     if request.user_id != null:
         body["userId"] = request.user_id
     if request.notification_types != null:
@@ -329,7 +333,7 @@ func subscribe_by_user_id(request: Gs2ChatSubscribeByUserIdRequest) -> Gs2AsyncR
         body["xGs2DryRun"] = "true"
     var response = await session.send("chat", "subscribe", "subscribeByUserId", body)
     if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
+        return Gs2AsyncResult.new(null, Gs2ChatErrorResolver.resolve("SubscribeByUserId", response.error))
     return Gs2AsyncResult.new(Gs2ChatSubscribeByUserIdResult.from_dict(response.body), null)
 
 

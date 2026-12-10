@@ -22,7 +22,7 @@ static func resolve(method: String, error: Gs2Exception) -> Gs2Exception:
         "CreateRoom", "UpdateRoom", "DeleteRoom":
             if error.has_error_code("room.allowUserIds.notInclude"):
                 return Gs2ChatNoAccessPrivilegesException.new(error)
-        "DescribeMessages", "DescribeMessagesByUserId", "DescribeLatestMessages", "DescribeLatestMessagesByUserId", "GetMessage", "GetMessageByUserId":
+        "DescribeMessages", "DescribeMessagesByUserId", "DescribeLatestMessages", "DescribeLatestMessagesByUserId", "GetMessage", "GetMessageByUserId", "Subscribe", "SubscribeByUserId":
             if error.has_error_code("room.allowUserIds.notInclude"):
                 return Gs2ChatNoAccessPrivilegesException.new(error)
             elif error.has_error_code("room.password.require"):
