@@ -121,7 +121,7 @@ func invalidate() -> void:
 
 func subscribe_model(callback: Callable) -> int:
     return _domain.subscribe_model(
-        func(item): callback.call(null if item == null else Gs2InventoryEzItemSet.from_model(item))
+        func(item): callback.call(null if item == null else (item.map(func(v): return Gs2InventoryEzItemSet.from_model(v)) if item is Array else Gs2InventoryEzItemSet.from_model(item)))
     )
 
 

@@ -63,7 +63,7 @@ func model() -> Gs2AsyncResult:
         return async_result
     if async_result.result == null:
         return Gs2AsyncResult.new(null, null)
-    return Gs2AsyncResult.new(Gs2MatchmakingEzBallot.from_model(async_result.result), null)
+    return Gs2AsyncResult.new(Gs2MatchmakingEzSignedBallot.from_model(async_result.result), null)
 
 
 func invalidate() -> void:
@@ -72,7 +72,7 @@ func invalidate() -> void:
 
 func subscribe_model(callback: Callable) -> int:
     return _domain.subscribe_model(
-        func(item): callback.call(null if item == null else Gs2MatchmakingEzBallot.from_model(item))
+        func(item): callback.call(null if item == null else Gs2MatchmakingEzSignedBallot.from_model(item))
     )
 
 

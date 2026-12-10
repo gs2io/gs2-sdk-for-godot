@@ -1,0 +1,26 @@
+{
+  "name": "io.gs2.godot.sdk",
+  "displayName": "GS2 SDK for Godot",
+  "version": "2026.12.11",
+  "description": "Game Server Services SDK for Godot 4 (GDScript).",
+  "keywords": [
+    "GS2",
+    "Game Server Services",
+    "Godot",
+    "GDScript",
+    "BaaS",
+    "mBaaS",
+    "Server"
+  ],
+  "category": "SDK",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Game Server Services, Inc.",
+    "url": "https://gs2.io/",
+    "email": "contact@gs2.io"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gs2io/gs2-sdk-for-godot.git"
+  }
+}

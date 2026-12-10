@@ -286,7 +286,7 @@ func invalidate() -> void:
 #    pass
 # diff --- end
 # diff +++ start
-    if item_set_name == null:
+    if item_set_name != null:
         Gs2InventoryItemSetCache.delete_cache(
             _gs2.cache,
             namespace_name,
