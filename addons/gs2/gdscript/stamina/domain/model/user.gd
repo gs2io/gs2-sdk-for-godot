@@ -19,6 +19,7 @@ var _client: Gs2StaminaRestClient
 var namespace_name: Variant = null
 var user_id: Variant = null
 var overflow_value: Variant = null
+var recover_value: Variant = null
 var next_page_token: Variant = null
 
 

@@ -525,6 +525,15 @@ static func put_cache(
             Gs2StaminaRecoverStaminaByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "recoverStaminaByRateByUserId":
+        Gs2StaminaRecoverStaminaByRateByUserIdMethodCache.put_cache(
+            Gs2StaminaRecoverStaminaByRateByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2StaminaRecoverStaminaByRateByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "raiseMaxValueByUserId":
         Gs2StaminaRaiseMaxValueByUserIdMethodCache.put_cache(
             Gs2StaminaRaiseMaxValueByUserIdResult.from_dict(_parse(result_payload)),

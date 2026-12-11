@@ -1,7 +1,7 @@
 {
   "name": "io.gs2.godot.sdk",
   "displayName": "GS2 SDK for Godot",
-  "version": "2026.12.11",
+  "version": "2026.12.12",
   "description": "Game Server Services SDK for Godot 4 (GDScript).",
   "keywords": [
     "GS2",

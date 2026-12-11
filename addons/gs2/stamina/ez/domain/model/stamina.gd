@@ -23,6 +23,9 @@ var revert_acquire_actions: Variant:
 var overflow_value: Variant:
     get:
         return _domain.overflow_value
+var recover_value: Variant:
+    get:
+        return _domain.recover_value
 var namespace_name: Variant:
     get:
         return null if _domain == null else _domain.namespace_name

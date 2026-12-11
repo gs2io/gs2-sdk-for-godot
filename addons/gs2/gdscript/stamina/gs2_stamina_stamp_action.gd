@@ -52,6 +52,8 @@ static func verify_action_to_request(action: Gs2VerifyAction):
 static func acquire_action_to_request(action: Gs2AcquireAction):
     if action.action == "Gs2Stamina:RecoverStaminaByUserId":
         return Gs2StaminaRecoverStaminaByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2Stamina:RecoverStaminaByRateByUserId":
+        return Gs2StaminaRecoverStaminaByRateByUserIdRequest.from_dict(JSON.parse_string(action.request))
     if action.action == "Gs2Stamina:RaiseMaxValueByUserId":
         return Gs2StaminaRaiseMaxValueByUserIdRequest.from_dict(JSON.parse_string(action.request))
     if action.action == "Gs2Stamina:SetMaxValueByUserId":

@@ -1148,6 +1148,31 @@ func recover_stamina_by_user_id(request: Gs2StaminaRecoverStaminaByUserIdRequest
     return Gs2AsyncResult.new(Gs2StaminaRecoverStaminaByUserIdResult.from_dict(response.body), null)
 
 
+func recover_stamina_by_rate_by_user_id(request: Gs2StaminaRecoverStaminaByRateByUserIdRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "stamina").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/stamina/{staminaName}/recover/rate"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{staminaName}", "null" if (request.stamina_name == null or str(request.stamina_name) == "") else str(request.stamina_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.recover_rate != null:
+        body["recoverRate"] = request.recover_rate
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2StaminaRecoverStaminaByRateByUserIdResult.from_dict(response.body), null)
+
+
 func raise_max_value_by_user_id(request: Gs2StaminaRaiseMaxValueByUserIdRequest) -> Gs2AsyncResult:
     var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "stamina").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/stamina/{staminaName}/raise"
     url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
@@ -1697,6 +1722,26 @@ func recover_stamina_by_stamp_sheet(request: Gs2StaminaRecoverStaminaByStampShee
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2StaminaRecoverStaminaByStampSheetResult.from_dict(response.body), null)
+
+
+func recover_stamina_by_rate_by_stamp_sheet(request: Gs2StaminaRecoverStaminaByRateByStampSheetRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "stamina").replace("{region}", session.region) + "/stamina/recover/rate"
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.stamp_sheet != null:
+        body["stampSheet"] = request.stamp_sheet
+    if request.key_id != null:
+        body["keyId"] = request.key_id
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2StaminaRecoverStaminaByRateByStampSheetResult.from_dict(response.body), null)
 
 
 func raise_max_value_by_stamp_sheet(request: Gs2StaminaRaiseMaxValueByStampSheetRequest) -> Gs2AsyncResult:

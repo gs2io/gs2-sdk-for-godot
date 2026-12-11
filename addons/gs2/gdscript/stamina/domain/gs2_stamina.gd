@@ -235,6 +235,9 @@ func namespace_(
 static var recover_stamina_by_user_id_complete_callbacks: Array = []
 
 
+static var recover_stamina_by_rate_by_user_id_complete_callbacks: Array = []
+
+
 static var raise_max_value_by_user_id_complete_callbacks: Array = []
 
 
@@ -265,6 +268,20 @@ func update_cache_from_stamp_sheet(
             request_model
         )
         for callback in recover_stamina_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(transaction_id, request_model, result_model)
+        return
+    if method == "RecoverStaminaByRateByUserId":
+        var request_model = Gs2StaminaRecoverStaminaByRateByUserIdRequest.from_dict(JSON.parse_string(request))
+        var result_model = Gs2StaminaRecoverStaminaByRateByUserIdResult.from_dict(JSON.parse_string(result))
+        Gs2StaminaRecoverStaminaByRateByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in recover_stamina_by_rate_by_user_id_complete_callbacks:
             if callback is Callable and callback.is_valid():
                 callback.call(transaction_id, request_model, result_model)
         return
@@ -453,6 +470,20 @@ func update_cache_from_job_result(
             request_model
         )
         for callback in recover_stamina_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(job.job_id, request_model, result_model)
+        return
+    if method == "recover_stamina_by_rate_by_user_id":
+        var request_model = Gs2StaminaRecoverStaminaByRateByUserIdRequest.from_dict(JSON.parse_string(job.args))
+        var result_model = Gs2StaminaRecoverStaminaByRateByUserIdResult.from_dict(JSON.parse_string(result.result))
+        Gs2StaminaRecoverStaminaByRateByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in recover_stamina_by_rate_by_user_id_complete_callbacks:
             if callback is Callable and callback.is_valid():
                 callback.call(job.job_id, request_model, result_model)
         return

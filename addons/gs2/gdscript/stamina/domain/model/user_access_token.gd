@@ -22,6 +22,7 @@ var user_id: Variant:
     get:
         return null if access_token == null else access_token.user_id
 var overflow_value: Variant = null
+var recover_value: Variant = null
 var next_page_token: Variant = null
 
 

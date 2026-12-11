@@ -270,24 +270,6 @@ func counter_model(
         namespace_name,
         counter_name
     )
-func user(
-    user_id
-) -> Gs2MissionUserDomain:
-    return Gs2MissionUserDomain.new(
-        _gs2,
-        namespace_name,
-        user_id
-    )
-
-
-func access_token(
-    access_token_
-) -> Gs2MissionUserAccessTokenDomain:
-    return Gs2MissionUserAccessTokenDomain.new(
-        _gs2,
-        namespace_name,
-        access_token_
-    )
 
 
 func counter_model_masters(
@@ -346,6 +328,24 @@ func counter_model_master(
         _gs2,
         namespace_name,
         counter_name
+    )
+func user(
+    user_id
+) -> Gs2MissionUserDomain:
+    return Gs2MissionUserDomain.new(
+        _gs2,
+        namespace_name,
+        user_id
+    )
+
+
+func access_token(
+    access_token_
+) -> Gs2MissionUserAccessTokenDomain:
+    return Gs2MissionUserAccessTokenDomain.new(
+        _gs2,
+        namespace_name,
+        access_token_
     )
 
 

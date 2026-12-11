@@ -21,6 +21,7 @@ var user_id: Variant = null
 var stamina_name: Variant = null
 var revert_acquire_actions: Variant = null
 var overflow_value: Variant = null
+var recover_value: Variant = null
 
 
 func _init(
@@ -137,6 +138,29 @@ func recover(
         return async_result
     var result = async_result.result
     var domain = self
+    domain.overflow_value = null if result == null else result.overflow_value
+    return Gs2AsyncResult.new(domain, null)
+
+
+func recover_by_rate(
+    request: Gs2StaminaRecoverStaminaByRateByUserIdRequest
+) -> Gs2AsyncResult:
+    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
+    request = request.with_namespace_name(namespace_name)
+    request = request.with_stamina_name(stamina_name)
+    request = request.with_user_id(user_id)
+    var async_result = await Gs2StaminaRecoverStaminaByRateByUserIdMethodCache.invoke(
+        _gs2.cache,
+        user_id,
+        null,
+        request,
+        func(): return await _client.recover_stamina_by_rate_by_user_id(request)
+    )
+    if async_result.error != null:
+        return async_result
+    var result = async_result.result
+    var domain = self
+    domain.recover_value = null if result == null else result.recover_value
     domain.overflow_value = null if result == null else result.overflow_value
     return Gs2AsyncResult.new(domain, null)
 

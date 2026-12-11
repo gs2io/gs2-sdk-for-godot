@@ -747,6 +747,30 @@ func recover_stamina_by_user_id(request: Gs2StaminaRecoverStaminaByUserIdRequest
     return Gs2AsyncResult.new(Gs2StaminaRecoverStaminaByUserIdResult.from_dict(response.body), null)
 
 
+func recover_stamina_by_rate_by_user_id(request: Gs2StaminaRecoverStaminaByRateByUserIdRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.stamina_name != null:
+        body["staminaName"] = request.stamina_name
+    if request.user_id != null:
+        body["userId"] = request.user_id
+    if request.recover_rate != null:
+        body["recoverRate"] = request.recover_rate
+    if request.time_offset_token != null:
+        body["timeOffsetToken"] = request.time_offset_token
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("stamina", "stamina", "recoverStaminaByRateByUserId", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2StaminaRecoverStaminaByRateByUserIdResult.from_dict(response.body), null)
+
+
 func raise_max_value_by_user_id(request: Gs2StaminaRaiseMaxValueByUserIdRequest) -> Gs2AsyncResult:
     var body = {}
     if request.namespace_name != null:
@@ -1243,6 +1267,22 @@ func recover_stamina_by_stamp_sheet(request: Gs2StaminaRecoverStaminaByStampShee
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2StaminaRecoverStaminaByStampSheetResult.from_dict(response.body), null)
+
+
+func recover_stamina_by_rate_by_stamp_sheet(request: Gs2StaminaRecoverStaminaByRateByStampSheetRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.stamp_sheet != null:
+        body["stampSheet"] = request.stamp_sheet
+    if request.key_id != null:
+        body["keyId"] = request.key_id
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("stamina", "stamina", "recoverStaminaByRateByStampSheet", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2StaminaRecoverStaminaByRateByStampSheetResult.from_dict(response.body), null)
 
 
 func raise_max_value_by_stamp_sheet(request: Gs2StaminaRaiseMaxValueByStampSheetRequest) -> Gs2AsyncResult:

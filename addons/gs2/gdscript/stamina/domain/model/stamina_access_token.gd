@@ -24,6 +24,7 @@ var user_id: Variant:
 var stamina_name: Variant = null
 var revert_acquire_actions: Variant = null
 var overflow_value: Variant = null
+var recover_value: Variant = null
 
 
 func _init(

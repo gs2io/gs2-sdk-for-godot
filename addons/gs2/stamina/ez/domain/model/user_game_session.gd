@@ -21,6 +21,9 @@ var _connection: Gs2Connection
 var overflow_value: Variant:
     get:
         return _domain.overflow_value
+var recover_value: Variant:
+    get:
+        return _domain.recover_value
 var next_page_token: Variant:
     get:
         return _domain.next_page_token
