@@ -18,6 +18,7 @@ extends RefCounted
 var room_id = null
 var name = null
 var ip_address = null
+var host_name = null
 var port = null
 var encryption_key = null
 var notification_user_ids = null
@@ -38,6 +39,11 @@ func with_name(v) -> Gs2RealtimeRoom:
 
 func with_ip_address(v) -> Gs2RealtimeRoom:
     ip_address = v
+    return self
+
+
+func with_host_name(v) -> Gs2RealtimeRoom:
+    host_name = v
     return self
 
 
@@ -122,6 +128,7 @@ static func from_dict(data) -> Gs2RealtimeRoom:
     ret.room_id = null if data.get("roomId") == null else str(data.get("roomId"))
     ret.name = null if data.get("name") == null else str(data.get("name"))
     ret.ip_address = null if data.get("ipAddress") == null else str(data.get("ipAddress"))
+    ret.host_name = null if data.get("hostName") == null else str(data.get("hostName"))
     ret.port = null if data.get("port") == null else int(data.get("port"))
     ret.encryption_key = null if data.get("encryptionKey") == null else str(data.get("encryptionKey"))
     ret.notification_user_ids = null if data.get("notificationUserIds") == null else data.get("notificationUserIds").map(func(v): return str(v))
@@ -136,6 +143,7 @@ func to_dict() -> Dictionary:
     ret["roomId"] = room_id
     ret["name"] = name
     ret["ipAddress"] = ip_address
+    ret["hostName"] = host_name
     ret["port"] = port
     ret["encryptionKey"] = encryption_key
     ret["notificationUserIds"] = notification_user_ids

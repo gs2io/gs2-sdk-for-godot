@@ -391,6 +391,9 @@ static var sub_experience_by_user_id_complete_callbacks: Array = []
 static var sub_rank_cap_by_user_id_complete_callbacks: Array = []
 
 
+static var delete_status_by_user_id_complete_callbacks: Array = []
+
+
 static var sub_level_sync_capacity_by_user_id_complete_callbacks: Array = []
 
 
@@ -426,6 +429,20 @@ func update_cache_from_stamp_task(
             request_model
         )
         for callback in sub_rank_cap_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(task_id, request_model, result_model)
+        return
+    if method == "DeleteStatusByUserId":
+        var request_model = Gs2ExperienceDeleteStatusByUserIdRequest.from_dict(JSON.parse_string(request))
+        var result_model = Gs2ExperienceDeleteStatusByUserIdResult.from_dict(JSON.parse_string(result))
+        Gs2ExperienceDeleteStatusByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in delete_status_by_user_id_complete_callbacks:
             if callback is Callable and callback.is_valid():
                 callback.call(task_id, request_model, result_model)
         return

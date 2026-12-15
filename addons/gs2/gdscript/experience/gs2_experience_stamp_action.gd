@@ -20,6 +20,8 @@ static func consume_action_to_request(action: Gs2ConsumeAction):
         return Gs2ExperienceSubExperienceByUserIdRequest.from_dict(JSON.parse_string(action.request))
     if action.action == "Gs2Experience:SubRankCapByUserId":
         return Gs2ExperienceSubRankCapByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2Experience:DeleteStatusByUserId":
+        return Gs2ExperienceDeleteStatusByUserIdRequest.from_dict(JSON.parse_string(action.request))
     if action.action == "Gs2Experience:VerifyRankByUserId":
         return Gs2ExperienceVerifyRankByUserIdRequest.from_dict(JSON.parse_string(action.request))
     if action.action == "Gs2Experience:VerifyRankCapByUserId":

@@ -1307,6 +1307,26 @@ func set_rank_cap_by_stamp_sheet(request: Gs2ExperienceSetRankCapByStampSheetReq
     return Gs2AsyncResult.new(Gs2ExperienceSetRankCapByStampSheetResult.from_dict(response.body), null)
 
 
+func delete_status_by_stamp_task(request: Gs2ExperienceDeleteStatusByStampTaskRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "experience").replace("{region}", session.region) + "/stamp/status/delete"
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.stamp_task != null:
+        body["stampTask"] = request.stamp_task
+    if request.key_id != null:
+        body["keyId"] = request.key_id
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2ExperienceDeleteStatusByStampTaskResult.from_dict(response.body), null)
+
+
 func multiply_acquire_actions_by_user_id(request: Gs2ExperienceMultiplyAcquireActionsByUserIdRequest) -> Gs2AsyncResult:
     var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "experience").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/status/model/{experienceName}/property/{propertyId}/acquire/rate/{rateName}/multiply"
     url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))

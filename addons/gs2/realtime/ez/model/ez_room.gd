@@ -17,6 +17,7 @@ extends RefCounted
 
 var name = null
 var ip_address = null
+var host_name = null
 var port = 0
 var encryption_key = null
 
@@ -28,6 +29,11 @@ func with_name(v) -> Gs2RealtimeEzRoom:
 
 func with_ip_address(v) -> Gs2RealtimeEzRoom:
     ip_address = v
+    return self
+
+
+func with_host_name(v) -> Gs2RealtimeEzRoom:
+    host_name = v
     return self
 
 
@@ -45,6 +51,7 @@ func to_model() -> Gs2RealtimeRoom:
     var ret = Gs2RealtimeRoom.new()
     ret.name = name
     ret.ip_address = ip_address
+    ret.host_name = host_name
     ret.port = port
     ret.encryption_key = encryption_key
     return ret
@@ -54,6 +61,7 @@ static func from_model(model) -> Gs2RealtimeEzRoom:
     var ret = Gs2RealtimeEzRoom.new()
     ret.name = model.name
     ret.ip_address = model.ip_address
+    ret.host_name = model.host_name
     ret.port = 0 if model.port == null else model.port
     ret.encryption_key = model.encryption_key
     return ret

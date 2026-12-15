@@ -44,6 +44,15 @@ static func execute(
             access_token,
             request
         )
+    if Gs2ExperienceDeleteStatusByUserIdSpeculativeExecutor.action() == consume_action.action:
+        var request = Gs2ExperienceDeleteStatusByUserIdRequest.from_dict(JSON.parse_string(consume_action.request))
+        if rate_value != 1:
+            request = Gs2ExperienceStatusDeleteStatusByUserIdExecutable.rate(request, rate_value)
+        return await Gs2ExperienceDeleteStatusByUserIdSpeculativeExecutor.execute(
+            gs2,
+            access_token,
+            request
+        )
     if Gs2ExperienceSubLevelSyncCapacityByUserIdSpeculativeExecutor.action() == consume_action.action:
         var request = Gs2ExperienceSubLevelSyncCapacityByUserIdRequest.from_dict(JSON.parse_string(consume_action.request))
         if rate_value != 1:
