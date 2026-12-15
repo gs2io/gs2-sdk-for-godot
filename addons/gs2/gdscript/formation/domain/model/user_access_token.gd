@@ -115,6 +115,7 @@ func subscribe_property_forms(
         Gs2FormationPropertyFormCache.cache_parent_key(
             namespace_name,
             user_id,
+            property_form_model_name,
             null if access_token == null else access_token.time_offset
         ),
         callback
@@ -130,6 +131,7 @@ func unsubscribe_property_forms(
         Gs2FormationPropertyFormCache.cache_parent_key(
             namespace_name,
             user_id,
+            property_form_model_name,
             null if access_token == null else access_token.time_offset
         ),
         callback_id
@@ -144,6 +146,7 @@ func invalidate_property_forms(
         Gs2FormationPropertyFormCache.cache_parent_key(
             namespace_name,
             user_id,
+            property_form_model_name,
             null if access_token == null else access_token.time_offset
         )
     )

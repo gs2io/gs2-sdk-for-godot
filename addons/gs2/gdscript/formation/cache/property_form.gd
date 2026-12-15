@@ -18,23 +18,23 @@ extends RefCounted
 static func cache_parent_key(
     namespace_name,
     user_id,
+    property_form_model_name,
     time_offset
 ) -> String:
     return ":".join([
         "formation",
         Gs2CacheDatabase.stringify(namespace_name),
         Gs2CacheDatabase.stringify(user_id),
+        Gs2CacheDatabase.stringify(property_form_model_name),
         "0" if time_offset == null else str(time_offset),
         "PropertyForm",
     ])
 
 
 static func cache_key(
-    property_form_model_name,
     property_id
 ) -> String:
     return ":".join([
-        Gs2CacheDatabase.stringify(property_form_model_name),
         Gs2CacheDatabase.stringify(property_id),
     ])
 
@@ -89,10 +89,10 @@ static func get_cache(
         cache_parent_key(
             namespace_name,
             user_id,
+            property_form_model_name,
             time_offset
         ),
         cache_key(
-            property_form_model_name,
             property_id
         )
     )
@@ -135,10 +135,10 @@ static func put_cache(
         cache_parent_key(
             namespace_name,
             user_id,
+            property_form_model_name,
             time_offset
         ),
         cache_key(
-            property_form_model_name,
             property_id
         ),
         item,
@@ -165,6 +165,7 @@ static func put_user_data(
     return cache_parent_key(
         namespace_name,
         user_id,
+        item.name,
         time_offset
     )
 
@@ -183,10 +184,10 @@ static func delete_cache(
         cache_parent_key(
             namespace_name,
             user_id,
+            property_form_model_name,
             time_offset
         ),
         cache_key(
-            property_form_model_name,
             property_id
         )
     )
@@ -196,6 +197,7 @@ static func list_subscribe(
     cache: Gs2CacheDatabase,
     namespace_name,
     user_id,
+    property_form_model_name,
     time_offset,
     callback: Callable
 ) -> int:
@@ -204,6 +206,7 @@ static func list_subscribe(
         cache_parent_key(
             namespace_name,
             user_id,
+            property_form_model_name,
             time_offset
         ),
         callback
@@ -214,6 +217,7 @@ static func list_unsubscribe(
     cache: Gs2CacheDatabase,
     namespace_name,
     user_id,
+    property_form_model_name,
     time_offset,
     callback_id: int
 ) -> void:
@@ -222,6 +226,7 @@ static func list_unsubscribe(
         cache_parent_key(
             namespace_name,
             user_id,
+            property_form_model_name,
             time_offset
         ),
         callback_id

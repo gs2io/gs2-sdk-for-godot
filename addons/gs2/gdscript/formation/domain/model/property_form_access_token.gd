@@ -236,10 +236,10 @@ func subscribe_model(callback: Callable) -> int:
         Gs2FormationPropertyFormCache.cache_parent_key(
             namespace_name,
             user_id,
+            property_form_model_name,
             (null if access_token == null else access_token.time_offset)
         ),
         Gs2FormationPropertyFormCache.cache_key(
-            property_form_model_name,
             property_id
         ),
         callback,
@@ -253,10 +253,10 @@ func unsubscribe_model(callback_id: int) -> void:
         Gs2FormationPropertyFormCache.cache_parent_key(
             namespace_name,
             user_id,
+            property_form_model_name,
             (null if access_token == null else access_token.time_offset)
         ),
         Gs2FormationPropertyFormCache.cache_key(
-            property_form_model_name,
             property_id
         ),
         callback_id

@@ -55,6 +55,7 @@ func load() -> Gs2AsyncResult:
         Gs2FormationPropertyFormCache.cache_parent_key(
             namespace_name,
             user_id,
+            property_form_model_name,
             null
         )
     )
@@ -97,6 +98,7 @@ func load() -> Gs2AsyncResult:
         Gs2FormationPropertyFormCache.cache_parent_key(
             namespace_name,
             user_id,
+            property_form_model_name,
             null
         )
     )
