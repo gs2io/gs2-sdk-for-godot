@@ -48,6 +48,9 @@ func update(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -68,6 +71,9 @@ func get_(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     return Gs2AsyncResult.new(null if result == null else result.item, null)
 
 
@@ -87,6 +93,9 @@ func delete(
     if async_result.error != null and not (async_result.error is Gs2NotFoundException):
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -107,6 +116,9 @@ func encrypt(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     self.data = null if result == null else result.data
     domain.data = self.data
@@ -129,6 +141,9 @@ func decrypt(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     self.data = null if result == null else result.data
     domain.data = self.data

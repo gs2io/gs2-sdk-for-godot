@@ -55,6 +55,9 @@ func put_position(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -77,6 +80,9 @@ func action(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = []
     if result != null and result.items != null:
         for v in result.items:

@@ -19,7 +19,17 @@ static func resolve(method: String, error: Gs2Exception) -> Gs2Exception:
     if error == null:
         return null
     match method:
+        "VerifyCode", "VerifyCodeByUserId":
+            if error.has_error_code("code.failedAttempt.locked"):
+                return Gs2SerialKeyTooManyFailedAttemptsException.new(error)
         "Use", "UseByUserId":
+            if error.has_error_code("code.status.invalid"):
+                return Gs2SerialKeyAlreadyUsedException.new(error)
+            elif error.has_error_code("code.code.notFound"):
+                return Gs2SerialKeyCodeNotFoundException.new(error)
+            elif error.has_error_code("code.failedAttempt.locked"):
+                return Gs2SerialKeyTooManyFailedAttemptsException.new(error)
+        "InvalidateSerialKey", "ActivateSerialKey":
             if error.has_error_code("code.status.invalid"):
                 return Gs2SerialKeyAlreadyUsedException.new(error)
             elif error.has_error_code("code.code.notFound"):

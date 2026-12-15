@@ -57,6 +57,9 @@ func get_(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     return Gs2AsyncResult.new(null if result == null else result.item, null)
 
 
@@ -77,6 +80,9 @@ func consume(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -98,6 +104,9 @@ func apply(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -119,6 +128,9 @@ func decrease_max_value(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -140,6 +152,9 @@ func set_max_value_by_status(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -161,6 +176,9 @@ func set_recover_interval_by_status(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -182,6 +200,9 @@ func set_recover_value_by_status(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -203,6 +224,9 @@ func verify_value(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -224,6 +248,9 @@ func verify_max_value(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -245,6 +272,9 @@ func verify_recover_interval_minutes(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -266,6 +296,9 @@ func verify_recover_value(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -287,6 +320,9 @@ func verify_overflow_value(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 

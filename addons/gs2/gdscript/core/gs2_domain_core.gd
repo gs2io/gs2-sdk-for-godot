@@ -189,6 +189,50 @@ func push_job_queue(namespace_name) -> void:
     job_queue_domain.push(namespace_name)
 
 
+# Puts into the cache what the transactions issued by scripts (and by GS2-StateMachine)
+# during a call changed. Calls that return a transaction do this when building it,
+# so this is for the ones that return only their own model.
+#
+# Returns the error of the first failed action. The server discards every write of the
+# call when one of them failed, so none is applied unless all succeeded. The model the
+# call returned has already been cached by then, and is left as it is.
+func update_cache_from_script_transaction_results(metadata, time_offset) -> Gs2Exception:
+    if metadata == null or metadata.script_transaction_results == null:
+        return null
+    var script_results = metadata.script_transaction_results.filter(
+        func(v): return v != null and v.transaction_result != null
+    )
+    for script_result in script_results:
+        var transaction_result = script_result.transaction_result
+        var verify_results = transaction_result.verify_results if transaction_result.verify_results != null else []
+        for i in verify_results.size():
+            var action_result = verify_results[i]
+            var code = action_result.status_code if action_result.status_code != null else 999
+            if int(code / 100.0) != 2:
+                return transaction_configuration.extract_verify_error(cache, "%s[%d]" % [str(script_result.transaction_id), i], time_offset, action_result.action, action_result.verify_request, action_result.verify_result, code)
+        for action_result in (transaction_result.consume_results if transaction_result.consume_results != null else []):
+            var code = action_result.status_code if action_result.status_code != null else 999
+            if int(code / 100.0) != 2:
+                return Gs2Exception.extract_error_for_action(action_result.action, action_result.consume_result, code)
+        for action_result in (transaction_result.acquire_results if transaction_result.acquire_results != null else []):
+            var code = action_result.status_code if action_result.status_code != null else 999
+            if int(code / 100.0) != 2:
+                return Gs2Exception.extract_error_for_action(action_result.action, action_result.acquire_result, code)
+    for script_result in script_results:
+        var transaction_result = script_result.transaction_result
+        var verify_results = transaction_result.verify_results if transaction_result.verify_results != null else []
+        for i in verify_results.size():
+            var action_result = verify_results[i]
+            transaction_configuration.verify_action_event_handler.call(cache, "%s[%d]" % [str(script_result.transaction_id), i], time_offset, action_result.action, action_result.verify_request, action_result.verify_result)
+        var consume_results = transaction_result.consume_results if transaction_result.consume_results != null else []
+        for i in consume_results.size():
+            var action_result = consume_results[i]
+            transaction_configuration.consume_action_event_handler.call(cache, "%s[%d]" % [str(script_result.transaction_id), i], time_offset, action_result.action, action_result.consume_request, action_result.consume_result)
+        for action_result in (transaction_result.acquire_results if transaction_result.acquire_results != null else []):
+            transaction_configuration.acquire_action_event_handler.call(cache, script_result.transaction_id, time_offset, action_result.action, action_result.acquire_request, action_result.acquire_result)
+    return null
+
+
 func update_cache_from_job_result(job, result, time_offset = null) -> void:
     if job == null or job.script_id == null:
         return

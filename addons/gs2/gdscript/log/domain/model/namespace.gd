@@ -53,6 +53,9 @@ func get_status(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     self.status = null if result == null else result.status
     domain.status = self.status
@@ -74,6 +77,9 @@ func get_(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     return Gs2AsyncResult.new(null if result == null else result.item, null)
 
 
@@ -92,6 +98,9 @@ func update(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -111,6 +120,9 @@ func delete(
     if async_result.error != null and not (async_result.error is Gs2NotFoundException):
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -130,6 +142,9 @@ func create_insight(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var ref = null if result == null else result.item
     var domain = Gs2LogInsightDomain.new(
         _gs2,
@@ -154,6 +169,9 @@ func create_dashboard(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var ref = null if result == null else result.item
     var domain = Gs2LogDashboardDomain.new(
         _gs2,
@@ -178,6 +196,9 @@ func metrics_timeseries(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = []
     if result != null and result.items != null:
         for v in result.items:

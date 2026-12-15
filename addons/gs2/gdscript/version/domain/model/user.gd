@@ -49,6 +49,9 @@ func calculate_signature(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     self.body = null if result == null else result.body
     domain.body = self.body

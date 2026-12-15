@@ -61,6 +61,8 @@ func create_namespace(request: Gs2StateMachineCreateNamespaceRequest) -> Gs2Asyn
         body["errorScript"] = request.error_script.to_dict()
     if request.lowest_state_machine_version != null:
         body["lowestStateMachineVersion"] = request.lowest_state_machine_version
+    if request.allow_delete_status != null:
+        body["allowDeleteStatus"] = request.allow_delete_status
     if request.log_setting != null:
         body["logSetting"] = request.log_setting.to_dict()
     if request.request_id != null:
@@ -130,6 +132,8 @@ func update_namespace(request: Gs2StateMachineUpdateNamespaceRequest) -> Gs2Asyn
         body["errorScript"] = request.error_script.to_dict()
     if request.lowest_state_machine_version != null:
         body["lowestStateMachineVersion"] = request.lowest_state_machine_version
+    if request.allow_delete_status != null:
+        body["allowDeleteStatus"] = request.allow_delete_status
     if request.log_setting != null:
         body["logSetting"] = request.log_setting.to_dict()
     if request.request_id != null:
@@ -627,6 +631,28 @@ func report_by_user_id(request: Gs2StateMachineReportByUserIdRequest) -> Gs2Asyn
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2StateMachineReportByUserIdResult.from_dict(response.body), null)
+
+
+func delete_status(request: Gs2StateMachineDeleteStatusRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "state-machine").replace("{region}", session.region) + "/{namespaceName}/user/me/status/{statusName}"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{statusName}", "null" if (request.status_name == null or str(request.status_name) == "") else str(request.status_name))
+    var headers = create_authorized_headers()
+    var query_strings = {}
+    if request.context_stack != null:
+        query_strings["contextStack"] = request.context_stack
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.access_token != null:
+        headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("DELETE", url, headers, query_strings, null)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2StateMachineDeleteStatusResult.from_dict(response.body), null)
 
 
 func delete_status_by_user_id(request: Gs2StateMachineDeleteStatusByUserIdRequest) -> Gs2AsyncResult:

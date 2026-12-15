@@ -53,6 +53,9 @@ func send_in_game_log(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var ref = null if result == null else result.item
     var domain = Gs2LogInGameLogAccessTokenDomain.new(
         _gs2,

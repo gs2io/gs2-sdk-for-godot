@@ -55,6 +55,9 @@ func freeze_master_data(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     var new_gs2 = _gs2.get_script().new(
         _gs2.rest_session,
@@ -81,6 +84,9 @@ func freeze_master_data_by_signed_timestamp(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     var new_gs2 = _gs2.get_script().new(
         _gs2.rest_session,

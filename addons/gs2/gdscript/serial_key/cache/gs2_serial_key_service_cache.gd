@@ -205,6 +205,15 @@ static func put_cache(
             Gs2SerialKeyIssueRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "invalidateIssueJob":
+        Gs2SerialKeyInvalidateIssueJobMethodCache.put_cache(
+            Gs2SerialKeyInvalidateIssueJobResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2SerialKeyInvalidateIssueJobRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "describeSerialKeys":
         Gs2SerialKeyDescribeSerialKeysMethodCache.put_cache(
             Gs2SerialKeyDescribeSerialKeysResult.from_dict(_parse(result_payload)),
@@ -284,6 +293,24 @@ static func put_cache(
             user_id,
             null,
             Gs2SerialKeyRevertUseByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "invalidateSerialKey":
+        Gs2SerialKeyInvalidateSerialKeyMethodCache.put_cache(
+            Gs2SerialKeyInvalidateSerialKeyResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2SerialKeyInvalidateSerialKeyRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "activateSerialKey":
+        Gs2SerialKeyActivateSerialKeyMethodCache.put_cache(
+            Gs2SerialKeyActivateSerialKeyResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2SerialKeyActivateSerialKeyRequest.from_dict(_parse(request_payload))
         )
         return
     if method == "describeCampaignModels":

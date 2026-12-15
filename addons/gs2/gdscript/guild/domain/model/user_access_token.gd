@@ -51,6 +51,9 @@ func create_guild(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var ref = null if result == null else result.item
     var domain = Gs2GuildGuildDomain.new(
         _gs2,
@@ -77,6 +80,9 @@ func assume(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = Gs2Auth.new(_gs2).access_token()
     domain.token = null if result == null else result.token
     domain.user_id = null if result == null else result.user_id
@@ -100,6 +106,9 @@ func send_request(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var ref = null if result == null else result.item
     var domain = Gs2GuildGuildDomain.new(
         _gs2,
@@ -126,6 +135,9 @@ func delete(
     if async_result.error != null and not (async_result.error is Gs2NotFoundException):
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var ref = null if result == null else result.item
     var domain = Gs2GuildSendMemberRequestAccessTokenDomain.new(
         _gs2,

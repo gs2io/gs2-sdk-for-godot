@@ -21,6 +21,8 @@ func create_namespace(request: Gs2SerialKeyCreateNamespaceRequest) -> Gs2AsyncRe
         body["name"] = request.name
     if request.description != null:
         body["description"] = request.description
+    if request.lockout_setting != null:
+        body["lockoutSetting"] = request.lockout_setting.to_dict()
     if request.transaction_setting != null:
         body["transactionSetting"] = request.transaction_setting.to_dict()
     if request.transaction_setting_v2 != null:
@@ -71,6 +73,8 @@ func update_namespace(request: Gs2SerialKeyUpdateNamespaceRequest) -> Gs2AsyncRe
         body["namespaceName"] = request.namespace_name
     if request.description != null:
         body["description"] = request.description
+    if request.lockout_setting != null:
+        body["lockoutSetting"] = request.lockout_setting.to_dict()
     if request.transaction_setting != null:
         body["transactionSetting"] = request.transaction_setting.to_dict()
     if request.transaction_setting_v2 != null:
@@ -267,6 +271,24 @@ func issue(request: Gs2SerialKeyIssueRequest) -> Gs2AsyncResult:
     return Gs2AsyncResult.new(Gs2SerialKeyIssueResult.from_dict(response.body), null)
 
 
+func invalidate_issue_job(request: Gs2SerialKeyInvalidateIssueJobRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.campaign_model_name != null:
+        body["campaignModelName"] = request.campaign_model_name
+    if request.issue_job_name != null:
+        body["issueJobName"] = request.issue_job_name
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("serialKey", "issueJob", "invalidateIssueJob", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2SerialKeyInvalidateIssueJobResult.from_dict(response.body), null)
+
+
 func download_serial_codes(request: Gs2SerialKeyDownloadSerialCodesRequest) -> Gs2AsyncResult:
     var body = {}
     if request.namespace_name != null:
@@ -341,7 +363,7 @@ func verify_code(request: Gs2SerialKeyVerifyCodeRequest) -> Gs2AsyncResult:
         body["xGs2DryRun"] = "true"
     var response = await session.send("serialKey", "serialKey", "verifyCode", body)
     if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
+        return Gs2AsyncResult.new(null, Gs2SerialKeyErrorResolver.resolve("VerifyCode", response.error))
     return Gs2AsyncResult.new(Gs2SerialKeyVerifyCodeResult.from_dict(response.body), null)
 
 
@@ -367,7 +389,7 @@ func verify_code_by_user_id(request: Gs2SerialKeyVerifyCodeByUserIdRequest) -> G
         body["xGs2DryRun"] = "true"
     var response = await session.send("serialKey", "serialKey", "verifyCodeByUserId", body)
     if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
+        return Gs2AsyncResult.new(null, Gs2SerialKeyErrorResolver.resolve("VerifyCodeByUserId", response.error))
     return Gs2AsyncResult.new(Gs2SerialKeyVerifyCodeByUserIdResult.from_dict(response.body), null)
 
 
@@ -391,6 +413,38 @@ func revert_use_by_user_id(request: Gs2SerialKeyRevertUseByUserIdRequest) -> Gs2
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2SerialKeyRevertUseByUserIdResult.from_dict(response.body), null)
+
+
+func invalidate_serial_key(request: Gs2SerialKeyInvalidateSerialKeyRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.code != null:
+        body["code"] = request.code
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("serialKey", "serialKey", "invalidateSerialKey", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, Gs2SerialKeyErrorResolver.resolve("InvalidateSerialKey", response.error))
+    return Gs2AsyncResult.new(Gs2SerialKeyInvalidateSerialKeyResult.from_dict(response.body), null)
+
+
+func activate_serial_key(request: Gs2SerialKeyActivateSerialKeyRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.code != null:
+        body["code"] = request.code
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("serialKey", "serialKey", "activateSerialKey", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, Gs2SerialKeyErrorResolver.resolve("ActivateSerialKey", response.error))
+    return Gs2AsyncResult.new(Gs2SerialKeyActivateSerialKeyResult.from_dict(response.body), null)
 
 
 func revert_use_by_stamp_sheet(request: Gs2SerialKeyRevertUseByStampSheetRequest) -> Gs2AsyncResult:

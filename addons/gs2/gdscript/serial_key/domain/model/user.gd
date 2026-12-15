@@ -48,6 +48,9 @@ func download_serial_codes(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     self.url = null if result == null else result.url
     domain.url = self.url
@@ -69,6 +72,9 @@ func issue_once(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var ref = null if result == null else result.item
     var domain = Gs2SerialKeySerialKeyDomain.new(
         _gs2,
@@ -95,6 +101,9 @@ func verify_code(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var ref = null if result == null else result.item
     var domain = Gs2SerialKeySerialKeyDomain.new(
         _gs2,
@@ -121,11 +130,70 @@ func revert_use(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var ref = null if result == null else result.item
     var domain = Gs2SerialKeySerialKeyDomain.new(
         _gs2,
         namespace_name,
         request.user_id,
+        (null if ref == null else ref.code)
+    )
+    return Gs2AsyncResult.new(domain, null)
+
+
+func invalidate_serial_key(
+    request: Gs2SerialKeyInvalidateSerialKeyRequest
+) -> Gs2AsyncResult:
+    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
+    request = request.with_namespace_name(namespace_name)
+    var async_result = await Gs2SerialKeyInvalidateSerialKeyMethodCache.invoke(
+        _gs2.cache,
+        user_id,
+        null,
+        request,
+        func(): return await _client.invalidate_serial_key(request)
+    )
+    if async_result.error != null:
+        return async_result
+    var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
+    var ref = null if result == null else result.item
+    var domain = Gs2SerialKeySerialKeyDomain.new(
+        _gs2,
+        namespace_name,
+        user_id,
+        (null if ref == null else ref.code)
+    )
+    return Gs2AsyncResult.new(domain, null)
+
+
+func activate_serial_key(
+    request: Gs2SerialKeyActivateSerialKeyRequest
+) -> Gs2AsyncResult:
+    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
+    request = request.with_namespace_name(namespace_name)
+    var async_result = await Gs2SerialKeyActivateSerialKeyMethodCache.invoke(
+        _gs2.cache,
+        user_id,
+        null,
+        request,
+        func(): return await _client.activate_serial_key(request)
+    )
+    if async_result.error != null:
+        return async_result
+    var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
+    var ref = null if result == null else result.item
+    var domain = Gs2SerialKeySerialKeyDomain.new(
+        _gs2,
+        namespace_name,
+        user_id,
         (null if ref == null else ref.code)
     )
     return Gs2AsyncResult.new(domain, null)

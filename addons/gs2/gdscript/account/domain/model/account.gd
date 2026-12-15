@@ -55,6 +55,9 @@ func update_time_offset(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -75,6 +78,9 @@ func update_banned(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -95,6 +101,9 @@ func add_ban(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -115,6 +124,9 @@ func remove_ban(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -135,6 +147,9 @@ func get_(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     return Gs2AsyncResult.new(null if result == null else result.item, null)
 
 
@@ -154,6 +169,9 @@ func delete(
     if async_result.error != null and not (async_result.error is Gs2NotFoundException):
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -174,6 +192,9 @@ func authentication(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     domain.ban_statuses = null if result == null else result.ban_statuses
     domain.body = null if result == null else result.body
@@ -197,6 +218,9 @@ func request_deletion(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -217,6 +241,9 @@ func cancel_deletion(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -237,6 +264,9 @@ func cancel_deletion_by_user_id(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -257,6 +287,9 @@ func execute_deletion(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     return Gs2AsyncResult.new(domain, null)
 
@@ -277,6 +310,9 @@ func issue_take_over_code(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var ref = null if result == null else result.item
     var domain = Gs2AccountTakeOverDomain.new(
         _gs2,
@@ -304,6 +340,9 @@ func create_take_over_open_id_connect_and(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var ref = null if result == null else result.item
     var domain = Gs2AccountTakeOverDomain.new(
         _gs2,
@@ -329,6 +368,9 @@ func delete_take_over_by_user_identifier(
     if async_result.error != null and not (async_result.error is Gs2NotFoundException):
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var ref = null if result == null else result.item
     var domain = Gs2AccountTakeOverDomain.new(
         _gs2,
@@ -355,6 +397,9 @@ func delete_take_over(
     if async_result.error != null and not (async_result.error is Gs2NotFoundException):
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var ref = null if result == null else result.item
     var domain = Gs2AccountTakeOverDomain.new(
         _gs2,
@@ -380,6 +425,9 @@ func get_authorization_url(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     self.authorization_url = null if result == null else result.authorization_url
     domain.authorization_url = self.authorization_url
@@ -402,6 +450,9 @@ func delete_data_owner(
     if async_result.error != null and not (async_result.error is Gs2NotFoundException):
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var ref = null if result == null else result.item
     var domain = Gs2AccountDataOwnerDomain.new(
         _gs2,
@@ -427,6 +478,9 @@ func delete_platform_id(
     if async_result.error != null and not (async_result.error is Gs2NotFoundException):
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var ref = null if result == null else result.item
     var domain = Gs2AccountPlatformIdDomain.new(
         _gs2,

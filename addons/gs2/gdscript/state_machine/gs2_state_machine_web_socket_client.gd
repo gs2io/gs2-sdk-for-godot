@@ -35,6 +35,8 @@ func create_namespace(request: Gs2StateMachineCreateNamespaceRequest) -> Gs2Asyn
         body["errorScript"] = request.error_script.to_dict()
     if request.lowest_state_machine_version != null:
         body["lowestStateMachineVersion"] = request.lowest_state_machine_version
+    if request.allow_delete_status != null:
+        body["allowDeleteStatus"] = request.allow_delete_status
     if request.log_setting != null:
         body["logSetting"] = request.log_setting.to_dict()
     if request.context_stack != null:
@@ -95,6 +97,8 @@ func update_namespace(request: Gs2StateMachineUpdateNamespaceRequest) -> Gs2Asyn
         body["errorScript"] = request.error_script.to_dict()
     if request.lowest_state_machine_version != null:
         body["lowestStateMachineVersion"] = request.lowest_state_machine_version
+    if request.allow_delete_status != null:
+        body["allowDeleteStatus"] = request.allow_delete_status
     if request.log_setting != null:
         body["logSetting"] = request.log_setting.to_dict()
     if request.context_stack != null:

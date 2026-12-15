@@ -68,6 +68,9 @@ func get_(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     return Gs2AsyncResult.new(null if result == null else result.item, null)
 
 
@@ -88,6 +91,9 @@ func verify(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     var domain = self
     domain.in_schedule = null if result == null else result.in_schedule
     domain.schedule_start_at = null if result == null else result.schedule_start_at

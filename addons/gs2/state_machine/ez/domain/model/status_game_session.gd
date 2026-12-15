@@ -73,6 +73,21 @@ func report(
         _game_session,
         _connection
     ), null)
+func delete(
+) -> Gs2AsyncResult:
+    var async_result = await _connection.run(
+        _game_session,
+        func(): return await _domain.delete(
+            Gs2StateMachineDeleteStatusRequest.new()
+        )
+    )
+    if async_result.error != null:
+        return async_result
+    return Gs2AsyncResult.new(Gs2StateMachineEzStatusGameSessionDomain.new(
+        async_result.result,
+        _game_session,
+        _connection
+    ), null)
 func exit(
 ) -> Gs2AsyncResult:
     var async_result = await _connection.run(

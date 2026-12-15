@@ -52,7 +52,34 @@ func get_(
     if async_result.error != null:
         return async_result
     var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
     return Gs2AsyncResult.new(null if result == null else result.item, null)
+
+
+func invalidate_issue_job(
+    request: Gs2SerialKeyInvalidateIssueJobRequest
+) -> Gs2AsyncResult:
+    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
+    request = request.with_namespace_name(namespace_name)
+    request = request.with_campaign_model_name(campaign_model_name)
+    request = request.with_issue_job_name(issue_job_name)
+    var async_result = await Gs2SerialKeyInvalidateIssueJobMethodCache.invoke(
+        _gs2.cache,
+        null,
+        null,
+        request,
+        func(): return await _client.invalidate_issue_job(request)
+    )
+    if async_result.error != null:
+        return async_result
+    var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
+    var domain = self
+    return Gs2AsyncResult.new(domain, null)
 
 
 func model() -> Gs2AsyncResult:

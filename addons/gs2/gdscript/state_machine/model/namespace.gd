@@ -25,6 +25,7 @@ var start_script = null
 var pass_script = null
 var error_script = null
 var lowest_state_machine_version = null
+var allow_delete_status = null
 var log_setting = null
 var created_at = null
 var updated_at = null
@@ -78,6 +79,11 @@ func with_error_script(v) -> Gs2StateMachineNamespace:
 
 func with_lowest_state_machine_version(v) -> Gs2StateMachineNamespace:
     lowest_state_machine_version = v
+    return self
+
+
+func with_allow_delete_status(v) -> Gs2StateMachineNamespace:
+    allow_delete_status = v
     return self
 
 
@@ -148,6 +154,7 @@ static func from_dict(data) -> Gs2StateMachineNamespace:
     ret.pass_script = null if data.get("passScript") == null else Gs2StateMachineScriptSetting.from_dict(data.get("passScript"))
     ret.error_script = null if data.get("errorScript") == null else Gs2StateMachineScriptSetting.from_dict(data.get("errorScript"))
     ret.lowest_state_machine_version = null if data.get("lowestStateMachineVersion") == null else int(data.get("lowestStateMachineVersion"))
+    ret.allow_delete_status = null if data.get("allowDeleteStatus") == null else bool(data.get("allowDeleteStatus"))
     ret.log_setting = null if data.get("logSetting") == null else Gs2StateMachineLogSetting.from_dict(data.get("logSetting"))
     ret.created_at = null if data.get("createdAt") == null else int(data.get("createdAt"))
     ret.updated_at = null if data.get("updatedAt") == null else int(data.get("updatedAt"))
@@ -167,6 +174,7 @@ func to_dict() -> Dictionary:
     ret["passScript"] = null if pass_script == null else pass_script.to_dict()
     ret["errorScript"] = null if error_script == null else error_script.to_dict()
     ret["lowestStateMachineVersion"] = lowest_state_machine_version
+    ret["allowDeleteStatus"] = allow_delete_status
     ret["logSetting"] = null if log_setting == null else log_setting.to_dict()
     ret["createdAt"] = created_at
     ret["updatedAt"] = updated_at
