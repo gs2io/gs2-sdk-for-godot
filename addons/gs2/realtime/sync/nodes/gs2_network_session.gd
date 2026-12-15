@@ -10,7 +10,7 @@
 #     session.room_ready.connect(func() -> void: world.instantiate(prefab_id, position, rotation))
 #     session.disconnected.connect(func(reason: String) -> void: show_title(reason))
 #     # Each (re)connection:
-#     session.connect_room(access_token, ip_address, port, encryption_key)
+#     session.connect_room(access_token, ip_address, port, encryption_key, PackedByteArray(), host_name)
 #
 # The world is the exported world (a node reference), or else the parent or the first child
 # that is a Gs2NetworkWorld. Order of work: the session's messages arrive at the start of the
@@ -178,10 +178,11 @@ func udp_active() -> bool:
 
 
 ## Connects to the room that GS2-Realtime room creation reported; follow state or the signals.
+## With the room's host_name it connects with wss://, otherwise with ws:// to ip_address.
 ## False with last_error when not DISCONNECTED, the node is not in the tree or is disabled,
 ## there is no world, or the settings are invalid (nothing changes then, so it may be called
 ## again).
-func connect_room(access_token: String, ip_address: String, port: int, encryption_key: String, profile: PackedByteArray = PackedByteArray()) -> bool:
+func connect_room(access_token: String, ip_address: String, port: int, encryption_key: String, profile: PackedByteArray = PackedByteArray(), host_name: String = "") -> bool:
     last_error = ""
     if _state != State.DISCONNECTED:
         _misuse("Disconnect before connecting again")
@@ -196,7 +197,7 @@ func connect_room(access_token: String, ip_address: String, port: int, encryptio
     if access_token == "" or ip_address == "" or port <= 0 or port > 65535 or encryption_key == "":
         _misuse("Invalid connection settings: an access token, an IP address, a port (1..65535) and an encryption key are required")
         return false
-    var opening := _Connection.new(self, Gs2RealtimeSession.new(access_token, ip_address, port, encryption_key, profile))
+    var opening := _Connection.new(self, Gs2RealtimeSession.new(access_token, ip_address, port, encryption_key, profile, host_name))
     opening.session.error_received.connect(_on_session_error.bind(opening))
     opening.session.general_error.connect(_on_general_error.bind(opening))
     opening.session.closed.connect(_on_closed.bind(opening))

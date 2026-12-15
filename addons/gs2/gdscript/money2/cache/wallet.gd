@@ -116,7 +116,7 @@ static func put_cache(
         find = false
     var value_revision = value.revision if value != null and value.revision != null else 0
     var item_revision = item.revision if item != null and item.revision != null else 0
-    if find and value_revision > item_revision and item_revision > 1:
+    if find and value_revision > item_revision and item_revision > 0 and (item_revision > 1 or (value.created_at != null and value.created_at == item.created_at)):
         return
     var ttl = 0
     if item != null and item.shared_free_currency and (slot if slot != null else 0) == 0 and item.revision != 0:

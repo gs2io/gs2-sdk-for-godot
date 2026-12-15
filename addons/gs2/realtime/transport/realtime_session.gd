@@ -56,11 +56,16 @@ var port: int:
 var encryption_key: String:
     get:
         return _encryption_key
+## The room's host name (Gs2RealtimeEzRoom.host_name, where GS2 provides wss://); empty for ws://.
+var host_name: String:
+    get:
+        return _host_name
 
 var _access_token = null
 var _ip_address = ""
 var _port = 0
 var _encryption_key = ""
+var _host_name = ""
 var _messenger = null
 var _socket = null
 var _pumping = false
@@ -77,14 +82,25 @@ func _init(
     ip_address: String,
     port: int,
     encryption_key: String,
-    initial_profile: PackedByteArray = PackedByteArray()
+    initial_profile: PackedByteArray = PackedByteArray(),
+    host_name: String = ""
 ):
     _access_token = access_token
     _ip_address = ip_address
     _port = port
     _encryption_key = encryption_key
+    _host_name = host_name
     _messenger = Gs2RealtimeMessenger.new(encryption_key)
     profile = initial_profile
+
+
+## The room's WebSocket URL: wss:// to host_name when there is one (the certificate is checked
+## against the system's trusted roots), ws:// to ip_address otherwise. A Web export served over
+## https:// needs wss://.
+static func url(ip_address: String, host_name: String, port: int) -> String:
+    if host_name != "":
+        return "wss://%s:%d/" % [host_name, port]
+    return "ws://%s:%d/" % [ip_address, port]
 
 
 func connect_session() -> Gs2AsyncResult:
@@ -97,7 +113,7 @@ func connect_session() -> Gs2AsyncResult:
     connection_error = null
     state = State.OPENING
     _socket = WebSocketPeer.new()
-    var connect_error = _socket.connect_to_url("ws://%s:%d/" % [_ip_address, _port])
+    var connect_error = _socket.connect_to_url(url(_ip_address, _host_name, _port))
     if connect_error != OK:
         _socket = null
         return Gs2AsyncResult.new(null, _fail(_transport_error("realtime.connect.failed")))
