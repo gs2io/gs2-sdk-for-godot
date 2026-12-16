@@ -1030,6 +1030,26 @@ func describe_user_data_by_user_id(request: Gs2DistributorDescribeUserDataByUser
     return Gs2AsyncResult.new(Gs2DistributorDescribeUserDataByUserIdResult.from_dict(response.body), null)
 
 
+func describe_master_data(request: Gs2DistributorDescribeMasterDataRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "distributor").replace("{region}", session.region) + "/masterdata/describe"
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.targets != null:
+        body["targets"] = request.targets.map(func(v): return null if v == null else v.to_dict())
+    if request.page_token != null:
+        body["pageToken"] = request.page_token
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2DistributorDescribeMasterDataResult.from_dict(response.body), null)
+
+
 func run_transaction(request: Gs2DistributorRunTransactionRequest) -> Gs2AsyncResult:
     var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "distributor").replace("{region}", session.region) + "/system/{ownerId}/{namespaceName}/user/{userId}/transaction/run"
     url = url.replace("{ownerId}", "null" if (request.owner_id == null or str(request.owner_id) == "") else str(request.owner_id))

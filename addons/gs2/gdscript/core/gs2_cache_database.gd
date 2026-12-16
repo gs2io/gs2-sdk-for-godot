@@ -15,7 +15,7 @@ class_name Gs2CacheDatabase
 extends RefCounted
 
 
-const DEFAULT_CACHE_MINUTES = 15
+const DEFAULT_CACHE_MINUTES = 60
 
 # {type_name: {parent_key: {key: [obj, ttl]}}}
 var _cache: Dictionary = {}

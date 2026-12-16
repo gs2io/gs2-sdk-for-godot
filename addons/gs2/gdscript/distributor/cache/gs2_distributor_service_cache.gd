@@ -448,6 +448,15 @@ static func put_cache(
             Gs2DistributorDescribeUserDataByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "describeMasterData":
+        Gs2DistributorDescribeMasterDataMethodCache.put_cache(
+            Gs2DistributorDescribeMasterDataResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2DistributorDescribeMasterDataRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "runTransaction":
         Gs2DistributorRunTransactionMethodCache.put_cache(
             Gs2DistributorRunTransactionResult.from_dict(_parse(result_payload)),
