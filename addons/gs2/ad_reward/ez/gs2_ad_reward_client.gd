@@ -29,6 +29,7 @@ func get_point(game_session, namespace_name) -> Gs2AsyncResult:
         var request = Gs2AdRewardGetPointRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_point(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:

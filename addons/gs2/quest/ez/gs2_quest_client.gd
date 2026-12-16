@@ -29,6 +29,7 @@ func delete_progress(game_session, namespace_name) -> Gs2AsyncResult:
         var request = Gs2QuestDeleteProgressRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.delete_progress(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -41,6 +42,7 @@ func end(game_session, namespace_name, is_complete, rewards = null, config = nul
         var request = Gs2QuestEndRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.rewards = null if rewards == null else rewards.map(func(v): return null if v == null else v.to_model())
         request.is_complete = is_complete
         request.config = null if config == null else config.map(func(v): return null if v == null else v.to_model())
@@ -56,6 +58,7 @@ func get_progress(game_session, namespace_name) -> Gs2AsyncResult:
         var request = Gs2QuestGetProgressRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_progress(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -70,6 +73,7 @@ func start(game_session, namespace_name, quest_group_name, quest_name, force = n
         request.quest_group_name = quest_group_name
         request.quest_name = quest_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.force = force
         request.config = null if config == null else config.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.start(request)
@@ -84,6 +88,7 @@ func describe_completed_quest_lists(game_session, namespace_name, page_token = n
         var request = Gs2QuestDescribeCompletedQuestListsRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_completed_quest_lists(request)
@@ -99,6 +104,7 @@ func get_completed_quest_list(game_session, namespace_name, quest_group_name) ->
         request.namespace_name = namespace_name
         request.quest_group_name = quest_group_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_completed_quest_list(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:

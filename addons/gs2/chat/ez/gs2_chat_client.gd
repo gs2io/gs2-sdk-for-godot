@@ -30,6 +30,7 @@ func create_room(game_session, namespace_name, name = null, metadata = null, pas
         request.namespace_name = namespace_name
         request.name = name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.metadata = metadata
         request.password = password
         request.white_list_user_ids = null if white_list_user_ids == null else white_list_user_ids.map(func(v): return v)
@@ -46,6 +47,7 @@ func delete_room(game_session, namespace_name, room_name = null) -> Gs2AsyncResu
         request.namespace_name = namespace_name
         request.room_name = room_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.delete_room(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -72,6 +74,7 @@ func get_message(game_session, namespace_name, room_name, message_name = null, p
         request.room_name = room_name
         request.message_name = message_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.password = password
         return await _rest_client.get_message(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -86,6 +89,7 @@ func list_latest_messages(game_session, namespace_name, room_name = null, limit 
         request.namespace_name = namespace_name
         request.room_name = room_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.limit = limit
         request.password = password
         request.category = category
@@ -103,6 +107,7 @@ func list_messages(game_session, namespace_name, room_name = null, start_at = nu
         request.namespace_name = namespace_name
         request.room_name = room_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.start_at = start_at
         request.limit = limit
         request.password = password
@@ -120,6 +125,7 @@ func post(game_session, namespace_name, room_name, metadata, category = null, pa
         request.namespace_name = namespace_name
         request.room_name = room_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.category = category
         request.metadata = metadata
         request.password = password
@@ -135,6 +141,7 @@ func list_subscribe_rooms(game_session, namespace_name, page_token = null, limit
         var request = Gs2ChatDescribeSubscribesRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         request.room_name_prefix = room_name_prefix
@@ -151,6 +158,7 @@ func subscribe(game_session, namespace_name, room_name, notification_types = nul
         request.namespace_name = namespace_name
         request.room_name = room_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.notification_types = null if notification_types == null else notification_types.map(func(v): return null if v == null else v.to_model())
         request.password = password
         request.ttl = null if ttl == null else ttl.to_model()
@@ -167,6 +175,7 @@ func unsubscribe(game_session, namespace_name, room_name) -> Gs2AsyncResult:
         request.namespace_name = namespace_name
         request.room_name = room_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.unsubscribe(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -180,6 +189,7 @@ func update_subscribe_setting(game_session, namespace_name, room_name, notificat
         request.namespace_name = namespace_name
         request.room_name = room_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.notification_types = null if notification_types == null else notification_types.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.update_notification_type(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -193,6 +203,7 @@ func list_post_bans(game_session, namespace_name, page_token = null, limit = nul
         var request = Gs2ChatDescribePostBansRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_post_bans(request)

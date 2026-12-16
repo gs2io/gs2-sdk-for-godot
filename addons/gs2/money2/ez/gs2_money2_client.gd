@@ -29,6 +29,7 @@ func get_(game_session, namespace_name, slot) -> Gs2AsyncResult:
         var request = Gs2Money2GetWalletRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.slot = slot
         return await _rest_client.get_wallet(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -42,6 +43,7 @@ func list(game_session, namespace_name) -> Gs2AsyncResult:
         var request = Gs2Money2DescribeWalletsRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.describe_wallets(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -54,6 +56,7 @@ func withdraw(game_session, namespace_name, slot, withdraw_count, paid_only = nu
         var request = Gs2Money2WithdrawRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.slot = slot
         request.withdraw_count = withdraw_count
         request.paid_only = paid_only
@@ -69,6 +72,7 @@ func allocate_subscription_status(game_session, namespace_name, receipt) -> Gs2A
         var request = Gs2Money2AllocateSubscriptionStatusRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.receipt = receipt
         return await _rest_client.allocate_subscription_status(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -82,6 +86,7 @@ func get_subscription_status(game_session, namespace_name, content_name) -> Gs2A
         var request = Gs2Money2GetSubscriptionStatusRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.content_name = content_name
         return await _rest_client.get_subscription_status(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -95,6 +100,7 @@ func list_subscription_statuses(game_session, namespace_name) -> Gs2AsyncResult:
         var request = Gs2Money2DescribeSubscriptionStatusesRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.describe_subscription_statuses(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -107,6 +113,7 @@ func take_over_subscription_status(game_session, namespace_name, receipt) -> Gs2
         var request = Gs2Money2TakeoverSubscriptionStatusRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.receipt = receipt
         return await _rest_client.takeover_subscription_status(request)
     var async_result = await _connection.run(game_session, request_action)

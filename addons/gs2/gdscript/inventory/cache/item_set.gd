@@ -246,18 +246,22 @@ static func get_cache_list(
     time_offset
 ) -> Array:
     assert(user_id != null)
-    return cache.get_cache(
+    var parent_key = cache_parent_key(
+        namespace_name,
+        user_id,
+        inventory_name,
+        time_offset
+    )
+    var cached = cache.get_cache(
         "Gs2InventoryItemSet[]",
-        cache_parent_key(
-            namespace_name,
-            user_id,
-            inventory_name,
-            time_offset
-        ),
+        parent_key,
         cache_key_list(
             item_name
         )
     )
+    if cached[1] or not cache.is_known_absent_by_prefix("Gs2InventoryItemSet", parent_key, Gs2CacheDatabase.stringify(item_name) + ":", user_id, time_offset):
+        return cached
+    return [[], true]
 
 
 static func put_cache_list(
@@ -316,6 +320,20 @@ static func delete_cache_list(
         ),
         cache_key_list(
             item_name
+        )
+    )
+    # 一覧から「持っていない」と分かっていても、次は問い合わせる（get_cache_list）
+    cache.delete(
+        "Gs2InventoryItemSet",
+        cache_parent_key(
+            namespace_name,
+            user_id,
+            inventory_name,
+            time_offset
+        ),
+        cache_key(
+            item_name,
+            null
         )
     )
 

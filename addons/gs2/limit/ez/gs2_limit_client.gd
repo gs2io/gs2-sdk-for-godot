@@ -31,6 +31,7 @@ func count_up(game_session, namespace_name, limit_name, counter_name, count_up_v
         request.limit_name = limit_name
         request.counter_name = counter_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.count_up_value = count_up_value
         request.max_value = max_value
         return await _rest_client.count_up(request)
@@ -47,6 +48,7 @@ func get_counter(game_session, namespace_name, limit_name, counter_name) -> Gs2A
         request.limit_name = limit_name
         request.counter_name = counter_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_counter(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -60,6 +62,7 @@ func list_counters(game_session, namespace_name, limit_name = null, page_token =
         request.namespace_name = namespace_name
         request.limit_name = limit_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_counters(request)

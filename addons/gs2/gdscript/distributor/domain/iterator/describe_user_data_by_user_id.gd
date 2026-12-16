@@ -76,4 +76,5 @@ func load() -> Gs2AsyncResult:
     for triple in _list_cached.values():
         _gs2.set_list_cached(triple[0], null, triple[1], triple[2])
     _list_cached = {}
+    _gs2.cache.set_user_data_loaded(user_id, null)
     return Gs2AsyncResult.new(result, null)

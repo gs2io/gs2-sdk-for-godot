@@ -53,6 +53,7 @@ func apply_rank_cap(game_session, namespace_name, grade_name, property_id) -> Gs
         request.namespace_name = namespace_name
         request.grade_name = grade_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.property_id = property_id
         return await _rest_client.apply_rank_cap(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -67,6 +68,7 @@ func get_status(game_session, namespace_name, grade_name, property_id) -> Gs2Asy
         request.namespace_name = namespace_name
         request.grade_name = grade_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.property_id = property_id
         return await _rest_client.get_status(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -81,6 +83,7 @@ func list_statuses(game_session, namespace_name, grade_name = null, page_token =
         request.namespace_name = namespace_name
         request.grade_name = grade_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_statuses(request)

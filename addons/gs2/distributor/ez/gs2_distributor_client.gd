@@ -63,6 +63,7 @@ func freeze_master_data(game_session, namespace_name) -> Gs2AsyncResult:
         var request = Gs2DistributorFreezeMasterDataRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.freeze_master_data(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -75,6 +76,7 @@ func freeze_master_data_by_signed_timestamp(game_session, namespace_name, body, 
         var request = Gs2DistributorFreezeMasterDataBySignedTimestampRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.body = body
         request.signature = signature
         request.key_id = key_id
@@ -195,6 +197,7 @@ func set_default_config(game_session, config) -> Gs2AsyncResult:
     var request_action = func():
         var request = Gs2DistributorSetTransactionDefaultConfigRequest.new()
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.config = null if config == null else config.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.set_transaction_default_config(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -207,6 +210,7 @@ func describe_user_data(game_session, page_token = null, limit = null) -> Gs2Asy
     var request_action = func():
         var request = Gs2DistributorDescribeUserDataRequest.new()
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_user_data(request)
@@ -221,6 +225,7 @@ func get_stamp_sheet_result(game_session, namespace_name, transaction_id) -> Gs2
         var request = Gs2DistributorGetStampSheetResultRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.transaction_id = transaction_id
         return await _rest_client.get_stamp_sheet_result(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -234,6 +239,7 @@ func get_transaction_result(game_session, namespace_name, transaction_id) -> Gs2
         var request = Gs2DistributorGetTransactionResultRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.transaction_id = transaction_id
         return await _rest_client.get_transaction_result(request)
     var async_result = await _connection.run(game_session, request_action)

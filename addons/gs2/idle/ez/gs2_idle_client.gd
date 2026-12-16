@@ -53,6 +53,7 @@ func get_status(game_session, namespace_name, category_name) -> Gs2AsyncResult:
         request.namespace_name = namespace_name
         request.category_name = category_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_status(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -65,6 +66,7 @@ func list_statuses(game_session, namespace_name, page_token = null, limit = null
         var request = Gs2IdleDescribeStatusesRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_statuses(request)
@@ -80,6 +82,7 @@ func prediction(game_session, namespace_name, category_name) -> Gs2AsyncResult:
         request.namespace_name = namespace_name
         request.category_name = category_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.prediction(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -93,6 +96,7 @@ func receive(game_session, namespace_name, category_name) -> Gs2AsyncResult:
         request.namespace_name = namespace_name
         request.category_name = category_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.receive(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:

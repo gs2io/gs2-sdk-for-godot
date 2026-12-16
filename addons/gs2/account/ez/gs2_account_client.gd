@@ -94,6 +94,7 @@ func request_deletion(game_session, namespace_name) -> Gs2AsyncResult:
         var request = Gs2AccountRequestDeletionRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.request_deletion(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -106,6 +107,7 @@ func add_take_over_setting(game_session, namespace_name, type, user_identifier, 
         var request = Gs2AccountCreateTakeOverRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.type = type
         request.user_identifier = user_identifier
         request.password = password
@@ -121,6 +123,7 @@ func add_take_over_setting_open_id_connect(game_session, namespace_name, type, i
         var request = Gs2AccountCreateTakeOverOpenIdConnectRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.type = type
         request.id_token = id_token
         return await _rest_client.create_take_over_open_id_connect(request)
@@ -135,6 +138,7 @@ func delete_take_over_setting(game_session, namespace_name, type) -> Gs2AsyncRes
         var request = Gs2AccountDeleteTakeOverRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.type = type
         return await _rest_client.delete_take_over(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -175,6 +179,7 @@ func get_(game_session, namespace_name, type) -> Gs2AsyncResult:
         var request = Gs2AccountGetTakeOverRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.type = type
         return await _rest_client.get_take_over(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -200,6 +205,7 @@ func issue_take_over_code(game_session, namespace_name, type) -> Gs2AsyncResult:
         var request = Gs2AccountIssueTakeOverCodeRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.type = type
         return await _rest_client.issue_take_over_code(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -213,6 +219,7 @@ func list_take_over_settings(game_session, namespace_name, page_token = null, li
         var request = Gs2AccountDescribeTakeOversRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_take_overs(request)
@@ -227,6 +234,7 @@ func update_take_over_setting(game_session, namespace_name, type, old_password, 
         var request = Gs2AccountUpdateTakeOverRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.type = type
         request.old_password = old_password
         request.password = password
@@ -242,6 +250,7 @@ func add_platform_id_setting(game_session, namespace_name, type, user_identifier
         var request = Gs2AccountCreatePlatformIdRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.type = type
         request.user_identifier = user_identifier
         return await _rest_client.create_platform_id(request)
@@ -256,6 +265,7 @@ func delete_platform_id_setting(game_session, namespace_name, type) -> Gs2AsyncR
         var request = Gs2AccountDeletePlatformIdRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.type = type
         return await _rest_client.delete_platform_id(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -269,6 +279,7 @@ func find_platform_user(game_session, namespace_name, type, user_identifier) -> 
         var request = Gs2AccountFindPlatformIdRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.type = type
         request.user_identifier = user_identifier
         return await _rest_client.find_platform_id(request)
@@ -283,6 +294,7 @@ func get_platform_id(game_session, namespace_name, type) -> Gs2AsyncResult:
         var request = Gs2AccountGetPlatformIdRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.type = type
         return await _rest_client.get_platform_id(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -296,6 +308,7 @@ func list_platform_id_settings(game_session, namespace_name, page_token = null, 
         var request = Gs2AccountDescribePlatformIdsRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_platform_ids(request)

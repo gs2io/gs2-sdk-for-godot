@@ -29,6 +29,7 @@ func run(game_session, namespace_name) -> Gs2AsyncResult:
         var request = Gs2JobQueueRunRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.run(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -41,6 +42,7 @@ func get_result(game_session, namespace_name, job_name = null, try_number = null
         var request = Gs2JobQueueGetJobResultRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.job_name = job_name
         request.try_number = try_number
         return await _rest_client.get_job_result(request)

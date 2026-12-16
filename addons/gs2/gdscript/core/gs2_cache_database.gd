@@ -29,6 +29,12 @@ var _list_cache_update_callback: Dictionary = {}
 var _list_cache_update_required: Dictionary = {}
 # {type_name: {parent_key: context}}
 var _list_cache_contexts: Dictionary = {}
+# {type_name: {parent_key: ttl}}
+var _list_cached_until: Dictionary = {}
+# {type_name: {parent_key: {key: true}}}
+var _deleted_from_list_cache: Dictionary = {}
+# 一括取得を最後まで読んだ記録。{"user_id:time_offset": {"until": ttl, "cleared": {type_name: {parent_key: true}}}}
+var _user_data_loaded: Dictionary = {}
 
 static var _next_callback_id: int = 1
 
@@ -81,6 +87,9 @@ func clear() -> void:
     _list_cached.clear()
     _list_cache_contexts.clear()
     _list_cache_update_required.clear()
+    _list_cached_until.clear()
+    _deleted_from_list_cache.clear()
+    _user_data_loaded.clear()
     for type_name in _cache_update_callback.keys():
         for parent_key in _cache_update_callback[type_name].keys():
             for key in _cache_update_callback[type_name][parent_key].keys():
@@ -93,12 +102,79 @@ func clear_and_all_unsubscribe() -> void:
     _list_cached.clear()
     _list_cache_contexts.clear()
     _list_cache_update_required.clear()
+    _list_cached_until.clear()
+    _deleted_from_list_cache.clear()
+    _user_data_loaded.clear()
     _cache_update_callback.clear()
     _list_cache_update_callback.clear()
 
 
+# 一括取得を最後まで読んだあとに呼ぶ。届かなかった種類を「持っていない」と分かるようにする
+func set_user_data_loaded(user_id, time_offset) -> void:
+    _user_data_loaded[_user_data_key(user_id, time_offset)] = {"until": default_ttl(), "cleared": {}}
+
+
+static func _user_data_key(user_id, time_offset) -> String:
+    return stringify(user_id) + ":" + ("0" if time_offset == null else str(time_offset))
+
+
+# 一括取得で 1 件も届かなかった一覧に、取得済みの印を付ける
+func mark_list_cached_if_user_data_loaded(type_name: String, parent_key: String, user_id, time_offset) -> void:
+    if user_id == null or is_list_cached(type_name, parent_key):
+        return
+    var loaded = _user_data_loaded.get(_user_data_key(user_id, time_offset))
+    if loaded == null or loaded["until"] < now_ms() or loaded["cleared"].get(type_name, {}).has(parent_key):
+        return
+    _list_cached.get_or_add(type_name, {})[parent_key] = true
+    _list_cached_until.get_or_add(type_name, {})[parent_key] = loaded["until"]
+
+
+func _is_list_complete(type_name: String, parent_key: String, user_id, time_offset) -> bool:
+    mark_list_cached_if_user_data_loaded(type_name, parent_key, user_id, time_offset)
+    return is_list_cached(type_name, parent_key) \
+        and _list_cached_until.get(type_name, {}).get(parent_key, 0) >= now_ms() \
+        and not _is_list_cache_update_required(type_name, parent_key)
+
+
+func _is_known_absent(type_name: String, parent_key: String, key: String, user_id, time_offset) -> bool:
+    return _is_list_complete(type_name, parent_key, user_id, time_offset) \
+        and not _deleted_from_list_cache.get(type_name, {}).get(parent_key, {}).has(key) \
+        and not _cache.get(type_name, {}).get(parent_key, {}).has(key)
+
+
+# key_prefix で始まるキーが 1 件も無いと分かっているか
+func is_known_absent_by_prefix(type_name: String, parent_key: String, key_prefix: String, user_id, time_offset) -> bool:
+    if not _is_list_complete(type_name, parent_key, user_id, time_offset):
+        return false
+    for keys in [_deleted_from_list_cache, _cache]:
+        for key in keys.get(type_name, {}).get(parent_key, {}):
+            if key.begins_with(key_prefix):
+                return false
+    return true
+
+
+# 無いと分かっていれば、NotFound を覚えているときと同じ [null, true] を返す。
+# user_id は、一括取得に入らない一覧のときは null にする
+func get_or_known_absent(type_name: String, parent_key: String, key: String, user_id, time_offset, is_key_complete: bool = true) -> Array:
+    var cached = get_cache(type_name, parent_key, key)
+    if cached[1] or not is_key_complete or not _is_known_absent(type_name, parent_key, key, user_id, time_offset):
+        return cached
+    return [null, true]
+
+
+# 無いと分かっているときだけ入れる。期限は一覧に合わせる
+func put_if_known_absent(type_name: String, parent_key: String, key: String, obj, user_id, time_offset) -> bool:
+    if not _is_known_absent(type_name, parent_key, key, user_id, time_offset):
+        return false
+    put(type_name, parent_key, key, obj, _list_cached_until[type_name][parent_key])
+    return true
+
+
 func set_list_cached(type_name: String, parent_key: String, list_cache_context = null) -> void:
     _list_cached.get_or_add(type_name, {})[parent_key] = true
+    _list_cached_until.get_or_add(type_name, {})[parent_key] = default_ttl()
+    if _deleted_from_list_cache.has(type_name):
+        _deleted_from_list_cache[type_name].erase(parent_key)
     if _list_cache_update_required.has(type_name):
         _list_cache_update_required[type_name].erase(parent_key)
     if list_cache_context != null:
@@ -116,6 +192,12 @@ func clear_list_cache(type_name: String, parent_key: String) -> void:
         _list_cache_update_required[type_name].erase(parent_key)
     if _list_cache_contexts.has(type_name):
         _list_cache_contexts[type_name].erase(parent_key)
+    if _list_cached_until.has(type_name):
+        _list_cached_until[type_name].erase(parent_key)
+    if _deleted_from_list_cache.has(type_name):
+        _deleted_from_list_cache[type_name].erase(parent_key)
+    for loaded in _user_data_loaded.values():
+        loaded["cleared"].get_or_add(type_name, {})[parent_key] = true
     for pair in _list_cache_update_callback.get_or_add(type_name, {}).get_or_add(parent_key, {}).values():
         _call_re_fetch(pair)
 
@@ -154,6 +236,8 @@ func put(type_name: String, parent_key: String, key: String, obj, ttl: int = 0) 
 func delete(type_name: String, parent_key: String, key: String) -> void:
     if _cache.has(type_name) and _cache[type_name].has(parent_key):
         _cache[type_name][parent_key].erase(key)
+    if is_list_cached(type_name, parent_key) or not _user_data_loaded.is_empty():
+        _deleted_from_list_cache.get_or_add(type_name, {}).get_or_add(parent_key, {})[key] = true
     for pair in _list_cache_update_callback.get_or_add(type_name, {}).get_or_add(parent_key, {}).values():
         _call_subscribe(pair, list_cache(type_name, parent_key))
     for pair in _cache_update_callback.get_or_add(type_name, {}).get_or_add(parent_key, {}).get_or_add(key, {}).values():
@@ -223,6 +307,9 @@ func try_get_list_force(type_name: String, parent_key: String) -> Array:
         if pair[1] < now:
             clear_list_cache(type_name, parent_key)
             return [null, false]
+    if values.is_empty() and is_list_cached(type_name, parent_key) and _list_cached_until.get(type_name, {}).get(parent_key, now) < now:
+        clear_list_cache(type_name, parent_key)
+        return [null, false]
     var list = []
     for pair in values:
         if pair[1] >= now and pair[0] != null:

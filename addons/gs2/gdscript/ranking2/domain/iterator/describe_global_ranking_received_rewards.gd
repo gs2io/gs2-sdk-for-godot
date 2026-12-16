@@ -52,6 +52,17 @@ func load() -> Gs2AsyncResult:
     var result = []
     _page_token = null
     _last = false
+    _gs2.cache.mark_list_cached_if_user_data_loaded(
+        "Gs2Ranking2GlobalRankingReceivedReward",
+        Gs2Ranking2GlobalRankingReceivedRewardCache.cache_parent_key(
+            namespace_name,
+            user_id,
+            ranking_name,
+            null if access_token == null else access_token.time_offset
+        ),
+        user_id,
+        null if access_token == null else access_token.time_offset
+    )
     var cached = _gs2.cache.try_get_list(
         "Gs2Ranking2GlobalRankingReceivedReward",
         
@@ -65,6 +76,8 @@ func load() -> Gs2AsyncResult:
     if cached[1]:
         var list = []
         for item in cached[0]:
+            if not (season == null or item.season == season):
+                continue
             list.append(item)
         return Gs2AsyncResult.new(list, null)
     while not _last:
@@ -73,7 +86,6 @@ func load() -> Gs2AsyncResult:
         request = request.with_namespace_name(namespace_name)
         request = request.with_access_token(null if access_token == null else access_token.token)
         request = request.with_ranking_name(ranking_name)
-        request = request.with_season(season)
         request = request.with_page_token(_page_token)
         request = request.with_limit(fetch_size)
         var r = await _client.describe_global_ranking_received_rewards(request)
@@ -81,6 +93,8 @@ func load() -> Gs2AsyncResult:
             return r
         var page = []
         for item in (r.result.items if r.result.items != null else []):
+            if not (season == null or item.season == season):
+                continue
             page.append(item)
         result.append_array(page)
         _page_token = r.result.next_page_token

@@ -78,6 +78,7 @@ func get_inventory(game_session, namespace_name, inventory_name) -> Gs2AsyncResu
         request.namespace_name = namespace_name
         request.inventory_name = inventory_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_inventory(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -90,6 +91,7 @@ func list_inventories(game_session, namespace_name, page_token = null, limit = n
         var request = Gs2InventoryDescribeInventoriesRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_inventories(request)
@@ -106,6 +108,7 @@ func consume(game_session, namespace_name, inventory_name, item_name, consume_co
         request.inventory_name = inventory_name
         request.item_name = item_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.consume_count = consume_count
         request.item_set_name = item_set_name
         return await _rest_client.consume_item_set(request)
@@ -122,6 +125,7 @@ func get_item(game_session, namespace_name, inventory_name, item_name) -> Gs2Asy
         request.inventory_name = inventory_name
         request.item_name = item_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_item_set(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -136,6 +140,7 @@ func get_item_with_signature(game_session, namespace_name, inventory_name, item_
         request.inventory_name = inventory_name
         request.item_name = item_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.item_set_name = item_set_name
         request.key_id = key_id
         return await _rest_client.get_item_with_signature(request)
@@ -151,6 +156,7 @@ func list_items(game_session, namespace_name, inventory_name, page_token = null,
         request.namespace_name = namespace_name
         request.inventory_name = inventory_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_item_sets(request)
@@ -214,6 +220,7 @@ func consume_simple_items(game_session, namespace_name, inventory_name, consume_
         request.namespace_name = namespace_name
         request.inventory_name = inventory_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.consume_counts = null if consume_counts == null else consume_counts.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.consume_simple_items(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -229,6 +236,7 @@ func get_simple_item(game_session, namespace_name, inventory_name, item_name) ->
         request.inventory_name = inventory_name
         request.item_name = item_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_simple_item(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -243,6 +251,7 @@ func get_simple_item_with_signature(game_session, namespace_name, inventory_name
         request.inventory_name = inventory_name
         request.item_name = item_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.key_id = key_id
         return await _rest_client.get_simple_item_with_signature(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -257,6 +266,7 @@ func list_simple_items(game_session, namespace_name, inventory_name, page_token 
         request.namespace_name = namespace_name
         request.inventory_name = inventory_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_simple_items(request)
@@ -321,6 +331,7 @@ func consume_big_item(game_session, namespace_name, inventory_name, item_name, c
         request.inventory_name = inventory_name
         request.item_name = item_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.consume_count = null if consume_count == null else str(consume_count)
         return await _rest_client.consume_big_item(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -336,6 +347,7 @@ func get_big_item(game_session, namespace_name, inventory_name, item_name) -> Gs
         request.inventory_name = inventory_name
         request.item_name = item_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_big_item(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -349,6 +361,7 @@ func list_big_items(game_session, namespace_name, inventory_name, page_token = n
         request.namespace_name = namespace_name
         request.inventory_name = inventory_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_big_items(request)

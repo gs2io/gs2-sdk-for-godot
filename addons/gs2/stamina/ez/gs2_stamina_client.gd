@@ -53,6 +53,7 @@ func apply(game_session, namespace_name, stamina_name) -> Gs2AsyncResult:
         request.namespace_name = namespace_name
         request.stamina_name = stamina_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.apply_stamina(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -66,6 +67,7 @@ func consume(game_session, namespace_name, stamina_name, consume_value) -> Gs2As
         request.namespace_name = namespace_name
         request.stamina_name = stamina_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.consume_value = consume_value
         return await _rest_client.consume_stamina(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -80,6 +82,7 @@ func get_stamina(game_session, namespace_name, stamina_name) -> Gs2AsyncResult:
         request.namespace_name = namespace_name
         request.stamina_name = stamina_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_stamina(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -92,6 +95,7 @@ func list_staminas(game_session, namespace_name, page_token = null, limit = null
         var request = Gs2StaminaDescribeStaminasRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_staminas(request)
@@ -107,6 +111,7 @@ func set_max_value(game_session, namespace_name, stamina_name, signed_status_bod
         request.namespace_name = namespace_name
         request.stamina_name = stamina_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.key_id = key_id
         request.signed_status_body = signed_status_body
         request.signed_status_signature = signed_status_signature
@@ -123,6 +128,7 @@ func set_recover_interval(game_session, namespace_name, stamina_name, signed_sta
         request.namespace_name = namespace_name
         request.stamina_name = stamina_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.key_id = key_id
         request.signed_status_body = signed_status_body
         request.signed_status_signature = signed_status_signature
@@ -139,6 +145,7 @@ func set_recover_value(game_session, namespace_name, stamina_name, signed_status
         request.namespace_name = namespace_name
         request.stamina_name = stamina_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.key_id = key_id
         request.signed_status_body = signed_status_body
         request.signed_status_signature = signed_status_signature

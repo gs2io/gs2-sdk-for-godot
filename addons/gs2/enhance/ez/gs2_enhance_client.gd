@@ -75,6 +75,7 @@ func delete_progress(game_session, namespace_name) -> Gs2AsyncResult:
         var request = Gs2EnhanceDeleteProgressRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.delete_progress(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -87,6 +88,7 @@ func end(game_session, namespace_name, config = null) -> Gs2AsyncResult:
         var request = Gs2EnhanceEndRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.config = null if config == null else config.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.end(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -100,6 +102,7 @@ func get_progress(game_session, namespace_name) -> Gs2AsyncResult:
         var request = Gs2EnhanceGetProgressRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_progress(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -115,6 +118,7 @@ func start(game_session, namespace_name, rate_name, target_item_set_id, material
         request.target_item_set_id = target_item_set_id
         request.materials = null if materials == null else materials.map(func(v): return null if v == null else v.to_model())
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.force = force
         request.config = null if config == null else config.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.start(request)
@@ -130,6 +134,7 @@ func enhance(game_session, namespace_name, rate_name, target_item_set_id, materi
         request.namespace_name = namespace_name
         request.rate_name = rate_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.target_item_set_id = target_item_set_id
         request.materials = null if materials == null else materials.map(func(v): return null if v == null else v.to_model())
         request.config = null if config == null else config.map(func(v): return null if v == null else v.to_model())
@@ -146,6 +151,7 @@ func unleash(game_session, namespace_name, rate_name, target_item_set_id, materi
         request.namespace_name = namespace_name
         request.rate_name = rate_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.target_item_set_id = target_item_set_id
         request.materials = null if materials == null else materials.map(func(v): return v)
         request.recipe_name = recipe_name

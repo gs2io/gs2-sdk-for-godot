@@ -18,6 +18,7 @@ extends RefCounted
 var project_token = null
 var warnings = null
 var errors = null
+var new_context_stack = null
 var metadata = null
 
 
@@ -36,6 +37,11 @@ func with_errors(v) -> Gs2VersionCheckVersionResult:
     return self
 
 
+func with_new_context_stack(v) -> Gs2VersionCheckVersionResult:
+    new_context_stack = v
+    return self
+
+
 func with_metadata(v) -> Gs2VersionCheckVersionResult:
     metadata = v
     return self
@@ -48,6 +54,7 @@ static func from_dict(data) -> Gs2VersionCheckVersionResult:
     ret.project_token = null if data.get("projectToken") == null else str(data.get("projectToken"))
     ret.warnings = null if data.get("warnings") == null else data.get("warnings").map(func(v): return Gs2VersionStatus.from_dict(v))
     ret.errors = null if data.get("errors") == null else data.get("errors").map(func(v): return Gs2VersionStatus.from_dict(v))
+    ret.new_context_stack = null if data.get("newContextStack") == null else str(data.get("newContextStack"))
     ret.metadata = null if data.get("metadata") == null else Gs2ResultMetadata.from_dict(data.get("metadata"))
     return ret
 
@@ -57,5 +64,6 @@ func to_dict() -> Dictionary:
     ret["projectToken"] = project_token
     ret["warnings"] = null if warnings == null else warnings.map(func(v): return null if v == null else v.to_dict())
     ret["errors"] = null if errors == null else errors.map(func(v): return null if v == null else v.to_dict())
+    ret["newContextStack"] = new_context_stack
     ret["metadata"] = null if metadata == null else metadata.to_dict()
     return ret

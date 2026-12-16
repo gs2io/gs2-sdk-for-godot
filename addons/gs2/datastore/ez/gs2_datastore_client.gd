@@ -29,6 +29,7 @@ func delete_data_object(game_session, namespace_name, data_object_name = null) -
         var request = Gs2DatastoreDeleteDataObjectRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.data_object_name = data_object_name
         return await _rest_client.delete_data_object(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -42,6 +43,7 @@ func done_upload(game_session, namespace_name, data_object_name = null) -> Gs2As
         var request = Gs2DatastoreDoneUploadRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.data_object_name = data_object_name
         return await _rest_client.done_upload(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -55,6 +57,7 @@ func list_my_data_objects(game_session, namespace_name, status = null, page_toke
         var request = Gs2DatastoreDescribeDataObjectsRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.status = status
         request.page_token = page_token
         request.limit = limit
@@ -71,6 +74,7 @@ func prepare_download(game_session, namespace_name, data_object_id) -> Gs2AsyncR
         request.namespace_name = namespace_name
         request.data_object_id = data_object_id
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.prepare_download(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -97,6 +101,7 @@ func prepare_download_own_data(game_session, namespace_name, data_object_name = 
         request.namespace_name = namespace_name
         request.data_object_name = data_object_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.prepare_download_own_data(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -109,6 +114,7 @@ func prepare_re_upload(game_session, namespace_name, data_object_name = null, co
         var request = Gs2DatastorePrepareReUploadRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.data_object_name = data_object_name
         request.content_type = content_type
         return await _rest_client.prepare_re_upload(request)
@@ -123,6 +129,7 @@ func prepare_upload(game_session, namespace_name, name = null, scope = null, con
         var request = Gs2DatastorePrepareUploadRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.name = name
         request.scope = scope
         request.content_type = content_type
@@ -152,6 +159,7 @@ func update_data_object(game_session, namespace_name, scope = null, allow_user_i
         var request = Gs2DatastoreUpdateDataObjectRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.scope = scope
         request.allow_user_ids = null if allow_user_ids == null else allow_user_ids.map(func(v): return v)
         return await _rest_client.update_data_object(request)
@@ -166,6 +174,7 @@ func list_data_object_histories(game_session, namespace_name, data_object_name =
         var request = Gs2DatastoreDescribeDataObjectHistoriesRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.data_object_name = data_object_name
         request.page_token = page_token
         request.limit = limit

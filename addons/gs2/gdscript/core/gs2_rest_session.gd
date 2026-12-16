@@ -29,6 +29,10 @@ const MAX_IDLE_CONNECTIONS_PER_HOST = 4
 var credential: Gs2Credential
 var region: String = Gs2Region.AP_NORTHEAST_1
 var owner_id: Variant = null
+## ドメインの要求が、ドメイン自身の既定のコンテキストスタックが無いあいだ送るコンテキストスタック。
+## アカウントの認証器は GS2-Version の CheckVersion をドメインの外で（認証のたびに）呼び、返ったバージョンの証明を
+## ここに置く。すべての API でバージョンチェックを強制するプロジェクトで、プレイヤーを通すため。
+var default_context_stack: Variant = null
 var _opening: bool = false
 ## "scheme://host:port" -> [[HTTPClient, 戻した時刻(msec)], ...]
 var _idle_connections: Dictionary = {}
@@ -81,6 +85,11 @@ func endpoint_host(service: String) -> String:
     if template == "":
         template = Gs2Constant.ENDPOINT_HOST
     return template.replace("{service}", service).replace("{region}", region)
+
+
+## サーバーと同じく、GRN の {region} と {ownerId} を置き換える
+func normalize_grn(grn: String) -> String:
+    return grn.replace("{region}", region).replace("{ownerId}", "" if owner_id == null else owner_id)
 
 
 func send(method: String, url: String, headers: Dictionary, query_strings: Dictionary, body) -> Gs2RestResponse:

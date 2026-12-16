@@ -31,6 +31,7 @@ func batch_receive_rewards(game_session, namespace_name, mission_group_name, mis
         request.mission_group_name = mission_group_name
         request.mission_task_names = null if mission_task_names == null else mission_task_names.map(func(v): return v)
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.config = null if config == null else config.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.batch_complete(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -45,6 +46,7 @@ func evaluate_complete(game_session, namespace_name, mission_group_name) -> Gs2A
         request.namespace_name = namespace_name
         request.mission_group_name = mission_group_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.evaluate_complete(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -58,6 +60,7 @@ func get_complete(game_session, namespace_name, mission_group_name) -> Gs2AsyncR
         request.namespace_name = namespace_name
         request.mission_group_name = mission_group_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_complete(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -70,6 +73,7 @@ func list_completes(game_session, namespace_name, page_token = null, limit = nul
         var request = Gs2MissionDescribeCompletesRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_completes(request)
@@ -86,6 +90,7 @@ func receive_rewards(game_session, namespace_name, mission_group_name, mission_t
         request.mission_group_name = mission_group_name
         request.mission_task_name = mission_task_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.config = null if config == null else config.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.complete(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -99,6 +104,7 @@ func decrease_counter(game_session, namespace_name, counter_name, value) -> Gs2A
         var request = Gs2MissionDecreaseCounterRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.counter_name = counter_name
         request.value = value
         return await _rest_client.decrease_counter(request)
@@ -113,6 +119,7 @@ func delete_counter(game_session, namespace_name, counter_name) -> Gs2AsyncResul
         var request = Gs2MissionDeleteCounterRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.counter_name = counter_name
         return await _rest_client.delete_counter(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -126,6 +133,7 @@ func get_counter(game_session, namespace_name, counter_name) -> Gs2AsyncResult:
         var request = Gs2MissionGetCounterRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.counter_name = counter_name
         return await _rest_client.get_counter(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -139,6 +147,7 @@ func list_counters(game_session, namespace_name, page_token = null, limit = null
         var request = Gs2MissionDescribeCountersRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_counters(request)
@@ -153,6 +162,7 @@ func reset_counter(game_session, namespace_name, counter_name, scopes) -> Gs2Asy
         var request = Gs2MissionResetCounterRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.counter_name = counter_name
         request.scopes = null if scopes == null else scopes.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.reset_counter(request)

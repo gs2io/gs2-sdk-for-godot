@@ -54,6 +54,7 @@ func create_vote(game_session, namespace_name, season_name, number_of_player, se
         request.season_name = season_name
         request.session_name = session_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.number_of_player = number_of_player
         request.key_id = key_id
         return await _rest_client.get_ballot(request)

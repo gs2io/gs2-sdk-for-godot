@@ -103,6 +103,11 @@ func authentication(connection: Gs2Connection, user_id: String, password: String
             return Gs2AsyncResult.new(null, version_error)
         if version_result.result != null and version_result.result.project_token != null:
             connection.update_project_token(version_result.result.project_token)
+        # すべての API でバージョンチェックを強制するネームスペースでは、結果のコンテキストスタックに証明が入っている。
+        # 認証器はドメインの外で呼ぶので、ドメインが共有するセッションに置く（ドメインは自分の既定が無いあいだ使う）。
+        var new_context_stack = null if version_result.result == null else version_result.result.new_context_stack
+        if new_context_stack != null and new_context_stack != "":
+            connection.rest_session.default_context_stack = new_context_stack
 
     if _gateway_namespace_name != null:
         var gateway_client = Gs2GatewayWebSocketClient.new(connection.web_socket_session)

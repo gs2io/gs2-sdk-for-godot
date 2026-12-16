@@ -53,6 +53,7 @@ func use_serial_code(game_session, namespace_name, code) -> Gs2AsyncResult:
         var request = Gs2SerialKeyUseRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.code = code
         return await _rest_client.use(request)
     var async_result = await _connection.run(game_session, request_action)

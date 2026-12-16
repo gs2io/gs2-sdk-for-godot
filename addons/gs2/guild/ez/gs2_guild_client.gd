@@ -53,6 +53,7 @@ func assume(game_session, namespace_name, guild_model_name, guild_name = null) -
         request.namespace_name = namespace_name
         request.guild_model_name = guild_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.guild_name = guild_name
         return await _rest_client.assume(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -67,6 +68,7 @@ func batch_update_guild_member_role(game_session, namespace_name, guild_model_na
         request.namespace_name = namespace_name
         request.guild_model_name = guild_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.members = null if members == null else members.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.batch_update_member_role(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -81,6 +83,7 @@ func create_guild(game_session, namespace_name, guild_model_name, display_name, 
         request.namespace_name = namespace_name
         request.guild_model_name = guild_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.display_name = display_name
         request.attribute1 = attribute1
         request.attribute2 = attribute2
@@ -105,6 +108,7 @@ func delete_guild(game_session, namespace_name, guild_model_name) -> Gs2AsyncRes
         request.namespace_name = namespace_name
         request.guild_model_name = guild_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.delete_guild(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -118,6 +122,7 @@ func delete_member_from_guild(game_session, namespace_name, guild_model_name, ta
         request.namespace_name = namespace_name
         request.guild_model_name = guild_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.target_user_id = target_user_id
         return await _rest_client.delete_member(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -132,6 +137,7 @@ func get_guild(game_session, namespace_name, guild_model_name, guild_name = null
         request.namespace_name = namespace_name
         request.guild_model_name = guild_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.guild_name = guild_name
         return await _rest_client.get_guild(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -145,6 +151,7 @@ func list_guilds(game_session, namespace_name, display_name = null, attributes1 
         var request = Gs2GuildSearchGuildsRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.display_name = display_name
         request.attributes1 = null if attributes1 == null else attributes1.map(func(v): return v)
         request.attributes2 = null if attributes2 == null else attributes2.map(func(v): return v)
@@ -169,6 +176,7 @@ func update_guild(game_session, namespace_name, guild_model_name, display_name, 
         request.namespace_name = namespace_name
         request.guild_model_name = guild_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.display_name = display_name
         request.attribute1 = attribute1
         request.attribute2 = attribute2
@@ -192,6 +200,7 @@ func update_guild_member_role(game_session, namespace_name, guild_model_name, ta
         request.namespace_name = namespace_name
         request.guild_model_name = guild_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.target_user_id = target_user_id
         request.role_name = role_name
         return await _rest_client.update_member_role(request)
@@ -206,6 +215,7 @@ func accept_request(game_session, namespace_name, guild_model_name, from_user_id
         var request = Gs2GuildAcceptRequestRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.guild_model_name = guild_model_name
         request.from_user_id = from_user_id
         return await _rest_client.accept_request(request)
@@ -220,6 +230,7 @@ func get_receive_request(game_session, namespace_name, guild_model_name, from_us
         var request = Gs2GuildGetReceiveRequestRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.guild_model_name = guild_model_name
         request.from_user_id = from_user_id
         return await _rest_client.get_receive_request(request)
@@ -234,6 +245,7 @@ func list_receive_requests(game_session, namespace_name, guild_model_name, page_
         var request = Gs2GuildDescribeReceiveRequestsRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.guild_model_name = guild_model_name
         request.page_token = page_token
         request.limit = limit
@@ -249,6 +261,7 @@ func reject_request(game_session, namespace_name, guild_model_name, from_user_id
         var request = Gs2GuildRejectRequestRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.guild_model_name = guild_model_name
         request.from_user_id = from_user_id
         return await _rest_client.reject_request(request)
@@ -263,6 +276,7 @@ func cancel_request(game_session, namespace_name, guild_model_name, target_guild
         var request = Gs2GuildDeleteRequestRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.guild_model_name = guild_model_name
         request.target_guild_name = target_guild_name
         return await _rest_client.delete_request(request)
@@ -277,6 +291,7 @@ func get_send_request(game_session, namespace_name, guild_model_name, target_gui
         var request = Gs2GuildGetSendRequestRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.guild_model_name = guild_model_name
         request.target_guild_name = target_guild_name
         return await _rest_client.get_send_request(request)
@@ -291,6 +306,7 @@ func list_send_requests(game_session, namespace_name, guild_model_name, page_tok
         var request = Gs2GuildDescribeSendRequestsRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.guild_model_name = guild_model_name
         request.page_token = page_token
         request.limit = limit
@@ -306,6 +322,7 @@ func send_request(game_session, namespace_name, guild_model_name, target_guild_n
         var request = Gs2GuildSendRequestRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.guild_model_name = guild_model_name
         request.target_guild_name = target_guild_name
         request.metadata = metadata
@@ -321,6 +338,7 @@ func get_joined_guild(game_session, namespace_name, guild_model_name, guild_name
         var request = Gs2GuildGetJoinedGuildRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.guild_model_name = guild_model_name
         request.guild_name = guild_name
         return await _rest_client.get_joined_guild(request)
@@ -335,6 +353,7 @@ func list_joined_guilds(game_session, namespace_name, guild_model_name = null, p
         var request = Gs2GuildDescribeJoinedGuildsRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.guild_model_name = guild_model_name
         request.page_token = page_token
         request.limit = limit
@@ -352,6 +371,7 @@ func update_member_metadata(game_session, namespace_name, guild_model_name, guil
         request.guild_model_name = guild_model_name
         request.guild_name = guild_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.metadata = metadata
         return await _rest_client.update_member_metadata(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -365,6 +385,7 @@ func withdraw_guild(game_session, namespace_name, guild_model_name, guild_name =
         var request = Gs2GuildWithdrawalRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.guild_model_name = guild_model_name
         request.guild_name = guild_name
         return await _rest_client.withdrawal(request)
@@ -380,6 +401,7 @@ func add_ignore_user(game_session, namespace_name, guild_model_name, user_id) ->
         request.namespace_name = namespace_name
         request.guild_model_name = guild_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.user_id = user_id
         return await _rest_client.add_ignore_user(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -394,6 +416,7 @@ func delete_ignore_user(game_session, namespace_name, guild_model_name, user_id)
         request.namespace_name = namespace_name
         request.guild_model_name = guild_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.user_id = user_id
         return await _rest_client.delete_ignore_user(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -408,6 +431,7 @@ func get_ignore_user(game_session, namespace_name, guild_model_name, user_id) ->
         request.namespace_name = namespace_name
         request.guild_model_name = guild_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.user_id = user_id
         return await _rest_client.get_ignore_user(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -422,6 +446,7 @@ func list_ignore_users(game_session, namespace_name, guild_model_name, page_toke
         request.namespace_name = namespace_name
         request.guild_model_name = guild_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_ignore_users(request)
@@ -437,6 +462,7 @@ func get_last_guild_master_activity(game_session, namespace_name, guild_model_na
         request.namespace_name = namespace_name
         request.guild_model_name = guild_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_last_guild_master_activity(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -450,6 +476,7 @@ func promote_senior_member(game_session, namespace_name, guild_model_name) -> Gs
         request.namespace_name = namespace_name
         request.guild_model_name = guild_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.promote_senior_member(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:

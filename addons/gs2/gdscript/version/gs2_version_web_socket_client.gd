@@ -27,6 +27,10 @@ func create_namespace(request: Gs2VersionCreateNamespaceRequest) -> Gs2AsyncResu
         body["transactionSettingV2"] = request.transaction_setting_v2.to_dict()
     if request.assume_user_id != null:
         body["assumeUserId"] = request.assume_user_id
+    if request.enforce_on_all_requests != null:
+        body["enforceOnAllRequests"] = request.enforce_on_all_requests
+    if request.enforcement_exempt_security_policy_id != null:
+        body["enforcementExemptSecurityPolicyId"] = request.enforcement_exempt_security_policy_id
     if request.accept_version_script != null:
         body["acceptVersionScript"] = request.accept_version_script.to_dict()
     if request.check_version_trigger_script_id != null:
@@ -83,6 +87,10 @@ func update_namespace(request: Gs2VersionUpdateNamespaceRequest) -> Gs2AsyncResu
         body["transactionSettingV2"] = request.transaction_setting_v2.to_dict()
     if request.assume_user_id != null:
         body["assumeUserId"] = request.assume_user_id
+    if request.enforce_on_all_requests != null:
+        body["enforceOnAllRequests"] = request.enforce_on_all_requests
+    if request.enforcement_exempt_security_policy_id != null:
+        body["enforcementExemptSecurityPolicyId"] = request.enforcement_exempt_security_policy_id
     if request.accept_version_script != null:
         body["acceptVersionScript"] = request.accept_version_script.to_dict()
     if request.check_version_trigger_script_id != null:

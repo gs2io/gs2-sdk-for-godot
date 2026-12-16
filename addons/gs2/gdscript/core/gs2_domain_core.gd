@@ -21,7 +21,16 @@ signal notification_received(message: Gs2NotificationMessage)
 var cache: Gs2CacheDatabase
 var rest_session: Gs2RestSession
 var web_socket_session: Gs2WebSocketSession
-var default_context_stack: Variant = null
+var _default_context_stack: Variant = null
+## ドメインの要求が送るコンテキストスタック。自分のもの（バフなど）が無いあいだはセッションのもの
+## （アカウントの認証器が置く GS2-Version の証明）を使う。
+var default_context_stack: Variant:
+    get:
+        if _default_context_stack != null and _default_context_stack != "":
+            return _default_context_stack
+        return null if rest_session == null else rest_session.default_context_stack
+    set(value):
+        _default_context_stack = value
 var transaction_configuration: Gs2TransactionConfiguration
 var job_queue_domain: Gs2JobQueueExecutor
 var _last_ping_at: int = 0

@@ -52,6 +52,7 @@ func accept(game_session, namespace_name, version_name, version = null) -> Gs2As
         var request = Gs2VersionAcceptRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.version_name = version_name
         request.version = null if version == null else version.to_model()
         return await _rest_client.accept(request)
@@ -66,6 +67,7 @@ func delete(game_session, namespace_name, version_name) -> Gs2AsyncResult:
         var request = Gs2VersionDeleteAcceptVersionRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.version_name = version_name
         return await _rest_client.delete_accept_version(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -79,6 +81,7 @@ func get_(game_session, namespace_name, version_name) -> Gs2AsyncResult:
         var request = Gs2VersionGetAcceptVersionRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.version_name = version_name
         return await _rest_client.get_accept_version(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -92,6 +95,7 @@ func list(game_session, namespace_name, page_token = null, limit = null) -> Gs2A
         var request = Gs2VersionDescribeAcceptVersionsRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_accept_versions(request)
@@ -106,6 +110,7 @@ func reject(game_session, namespace_name, version_name, version = null) -> Gs2As
         var request = Gs2VersionRejectRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.version_name = version_name
         request.version = null if version == null else version.to_model()
         return await _rest_client.reject(request)
@@ -120,9 +125,14 @@ func check_version(game_session, namespace_name, target_versions = null) -> Gs2A
         var request = Gs2VersionCheckVersionRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.target_versions = null if target_versions == null else target_versions.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.check_version(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
         return Gs2AsyncResult.new(null, async_result.error)
+    # すべての API でバージョンチェックを強制するネームスペースでは、結果のコンテキストスタックに証明が入っている。
+    # 認証器と同じくセッションに置き、以後の要求に付ける。
+    if async_result.result != null and async_result.result.new_context_stack != null and async_result.result.new_context_stack != "":
+        _connection.rest_session.default_context_stack = async_result.result.new_context_stack
     return Gs2AsyncResult.new(null if async_result.result == null else Gs2VersionEzCheckVersionResult.from_model(async_result.result), null)

@@ -53,6 +53,7 @@ func get_mold(game_session, namespace_name, mold_model_name) -> Gs2AsyncResult:
         request.namespace_name = namespace_name
         request.mold_model_name = mold_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_mold(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -65,6 +66,7 @@ func list_molds(game_session, namespace_name, page_token = null, limit = null) -
         var request = Gs2FormationDescribeMoldsRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_molds(request)
@@ -92,6 +94,7 @@ func delete_form(game_session, namespace_name, mold_model_name, index) -> Gs2Asy
         request.namespace_name = namespace_name
         request.mold_model_name = mold_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.index = index
         return await _rest_client.delete_form(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -106,6 +109,7 @@ func get_form(game_session, namespace_name, mold_model_name, index) -> Gs2AsyncR
         request.namespace_name = namespace_name
         request.mold_model_name = mold_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.index = index
         return await _rest_client.get_form(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -120,6 +124,7 @@ func get_form_with_signature(game_session, namespace_name, mold_model_name, inde
         request.namespace_name = namespace_name
         request.mold_model_name = mold_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.index = index
         request.key_id = key_id
         return await _rest_client.get_form_with_signature(request)
@@ -135,6 +140,7 @@ func list_forms(game_session, namespace_name, mold_model_name, page_token = null
         request.namespace_name = namespace_name
         request.mold_model_name = mold_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_forms(request)
@@ -150,6 +156,7 @@ func set_form(game_session, namespace_name, mold_model_name, index, slots, key_i
         request.namespace_name = namespace_name
         request.mold_model_name = mold_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.index = index
         request.slots = null if slots == null else slots.map(func(v): return null if v == null else v.to_model())
         request.key_id = key_id
@@ -166,6 +173,7 @@ func set_form_with_verify(game_session, namespace_name, mold_model_name, index, 
         request.namespace_name = namespace_name
         request.mold_model_name = mold_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.index = index
         request.slots = null if slots == null else slots.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.set_form_with_verify(request)
@@ -203,6 +211,7 @@ func delete_property_form(game_session, namespace_name, property_id) -> Gs2Async
         var request = Gs2FormationDeletePropertyFormRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.property_id = property_id
         return await _rest_client.delete_property_form(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -217,6 +226,7 @@ func get_property_form(game_session, namespace_name, property_form_model_name, p
         request.namespace_name = namespace_name
         request.property_form_model_name = property_form_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.property_id = property_id
         return await _rest_client.get_property_form(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -231,6 +241,7 @@ func get_property_form_with_signature(game_session, namespace_name, property_for
         request.namespace_name = namespace_name
         request.property_form_model_name = property_form_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.property_id = property_id
         request.key_id = key_id
         return await _rest_client.get_property_form_with_signature(request)
@@ -246,6 +257,7 @@ func list_property_forms(game_session, namespace_name, property_form_model_name,
         request.namespace_name = namespace_name
         request.property_form_model_name = property_form_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_property_forms(request)
@@ -261,6 +273,7 @@ func set_property_form(game_session, namespace_name, property_form_model_name, p
         request.namespace_name = namespace_name
         request.property_form_model_name = property_form_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.property_id = property_id
         request.slots = null if slots == null else slots.map(func(v): return null if v == null else v.to_model())
         request.key_id = key_id
@@ -277,6 +290,7 @@ func set_property_form_with_verify(game_session, namespace_name, property_form_m
         request.namespace_name = namespace_name
         request.property_form_model_name = property_form_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.property_id = property_id
         request.slots = null if slots == null else slots.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.set_property_form_with_verify(request)

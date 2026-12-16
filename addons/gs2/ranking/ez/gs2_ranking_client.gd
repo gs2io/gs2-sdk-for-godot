@@ -53,6 +53,7 @@ func list_subscribes(game_session, namespace_name, category_name) -> Gs2AsyncRes
         request.namespace_name = namespace_name
         request.category_name = category_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.describe_subscribes_by_category_name(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -66,6 +67,7 @@ func subscribe(game_session, namespace_name, category_name, target_user_id) -> G
         request.namespace_name = namespace_name
         request.category_name = category_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.target_user_id = target_user_id
         return await _rest_client.subscribe(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -80,6 +82,7 @@ func unsubscribe(game_session, namespace_name, category_name, target_user_id) ->
         request.namespace_name = namespace_name
         request.category_name = category_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.target_user_id = target_user_id
         return await _rest_client.unsubscribe(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -110,6 +113,7 @@ func get_rank(game_session, namespace_name, category_name, scorer_user_id, addit
         request.additional_scope_name = additional_scope_name
         request.scorer_user_id = scorer_user_id
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.unique_id = unique_id
         return await _rest_client.get_ranking(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -125,6 +129,7 @@ func get_ranking(game_session, namespace_name, category_name, additional_scope_n
         request.category_name = category_name
         request.additional_scope_name = additional_scope_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.limit = limit
         request.page_token = page_token
         request.start_index = start_index
@@ -141,6 +146,7 @@ func put_score(game_session, namespace_name, category_name, score, metadata = nu
         request.namespace_name = namespace_name
         request.category_name = category_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.score = score
         request.metadata = metadata
         return await _rest_client.put_score(request)
@@ -156,6 +162,7 @@ func get_score(game_session, namespace_name, category_name, scorer_user_id, uniq
         request.namespace_name = namespace_name
         request.category_name = category_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.scorer_user_id = scorer_user_id
         request.unique_id = unique_id
         return await _rest_client.get_score(request)
@@ -172,6 +179,7 @@ func list_scores(game_session, namespace_name, category_name, scorer_user_id, li
         request.category_name = category_name
         request.scorer_user_id = scorer_user_id
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.limit = limit
         request.page_token = page_token
         return await _rest_client.describe_scores(request)

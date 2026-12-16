@@ -18,6 +18,7 @@ extends RefCounted
 var project_token = null
 var warnings = []
 var errors = []
+var new_context_stack = null
 
 
 static func from_model(model) -> Gs2VersionEzCheckVersionResult:
@@ -25,4 +26,5 @@ static func from_model(model) -> Gs2VersionEzCheckVersionResult:
     ret.project_token = model.project_token
     ret.warnings = [] if model.warnings == null else model.warnings.map(func(v): return Gs2VersionEzStatus.from_model(v))
     ret.errors = [] if model.errors == null else model.errors.map(func(v): return Gs2VersionEzStatus.from_model(v))
+    ret.new_context_stack = model.new_context_stack
     return ret

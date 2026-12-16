@@ -130,6 +130,16 @@ func model() -> Gs2AsyncResult:
     )
     if pair[1]:
         return Gs2AsyncResult.new(pair[0], null)
+    var known_zero = Gs2InventorySimpleItemCache.put_known_zero(
+        _gs2,
+        namespace_name,
+        user_id,
+        inventory_name,
+        item_name,
+        (null if access_token == null else access_token.time_offset)
+    )
+    if known_zero != null:
+        return Gs2AsyncResult.new(known_zero, null)
     return await Gs2InventorySimpleItemCache.fetch(
         _gs2.cache,
         namespace_name,

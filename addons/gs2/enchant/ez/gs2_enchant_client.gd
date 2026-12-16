@@ -53,6 +53,7 @@ func get_balance_parameter_status(game_session, namespace_name, parameter_name, 
         request.namespace_name = namespace_name
         request.parameter_name = parameter_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.property_id = property_id
         return await _rest_client.get_balance_parameter_status(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -67,6 +68,7 @@ func list_balance_parameter_statuses(game_session, namespace_name, parameter_nam
         request.namespace_name = namespace_name
         request.parameter_name = parameter_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_balance_parameter_statuses(request)
@@ -105,6 +107,7 @@ func get_rarity_parameter_status(game_session, namespace_name, parameter_name, p
         request.namespace_name = namespace_name
         request.parameter_name = parameter_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.property_id = property_id
         return await _rest_client.get_rarity_parameter_status(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -119,6 +122,7 @@ func list_rarity_parameter_statuses(game_session, namespace_name, parameter_name
         request.namespace_name = namespace_name
         request.parameter_name = parameter_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_rarity_parameter_statuses(request)
@@ -134,6 +138,7 @@ func verify_rarity_parameter_status(game_session, namespace_name, parameter_name
         request.namespace_name = namespace_name
         request.parameter_name = parameter_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.property_id = property_id
         request.verify_type = verify_type
         request.parameter_value_name = parameter_value_name

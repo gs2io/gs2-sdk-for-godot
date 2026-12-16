@@ -29,6 +29,7 @@ func delete(game_session, namespace_name, status_name) -> Gs2AsyncResult:
         var request = Gs2StateMachineDeleteStatusRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.status_name = status_name
         return await _rest_client.delete_status(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -42,6 +43,7 @@ func emit(game_session, namespace_name, status_name, event_name, args = null) ->
         var request = Gs2StateMachineEmitRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.status_name = status_name
         request.event_name = event_name
         request.args = args
@@ -57,6 +59,7 @@ func exit(game_session, namespace_name, status_name) -> Gs2AsyncResult:
         var request = Gs2StateMachineExitStateMachineRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.status_name = status_name
         return await _rest_client.exit_state_machine(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -70,6 +73,7 @@ func get_status(game_session, namespace_name, status_name) -> Gs2AsyncResult:
         var request = Gs2StateMachineGetStatusRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.status_name = status_name
         return await _rest_client.get_status(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -83,6 +87,7 @@ func list_statuses(game_session, namespace_name, status = null, page_token = nul
         var request = Gs2StateMachineDescribeStatusesRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.status = status
         request.page_token = page_token
         request.limit = limit
@@ -98,6 +103,7 @@ func report(game_session, namespace_name, status_name, events = null) -> Gs2Asyn
         var request = Gs2StateMachineReportRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.status_name = status_name
         request.events = null if events == null else events.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.report(request)

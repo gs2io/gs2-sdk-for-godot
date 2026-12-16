@@ -30,6 +30,7 @@ func get_trigger(game_session, namespace_name, trigger_name) -> Gs2AsyncResult:
         request.namespace_name = namespace_name
         request.trigger_name = trigger_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_trigger(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -42,6 +43,7 @@ func list_triggers(game_session, namespace_name) -> Gs2AsyncResult:
         var request = Gs2ScheduleDescribeTriggersRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.describe_triggers(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -55,6 +57,7 @@ func get_event(game_session, namespace_name, event_name) -> Gs2AsyncResult:
         request.namespace_name = namespace_name
         request.event_name = event_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_event(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -67,6 +70,7 @@ func list_events(game_session, namespace_name) -> Gs2AsyncResult:
         var request = Gs2ScheduleDescribeEventsRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.describe_events(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:

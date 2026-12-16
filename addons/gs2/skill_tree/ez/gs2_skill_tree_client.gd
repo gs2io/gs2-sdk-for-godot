@@ -52,6 +52,7 @@ func get_status(game_session, namespace_name, property_id) -> Gs2AsyncResult:
         var request = Gs2SkillTreeGetStatusRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.property_id = property_id
         return await _rest_client.get_status(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -65,6 +66,7 @@ func release(game_session, namespace_name, node_model_names, property_id) -> Gs2
         var request = Gs2SkillTreeReleaseRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.node_model_names = null if node_model_names == null else node_model_names.map(func(v): return v)
         request.property_id = property_id
         return await _rest_client.release(request)
@@ -79,6 +81,7 @@ func reset(game_session, namespace_name, property_id) -> Gs2AsyncResult:
         var request = Gs2SkillTreeResetRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.property_id = property_id
         return await _rest_client.reset(request)
     var async_result = await _connection.run(game_session, request_action)

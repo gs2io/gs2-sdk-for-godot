@@ -99,6 +99,9 @@ static func put_cache(
     user_id,
     counter_name,
     time_offset
+    # diff +++ start
+    , keep_completes = false
+    # diff +++ end
 ) -> void:
     assert(user_id != null)
     var pair = get_cache(
@@ -134,6 +137,8 @@ static func put_cache(
         ttl
     )
     # diff +++ start
+    if keep_completes:
+        return
     cache.clear_list_cache(
         "Gs2MissionComplete",
         Gs2MissionCompleteCache.cache_parent_key(
@@ -145,7 +150,6 @@ static func put_cache(
     # diff +++ end
 
 
-# diff +++ start
 static func put_user_data(
     item,
     cache: Gs2CacheDatabase,
@@ -160,13 +164,16 @@ static func put_user_data(
         user_id,
         item.name,
         time_offset
+        # diff +++ start
+        # The bulk load carries the completes as well, in either order.
+        , true
+        # diff +++ end
     )
     return cache_parent_key(
         namespace_name,
         user_id,
         time_offset
     )
-# diff +++ end
 
 
 static func delete_cache(

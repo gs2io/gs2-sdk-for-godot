@@ -53,6 +53,7 @@ func get_status(game_session, namespace_name, experience_name, property_id) -> G
         request.namespace_name = namespace_name
         request.experience_name = experience_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.property_id = property_id
         return await _rest_client.get_status(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -67,6 +68,7 @@ func get_status_with_signature(game_session, namespace_name, experience_name, pr
         request.namespace_name = namespace_name
         request.experience_name = experience_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.property_id = property_id
         request.key_id = key_id
         return await _rest_client.get_status_with_signature(request)
@@ -82,6 +84,7 @@ func list_statuses(game_session, namespace_name, experience_name = null, page_to
         request.namespace_name = namespace_name
         request.experience_name = experience_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_statuses(request)
@@ -97,6 +100,7 @@ func get_level_sync(game_session, namespace_name, experience_name) -> Gs2AsyncRe
         request.namespace_name = namespace_name
         request.experience_name = experience_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_level_sync(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -110,6 +114,7 @@ func set_level_sync(game_session, namespace_name, experience_name, property_ids 
         request.namespace_name = namespace_name
         request.experience_name = experience_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.property_ids = null if property_ids == null else property_ids.map(func(v): return v)
         return await _rest_client.set_level_sync(request)
     var async_result = await _connection.run(game_session, request_action)

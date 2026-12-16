@@ -61,7 +61,7 @@ static func fetch(
                 target_user_id,
                 time_offset
             )
-            if async_result.error.errors.size() != 0 and async_result.error.errors[0].component == "followUser":
+            if async_result.error.errors.size() != 0 and async_result.error.errors[0].component in ["followUser", "targetUserId"]:
                 return Gs2AsyncResult.new(null, null)
         return async_result
     put_cache(
@@ -85,7 +85,7 @@ static func get_cache(
     time_offset
 ) -> Array:
     assert(user_id != null)
-    return cache.get_cache(
+    return cache.get_or_known_absent(
         "Gs2FriendFollowUser",
         cache_parent_key(
             namespace_name,
@@ -95,7 +95,9 @@ static func get_cache(
         ),
         cache_key(
             target_user_id
-        )
+        ),
+        user_id if with_profile == false else null,
+        time_offset
     )
 
 
@@ -146,7 +148,7 @@ static func put_user_data(
     return cache_parent_key(
         namespace_name,
         user_id,
-        null,
+        false,
         time_offset
     )
 # diff +++ end

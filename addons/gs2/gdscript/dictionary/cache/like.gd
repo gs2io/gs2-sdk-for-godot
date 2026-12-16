@@ -56,7 +56,7 @@ static func fetch(
                 entry_model_name,
                 time_offset
             )
-            if async_result.error.errors.size() != 0 and async_result.error.errors[0].component == "like":
+            if async_result.error.errors.size() != 0 and async_result.error.errors[0].component in ["like", "entry"]:
                 return Gs2AsyncResult.new(null, null)
         return async_result
     put_cache(
@@ -78,7 +78,7 @@ static func get_cache(
     time_offset
 ) -> Array:
     assert(user_id != null)
-    return cache.get_cache(
+    return cache.get_or_known_absent(
         "Gs2DictionaryLike",
         cache_parent_key(
             namespace_name,
@@ -87,7 +87,9 @@ static func get_cache(
         ),
         cache_key(
             entry_model_name
-        )
+        ),
+        user_id,
+        time_offset
     )
 
 

@@ -11,6 +11,7 @@
 # on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
 # express or implied. See the License for the specific language governing
 # permissions and limitations under the License.
+# deny overwrite
 class_name Gs2VersionCheckerAccessTokenDomain
 extends RefCounted
 
@@ -65,4 +66,10 @@ func check_version(
     domain.warnings = self.warnings
     self.errors = null if result == null else result.errors
     domain.errors = self.errors
+    # diff +++ start
+    # すべての API でバージョンチェックを強制するネームスペースでは、結果のコンテキストスタックに証明が入っている。
+    # 既定にして、以後のリクエストに付ける。
+    if result != null and result.new_context_stack != null and result.new_context_stack != "":
+        _gs2.default_context_stack = result.new_context_stack
+    # diff +++ end
     return Gs2AsyncResult.new(domain, null)

@@ -22,6 +22,7 @@ const SCRIPT_MAP = {
     402: "quota_limit_exceeded_exception.gd",
     404: "not_found_exception.gd",
     409: "conflict_exception.gd",
+    426: "upgrade_required_exception.gd",
     500: "internal_server_error_exception.gd",
     502: "bad_gateway_exception.gd",
     503: "service_unavailable_exception.gd",

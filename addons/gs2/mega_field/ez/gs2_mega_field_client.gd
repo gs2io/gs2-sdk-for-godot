@@ -81,6 +81,7 @@ func update(game_session, namespace_name, area_model_name, layer_model_name, pos
         request.position = null if position == null else position.to_model()
         request.scopes = null if scopes == null else scopes.map(func(v): return null if v == null else v.to_model())
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.action(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:

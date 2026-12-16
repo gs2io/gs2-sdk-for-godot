@@ -53,9 +53,6 @@ static func set_list_cached(
     kind: String,
     parent_key: String
 ) -> bool:
-    if kind == "boxItems":
-        cache.set_list_cached("Gs2LotteryBoxItems", parent_key)
-        return true
     return false
 
 

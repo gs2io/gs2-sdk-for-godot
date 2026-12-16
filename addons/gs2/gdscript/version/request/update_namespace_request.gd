@@ -20,6 +20,8 @@ var description = null
 var transaction_setting = null
 var transaction_setting_v2 = null
 var assume_user_id = null
+var enforce_on_all_requests = null
+var enforcement_exempt_security_policy_id = null
 var accept_version_script = null
 var check_version_trigger_script_id = null
 var log_setting = null
@@ -50,6 +52,16 @@ func with_assume_user_id(v) -> Gs2VersionUpdateNamespaceRequest:
     return self
 
 
+func with_enforce_on_all_requests(v) -> Gs2VersionUpdateNamespaceRequest:
+    enforce_on_all_requests = v
+    return self
+
+
+func with_enforcement_exempt_security_policy_id(v) -> Gs2VersionUpdateNamespaceRequest:
+    enforcement_exempt_security_policy_id = v
+    return self
+
+
 func with_accept_version_script(v) -> Gs2VersionUpdateNamespaceRequest:
     accept_version_script = v
     return self
@@ -74,6 +86,8 @@ static func from_dict(data) -> Gs2VersionUpdateNamespaceRequest:
     ret.transaction_setting = null if data.get("transactionSetting") == null else Gs2VersionTransactionSetting.from_dict(data.get("transactionSetting"))
     ret.transaction_setting_v2 = null if data.get("transactionSettingV2") == null else Gs2VersionTransactionSettingV2.from_dict(data.get("transactionSettingV2"))
     ret.assume_user_id = null if data.get("assumeUserId") == null else str(data.get("assumeUserId"))
+    ret.enforce_on_all_requests = null if data.get("enforceOnAllRequests") == null else bool(data.get("enforceOnAllRequests"))
+    ret.enforcement_exempt_security_policy_id = null if data.get("enforcementExemptSecurityPolicyId") == null else str(data.get("enforcementExemptSecurityPolicyId"))
     ret.accept_version_script = null if data.get("acceptVersionScript") == null else Gs2VersionScriptSetting.from_dict(data.get("acceptVersionScript"))
     ret.check_version_trigger_script_id = null if data.get("checkVersionTriggerScriptId") == null else str(data.get("checkVersionTriggerScriptId"))
     ret.log_setting = null if data.get("logSetting") == null else Gs2VersionLogSetting.from_dict(data.get("logSetting"))
@@ -87,6 +101,8 @@ func to_dict() -> Dictionary:
     ret["transactionSetting"] = null if transaction_setting == null else transaction_setting.to_dict()
     ret["transactionSettingV2"] = null if transaction_setting_v2 == null else transaction_setting_v2.to_dict()
     ret["assumeUserId"] = assume_user_id
+    ret["enforceOnAllRequests"] = enforce_on_all_requests
+    ret["enforcementExemptSecurityPolicyId"] = enforcement_exempt_security_policy_id
     ret["acceptVersionScript"] = null if accept_version_script == null else accept_version_script.to_dict()
     ret["checkVersionTriggerScriptId"] = check_version_trigger_script_id
     ret["logSetting"] = null if log_setting == null else log_setting.to_dict()

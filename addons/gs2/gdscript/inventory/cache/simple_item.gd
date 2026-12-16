@@ -167,6 +167,43 @@ static func put_user_data(
         Gs2InventorySimpleItem.get_inventory_name_from_grn(item.item_id),
         time_offset
     )
+
+
+# 一覧に無いと分かっていれば、get_simple_item と同じ 0 個の値をキャッシュに入れて返す。分からなければ null
+static func put_known_zero(
+    gs2,
+    namespace_name,
+    user_id,
+    inventory_name,
+    item_name,
+    time_offset
+) -> Gs2InventorySimpleItem:
+    if user_id == null or item_name == null or gs2.rest_session == null or gs2.rest_session.owner_id == null:
+        return null
+    var item = Gs2InventorySimpleItem.new() \
+        .with_item_id("grn:gs2:%s:%s:inventory:%s:user:%s:simple:inventory:%s:item:%s" % [
+            gs2.rest_session.region, gs2.rest_session.owner_id, namespace_name, user_id, inventory_name, item_name,
+        ]) \
+        .with_user_id(user_id) \
+        .with_item_name(item_name) \
+        .with_count(0) \
+        .with_revision(0)
+    var is_absent = gs2.cache.put_if_known_absent(
+        "Gs2InventorySimpleItem",
+        cache_parent_key(
+            namespace_name,
+            user_id,
+            inventory_name,
+            time_offset
+        ),
+        cache_key(
+            item_name
+        ),
+        item,
+        user_id,
+        time_offset
+    )
+    return item if is_absent else null
 # diff +++ end
 
 

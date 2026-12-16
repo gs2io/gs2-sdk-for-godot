@@ -29,6 +29,7 @@ func acquire(game_session, namespace_name, await_name = null) -> Gs2AsyncResult:
         var request = Gs2ExchangeAcquireRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.await_name = await_name
         return await _rest_client.acquire(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -42,6 +43,7 @@ func cancel_await(game_session, namespace_name, await_name = null, config = null
         var request = Gs2ExchangeCancelAwaitRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.await_name = await_name
         request.config = null if config == null else config.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.cancel_await(request)
@@ -56,6 +58,7 @@ func delete_await(game_session, namespace_name, await_name = null) -> Gs2AsyncRe
         var request = Gs2ExchangeDeleteAwaitRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.await_name = await_name
         return await _rest_client.delete_await(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -69,6 +72,7 @@ func get_await(game_session, namespace_name, await_name = null) -> Gs2AsyncResul
         var request = Gs2ExchangeGetAwaitRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.await_name = await_name
         return await _rest_client.get_await(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -83,6 +87,7 @@ func list_awaits(game_session, namespace_name, rate_name = null, page_token = nu
         request.namespace_name = namespace_name
         request.rate_name = rate_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         return await _rest_client.describe_awaits(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -143,6 +148,7 @@ func exchange(game_session, namespace_name, rate_name, count, config = null) -> 
         request.namespace_name = namespace_name
         request.rate_name = rate_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.count = count
         request.config = null if config == null else config.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.exchange(request)
@@ -158,6 +164,7 @@ func incremental_exchange(game_session, namespace_name, rate_name, count, config
         request.namespace_name = namespace_name
         request.rate_name = rate_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.count = count
         request.config = null if config == null else config.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.incremental_exchange(request)

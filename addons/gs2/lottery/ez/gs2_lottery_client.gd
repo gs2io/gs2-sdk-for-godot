@@ -29,6 +29,7 @@ func describe_boxes(game_session, namespace_name, page_token = null, limit = nul
         var request = Gs2LotteryDescribeBoxesRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_boxes(request)
@@ -44,6 +45,7 @@ func get_box(game_session, namespace_name, prize_table_name) -> Gs2AsyncResult:
         request.namespace_name = namespace_name
         request.prize_table_name = prize_table_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_box(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -57,6 +59,7 @@ func reset_box(game_session, namespace_name, prize_table_name) -> Gs2AsyncResult
         request.namespace_name = namespace_name
         request.prize_table_name = prize_table_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.reset_box(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -70,6 +73,7 @@ func list_probabilities(game_session, namespace_name, lottery_name) -> Gs2AsyncR
         request.namespace_name = namespace_name
         request.lottery_name = lottery_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.describe_probabilities(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:

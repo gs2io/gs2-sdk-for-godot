@@ -31,6 +31,7 @@ func send_in_game_log(game_session, namespace_name, payload, tags = null) -> Gs2
         request.tags = null if tags == null else tags.map(func(v): return null if v == null else v.to_model())
         request.payload = payload
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.send_in_game_log(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:

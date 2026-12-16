@@ -30,6 +30,7 @@ func cancel_matchmaking(game_session, namespace_name, gathering_name = null) -> 
         request.namespace_name = namespace_name
         request.gathering_name = gathering_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.cancel_matchmaking(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -42,6 +43,7 @@ func create_gathering(game_session, namespace_name, player, attribute_ranges = n
         var request = Gs2MatchmakingCreateGatheringRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.player = null if player == null else player.to_model()
         request.attribute_ranges = null if attribute_ranges == null else attribute_ranges.map(func(v): return null if v == null else v.to_model())
         request.capacity_of_roles = null if capacity_of_roles == null else capacity_of_roles.map(func(v): return null if v == null else v.to_model())
@@ -60,6 +62,7 @@ func do_matchmaking(game_session, namespace_name, player, matchmaking_context_to
         var request = Gs2MatchmakingDoMatchmakingRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.player = null if player == null else player.to_model()
         request.matchmaking_context_token = matchmaking_context_token
         return await _rest_client.do_matchmaking(request)
@@ -75,6 +78,7 @@ func early_complete_matchmaking(game_session, namespace_name, gathering_name = n
         request.namespace_name = namespace_name
         request.gathering_name = gathering_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.early_complete(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -112,6 +116,7 @@ func update_gathering(game_session, namespace_name, gathering_name = null, attri
         request.namespace_name = namespace_name
         request.gathering_name = gathering_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.attribute_ranges = null if attribute_ranges == null else attribute_ranges.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.update_gathering(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -148,6 +153,7 @@ func get_rating(game_session, namespace_name, rating_name) -> Gs2AsyncResult:
         var request = Gs2MatchmakingGetRatingRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.rating_name = rating_name
         return await _rest_client.get_rating(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -161,6 +167,7 @@ func list_ratings(game_session, namespace_name, page_token = null, limit = null)
         var request = Gs2MatchmakingDescribeRatingsRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_ratings(request)
@@ -177,6 +184,7 @@ func create_vote(game_session, namespace_name, rating_name, number_of_player, ga
         request.rating_name = rating_name
         request.gathering_name = gathering_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.number_of_player = number_of_player
         request.key_id = key_id
         return await _rest_client.get_ballot(request)
@@ -222,6 +230,7 @@ func get_joined_season_gathering(game_session, namespace_name, season_name, seas
         request.season_name = season_name
         request.season = season
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_joined_season_gathering(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -235,6 +244,7 @@ func list_joined_season_gatherings(game_session, namespace_name, season_name = n
         request.namespace_name = namespace_name
         request.season_name = season_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.describe_joined_season_gatherings(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -248,6 +258,7 @@ func do_season_matchmaking(game_session, namespace_name, season_name, matchmakin
         request.namespace_name = namespace_name
         request.season_name = season_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.matchmaking_context_token = matchmaking_context_token
         return await _rest_client.do_season_matchmaking(request)
     var async_result = await _connection.run(game_session, request_action)

@@ -30,6 +30,7 @@ func missed_receive(game_session, namespace_name, bonus_model_name, step_number 
         request.namespace_name = namespace_name
         request.bonus_model_name = bonus_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.step_number = step_number
         request.config = null if config == null else config.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.missed_receive(request)
@@ -45,6 +46,7 @@ func receive(game_session, namespace_name, bonus_model_name, config = null) -> G
         request.namespace_name = namespace_name
         request.bonus_model_name = bonus_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.config = null if config == null else config.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.receive(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -82,6 +84,7 @@ func get_receive_status(game_session, namespace_name, bonus_model_name) -> Gs2As
         request.namespace_name = namespace_name
         request.bonus_model_name = bonus_model_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_receive_status(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -94,6 +97,7 @@ func list_receive_statuss(game_session, namespace_name) -> Gs2AsyncResult:
         var request = Gs2LoginRewardDescribeReceiveStatusesRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.describe_receive_statuses(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:

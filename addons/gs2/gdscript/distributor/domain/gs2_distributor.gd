@@ -207,6 +207,7 @@ func load_user_data(access_token) -> Gs2AsyncResult:
             break
     for triple in list_cached.values():
         _gs2.set_list_cached(triple[0], access_token.time_offset, triple[1], triple[2])
+    _gs2.cache.set_user_data_loaded(access_token.user_id, access_token.time_offset)
     return Gs2AsyncResult.new(loaded, null)
 
 

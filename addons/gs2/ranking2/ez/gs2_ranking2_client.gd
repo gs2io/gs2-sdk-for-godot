@@ -31,6 +31,7 @@ func get_global_ranking_rank(game_session, namespace_name, ranking_name, season 
         request.ranking_name = ranking_name
         request.season = season
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_global_ranking(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -45,6 +46,7 @@ func list_global_rankings(game_session, namespace_name, ranking_name, season = n
         request.ranking_name = ranking_name
         request.season = season
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_global_rankings(request)
@@ -84,6 +86,7 @@ func get_global_ranking_received_reward(game_session, namespace_name, ranking_na
         request.ranking_name = ranking_name
         request.season = season
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_global_ranking_received_reward(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -98,6 +101,7 @@ func list_global_ranking_received_rewards(game_session, namespace_name, ranking_
         request.ranking_name = ranking_name
         request.season = season
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_global_ranking_received_rewards(request)
@@ -114,6 +118,7 @@ func receive_global_ranking_reward(game_session, namespace_name, ranking_name, s
         request.ranking_name = ranking_name
         request.season = season
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.config = null if config == null else config.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.receive_global_ranking_received_reward(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -129,6 +134,7 @@ func get_global_ranking_score(game_session, namespace_name, ranking_name, season
         request.ranking_name = ranking_name
         request.season = season
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_global_ranking_score(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -142,6 +148,7 @@ func list_global_ranking_scores(game_session, namespace_name, ranking_name = nul
         request.namespace_name = namespace_name
         request.ranking_name = ranking_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_global_ranking_scores(request)
@@ -157,6 +164,7 @@ func put_global_ranking(game_session, namespace_name, ranking_name, score, metad
         request.namespace_name = namespace_name
         request.ranking_name = ranking_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.score = score
         request.metadata = metadata
         return await _rest_client.put_global_ranking_score(request)
@@ -174,6 +182,7 @@ func get_cluster_ranking_rank(game_session, namespace_name, ranking_name, cluste
         request.cluster_name = cluster_name
         request.season = season
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_cluster_ranking(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -189,6 +198,7 @@ func list_cluster_rankings(game_session, namespace_name, ranking_name, cluster_n
         request.cluster_name = cluster_name
         request.season = season
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_cluster_rankings(request)
@@ -229,6 +239,7 @@ func get_cluster_ranking_received_reward(game_session, namespace_name, ranking_n
         request.cluster_name = cluster_name
         request.season = season
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_cluster_ranking_received_reward(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -244,6 +255,7 @@ func list_cluster_ranking_received_rewards(game_session, namespace_name, ranking
         request.cluster_name = cluster_name
         request.season = season
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_cluster_ranking_received_rewards(request)
@@ -261,6 +273,7 @@ func receive_cluster_ranking_reward(game_session, namespace_name, ranking_name, 
         request.cluster_name = cluster_name
         request.season = season
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.config = null if config == null else config.map(func(v): return null if v == null else v.to_model())
         return await _rest_client.receive_cluster_ranking_received_reward(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -277,6 +290,7 @@ func get_cluster_ranking_score(game_session, namespace_name, ranking_name, clust
         request.cluster_name = cluster_name
         request.season = season
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_cluster_ranking_score(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -292,6 +306,7 @@ func list_cluster_ranking_scores(game_session, namespace_name, ranking_name = nu
         request.cluster_name = cluster_name
         request.season = season
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_cluster_ranking_scores(request)
@@ -308,6 +323,7 @@ func put_cluster_ranking(game_session, namespace_name, ranking_name, cluster_nam
         request.ranking_name = ranking_name
         request.cluster_name = cluster_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.score = score
         request.metadata = metadata
         return await _rest_client.put_cluster_ranking_score(request)
@@ -323,6 +339,7 @@ func get_subscribe(game_session, namespace_name, ranking_name, target_user_id) -
         request.namespace_name = namespace_name
         request.ranking_name = ranking_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.target_user_id = target_user_id
         return await _rest_client.get_subscribe(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -337,6 +354,7 @@ func list_subscribes(game_session, namespace_name, ranking_name, page_token = nu
         request.namespace_name = namespace_name
         request.ranking_name = ranking_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_subscribes(request)
@@ -353,6 +371,7 @@ func get_subscribe_ranking_rank(game_session, namespace_name, ranking_name, seas
         request.ranking_name = ranking_name
         request.season = season
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_subscribe_ranking(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -367,6 +386,7 @@ func list_subscribe_rankings(game_session, namespace_name, ranking_name, season 
         request.ranking_name = ranking_name
         request.season = season
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_subscribe_rankings(request)
@@ -406,6 +426,7 @@ func get_subscribe_ranking_score(game_session, namespace_name, ranking_name, sea
         request.ranking_name = ranking_name
         request.season = season
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         return await _rest_client.get_subscribe_ranking_score(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -419,6 +440,7 @@ func list_subscribe_ranking_scores(game_session, namespace_name, ranking_name = 
         request.namespace_name = namespace_name
         request.ranking_name = ranking_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.page_token = page_token
         request.limit = limit
         return await _rest_client.describe_subscribe_ranking_scores(request)
@@ -434,6 +456,7 @@ func put_subscribe_ranking(game_session, namespace_name, ranking_name, score, me
         request.namespace_name = namespace_name
         request.ranking_name = ranking_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.score = score
         request.metadata = metadata
         return await _rest_client.put_subscribe_ranking_score(request)

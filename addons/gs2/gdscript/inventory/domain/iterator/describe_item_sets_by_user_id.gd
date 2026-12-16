@@ -49,6 +49,17 @@ func load() -> Gs2AsyncResult:
     var result = []
     _page_token = null
     _last = false
+    _gs2.cache.mark_list_cached_if_user_data_loaded(
+        "Gs2InventoryItemSet",
+        Gs2InventoryItemSetCache.cache_parent_key(
+            namespace_name,
+            user_id,
+            inventory_name,
+            null
+        ),
+        user_id,
+        null
+    )
     var cached = _gs2.cache.try_get_list(
         "Gs2InventoryItemSet",
         

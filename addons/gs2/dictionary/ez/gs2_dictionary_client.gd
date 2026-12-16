@@ -52,6 +52,7 @@ func get_entry(game_session, namespace_name, entry_model_name) -> Gs2AsyncResult
         var request = Gs2DictionaryGetEntryRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.entry_model_name = entry_model_name
         return await _rest_client.get_entry(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -65,6 +66,7 @@ func get_entry_with_signature(game_session, namespace_name, entry_model_name, ke
         var request = Gs2DictionaryGetEntryWithSignatureRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.entry_model_name = entry_model_name
         request.key_id = key_id
         return await _rest_client.get_entry_with_signature(request)
@@ -79,6 +81,7 @@ func list_entries(game_session, namespace_name, limit = null, page_token = null)
         var request = Gs2DictionaryDescribeEntriesRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.limit = limit
         request.page_token = page_token
         return await _rest_client.describe_entries(request)
@@ -93,6 +96,7 @@ func add_likes(game_session, namespace_name, entry_model_names = null) -> Gs2Asy
         var request = Gs2DictionaryAddLikesRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.entry_model_names = null if entry_model_names == null else entry_model_names.map(func(v): return v)
         return await _rest_client.add_likes(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -106,6 +110,7 @@ func delete_likes(game_session, namespace_name, entry_model_names = null) -> Gs2
         var request = Gs2DictionaryDeleteLikesRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.entry_model_names = null if entry_model_names == null else entry_model_names.map(func(v): return v)
         return await _rest_client.delete_likes(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -119,6 +124,7 @@ func get_like(game_session, namespace_name, entry_model_name) -> Gs2AsyncResult:
         var request = Gs2DictionaryGetLikeRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.entry_model_name = entry_model_name
         return await _rest_client.get_like(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -132,6 +138,7 @@ func list_likes(game_session, namespace_name, limit = null, page_token = null) -
         var request = Gs2DictionaryDescribeLikesRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.limit = limit
         request.page_token = page_token
         return await _rest_client.describe_likes(request)

@@ -86,7 +86,7 @@ static func get_cache(
     time_offset
 ) -> Array:
     assert(user_id != null)
-    return cache.get_cache(
+    return cache.get_or_known_absent(
         "Gs2Ranking2GlobalRankingScore",
         cache_parent_key(
             namespace_name,
@@ -97,7 +97,10 @@ static func get_cache(
         cache_key(
             season,
             user_id
-        )
+        ),
+        user_id,
+        time_offset,
+        season != null
     )
 
 

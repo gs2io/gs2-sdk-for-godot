@@ -60,7 +60,7 @@ static func fetch(
                 target_user_id,
                 time_offset
             )
-            if async_result.error.errors.size() != 0 and async_result.error.errors[0].component == "sendFriendRequest":
+            if async_result.error.errors.size() != 0 and async_result.error.errors[0].component in ["targetUserId", "sendBox"]:
                 return Gs2AsyncResult.new(null, null)
         return async_result
     put_cache(

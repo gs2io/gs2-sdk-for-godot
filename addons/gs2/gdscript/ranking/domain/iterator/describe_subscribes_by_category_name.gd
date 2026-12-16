@@ -47,6 +47,18 @@ func _init(
 func load() -> Gs2AsyncResult:
     var result = []
     _last = false
+    _gs2.cache.mark_list_cached_if_user_data_loaded(
+        "Gs2RankingSubscribeUser",
+        Gs2RankingSubscribeUserCache.cache_parent_key(
+            namespace_name,
+            user_id,
+            category_name,
+            null,
+            null if access_token == null else access_token.time_offset
+        ),
+        user_id,
+        null if access_token == null else access_token.time_offset
+    )
     var cached = _gs2.cache.try_get_list(
         "Gs2RankingSubscribeUser",
         

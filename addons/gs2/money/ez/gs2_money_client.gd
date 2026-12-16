@@ -29,6 +29,7 @@ func get_(game_session, namespace_name, slot) -> Gs2AsyncResult:
         var request = Gs2MoneyGetWalletRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.slot = slot
         return await _rest_client.get_wallet(request)
     var async_result = await _connection.run(game_session, request_action)
@@ -42,6 +43,7 @@ func withdraw(game_session, namespace_name, slot, count, paid_only = null) -> Gs
         var request = Gs2MoneyWithdrawRequest.new()
         request.namespace_name = namespace_name
         request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
         request.slot = slot
         request.count = count
         request.paid_only = paid_only
