@@ -45,6 +45,57 @@ static func set_list_cached(
     return false
 
 
+# ネームスペースのマスターデータを丸ごと入れ替え、明示的に消すまで残す。戻り値は入れた件数。
+# 購読者への通知は callbacks に足すので、全部入れ替えてから呼ぶ
+static func replace_master_data(
+    cache: Gs2CacheDatabase,
+    namespace_name: String,
+    entries: Array,
+    callbacks: Array
+) -> int:
+    var prefix = "megaField:" + namespace_name + ":"
+    var loaded = 0
+    loaded += cache.replace_lists("Gs2MegaFieldAreaModel", prefix, _master_data_items(entries, "areaModel", func(payload):
+        var item = Gs2MegaFieldAreaModel.from_dict(payload)
+        return [
+            Gs2MegaFieldAreaModelCache.cache_parent_key(
+                namespace_name,
+                null
+            ),
+            Gs2MegaFieldAreaModelCache.cache_key(
+                item.name
+            ),
+            item,
+        ]), callbacks)
+    loaded += cache.replace_lists("Gs2MegaFieldLayerModel", prefix, _master_data_items(entries, "layerModel", func(payload):
+        var item = Gs2MegaFieldLayerModel.from_dict(payload)
+        return [
+            Gs2MegaFieldLayerModelCache.cache_parent_key(
+                namespace_name,
+                Gs2MegaFieldLayerModel.get_area_model_name_from_grn(item.layer_model_id),
+                null
+            ),
+            Gs2MegaFieldLayerModelCache.cache_key(
+                item.name
+            ),
+            item,
+        ]), callbacks)
+    return loaded
+
+
+# 読めないモデルが混ざった種別は、欠けた一覧を全件と見せないように空にして、今までどおり問い合わせさせる
+static func _master_data_items(entries: Array, kind: String, to_item: Callable) -> Array:
+    var items = []
+    for entry in entries:
+        if entry.kind != kind:
+            continue
+        var payload = _parse(entry.payload)
+        if not payload is Dictionary:
+            return []
+        items.append(to_item.call(payload))
+    return items
+
+
 static func put_cache(
     cache: Gs2CacheDatabase,
     user_id,

@@ -122,6 +122,10 @@ func load_user_data(access_token) -> Gs2AsyncResult:
     return await service_domain("Gs2Distributor").load_user_data(access_token)
 
 
+func load_master_data(targets: Array) -> Gs2AsyncResult:
+    return await service_domain("Gs2Distributor").load_master_data(targets)
+
+
 static func user_data_service_class_prefix(service: String) -> String:
     var prefix = "Gs2"
     for part in service.split("_"):
@@ -147,6 +151,15 @@ func set_list_cached(service, time_offset, kind, parent_key) -> bool:
     if service_cache == null or not _script_has_method(service_cache, "set_list_cached"):
         return false
     return service_cache.set_list_cached(cache, time_offset, kind, parent_key)
+
+
+func replace_master_data(service, namespace_name, entries: Array, callbacks: Array) -> int:
+    if service == null or namespace_name == null:
+        return 0
+    var service_cache = Gs2ClassRegistry.resolve(user_data_service_class_prefix(service) + "ServiceCache")
+    if service_cache == null or not _script_has_method(service_cache, "replace_master_data"):
+        return 0
+    return service_cache.replace_master_data(cache, namespace_name, entries, callbacks)
 
 
 static func _script_has_method(script, method_name: String) -> bool:

@@ -17,6 +17,9 @@ extends RefCounted
 
 const DEFAULT_CACHE_MINUTES = 60
 
+# replace_lists で入れた一覧の期限（int の最大値）。期限では消えない
+const PINNED_UNTIL = 9223372036854775807
+
 # {type_name: {parent_key: {key: [obj, ttl]}}}
 var _cache: Dictionary = {}
 # {type_name: {parent_key: {key: {callback_id: [subscribe: Callable, re_fetch: Callable]}}}}
@@ -171,6 +174,8 @@ func put_if_known_absent(type_name: String, parent_key: String, key: String, obj
 
 
 func set_list_cached(type_name: String, parent_key: String, list_cache_context = null) -> void:
+    if _is_list_pinned(type_name, parent_key):
+        return
     _list_cached.get_or_add(type_name, {})[parent_key] = true
     _list_cached_until.get_or_add(type_name, {})[parent_key] = default_ttl()
     if _deleted_from_list_cache.has(type_name):
@@ -183,7 +188,71 @@ func set_list_cached(type_name: String, parent_key: String, list_cache_context =
         _call_subscribe(pair, list_cache(type_name, parent_key))
 
 
+# replace_lists で入れた一覧か。全件がそろっていて期限も無いので、ほかの応答に付いてきたモデルや、
+# 先に始まっていた一覧の取得では書き換えない
+func _is_list_pinned(type_name: String, parent_key: String) -> bool:
+    return _list_cached_until.get(type_name, {}).get(parent_key, 0) == PINNED_UNTIL
+
+
+# parent_key_prefix で始まる一覧を items（[parent_key, key, obj] の配列）で丸ごと入れ替え、明示的に消すまで残す。
+# items に無い一覧は未取得に戻す。戻り値は入れた件数。
+# 入れ替えの途中の姿を見せないように、通知は callbacks に足すだけで、呼び手が全部入れ替えてから呼ぶ
+func replace_lists(type_name: String, parent_key_prefix: String, items: Array, callbacks: Array) -> int:
+    var lists = {}
+    for item in items:
+        lists.get_or_add(item[0], {})[item[1]] = [item[2], PINNED_UNTIL]
+
+    var parent_keys = {}
+    for parents in [_cache, _list_cached, _list_cache_update_callback]:
+        for parent_key in parents.get(type_name, {}):
+            if parent_key.begins_with(parent_key_prefix) and not lists.has(parent_key):
+                parent_keys[parent_key] = true
+    for parent_key in parent_keys:
+        for key in _cache.get(type_name, {}).get(parent_key, {}):
+            for pair in _cache_update_callback.get(type_name, {}).get(parent_key, {}).get(key, {}).values():
+                callbacks.append(_call_re_fetch.bind(pair))
+        _forget_list(type_name, parent_key)
+        for pair in _list_cache_update_callback.get(type_name, {}).get(parent_key, {}).values():
+            callbacks.append(_call_re_fetch.bind(pair))
+
+    var count = 0
+    for parent_key in lists:
+        var before = _cache.get(type_name, {}).get(parent_key, {})
+        var after = lists[parent_key]
+        count += after.size()
+        _cache.get_or_add(type_name, {})[parent_key] = after
+        _list_cached.get_or_add(type_name, {})[parent_key] = true
+        _list_cached_until.get_or_add(type_name, {})[parent_key] = PINNED_UNTIL
+        _deleted_from_list_cache.get(type_name, {}).erase(parent_key)
+        _list_cache_update_required.get(type_name, {}).erase(parent_key)
+
+        var item_callbacks = _cache_update_callback.get(type_name, {}).get(parent_key, {})
+        var changed = false
+        for key in after:
+            if before.has(key) and before[key][0] != null and _equals(before[key][0], after[key][0]):
+                continue
+            changed = true
+            for pair in item_callbacks.get(key, {}).values():
+                callbacks.append(_call_subscribe.bind(pair, after[key][0]))
+        for key in before:
+            if after.has(key):
+                continue
+            changed = true
+            for pair in item_callbacks.get(key, {}).values():
+                callbacks.append(_call_re_fetch.bind(pair))
+        if changed:
+            for pair in _list_cache_update_callback.get(type_name, {}).get(parent_key, {}).values():
+                callbacks.append(_call_subscribe.bind(pair, list_cache(type_name, parent_key)))
+    return count
+
+
 func clear_list_cache(type_name: String, parent_key: String) -> void:
+    _forget_list(type_name, parent_key)
+    for pair in _list_cache_update_callback.get_or_add(type_name, {}).get_or_add(parent_key, {}).values():
+        _call_re_fetch(pair)
+
+
+func _forget_list(type_name: String, parent_key: String) -> void:
     if _cache.has(type_name) and _cache[type_name].has(parent_key):
         _cache[type_name][parent_key].clear()
     if _list_cached.has(type_name):
@@ -198,8 +267,6 @@ func clear_list_cache(type_name: String, parent_key: String) -> void:
         _deleted_from_list_cache[type_name].erase(parent_key)
     for loaded in _user_data_loaded.values():
         loaded["cleared"].get_or_add(type_name, {})[parent_key] = true
-    for pair in _list_cache_update_callback.get_or_add(type_name, {}).get_or_add(parent_key, {}).values():
-        _call_re_fetch(pair)
 
 
 func require_list_cache_update(type_name: String, parent_key: String) -> void:
@@ -220,6 +287,8 @@ func _is_list_cache_update_required(type_name: String, parent_key: String) -> bo
 
 
 func put(type_name: String, parent_key: String, key: String, obj, ttl: int = 0) -> void:
+    if _is_list_pinned(type_name, parent_key):
+        return
     if ttl == 0:
         ttl = default_ttl()
     var parent = _cache.get_or_add(type_name, {}).get_or_add(parent_key, {})
@@ -234,6 +303,9 @@ func put(type_name: String, parent_key: String, key: String, obj, ttl: int = 0) 
 
 
 func delete(type_name: String, parent_key: String, key: String) -> void:
+    if _is_list_pinned(type_name, parent_key):
+        # 1 件だけ消すと、欠けた一覧が期限なしで残る。一覧ごと取り直させる
+        clear_list_cache(type_name, parent_key)
     if _cache.has(type_name) and _cache[type_name].has(parent_key):
         _cache[type_name][parent_key].erase(key)
     if is_list_cached(type_name, parent_key) or not _user_data_loaded.is_empty():
@@ -275,6 +347,8 @@ func get_cache(type_name: String, parent_key: String, key: String) -> Array:
             return [obj, true]
         clear_list_cache(type_name, parent_key)
         delete(type_name, parent_key, key)
+    elif _is_list_pinned(type_name, parent_key):
+        return [null, true]
     return [null, false]
 
 

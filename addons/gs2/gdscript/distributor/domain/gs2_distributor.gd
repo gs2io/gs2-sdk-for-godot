@@ -211,6 +211,42 @@ func load_user_data(access_token) -> Gs2AsyncResult:
     return Gs2AsyncResult.new(loaded, null)
 
 
+# 指定したネームスペースのマスターデータをまとめて読み、キャッシュへ入れる。結果はキャッシュへ入れた件数。
+# 入れたモデルは期限で消えない。マスターデータを更新したときは、もう一度呼ぶと丸ごと入れ替わる。
+# targets: Array[Gs2DistributorMasterDataTarget]
+func load_master_data(targets: Array) -> Gs2AsyncResult:
+    if targets.is_empty():
+        return Gs2AsyncResult.new(0, null)
+    var entries = {}  # [service, namespace_name] -> [entry, ...]
+    for target in targets:
+        entries[[target.service, target.namespace_name]] = []
+    var page_token = null
+    while true:
+        var request = Gs2DistributorDescribeMasterDataRequest.new()
+        request.context_stack = _gs2.default_context_stack
+        request.targets = targets
+        request.page_token = page_token
+        var async_result = await _client.describe_master_data(request)
+        if async_result.error != null:
+            return async_result
+        var result = async_result.result
+        if result != null and result.items != null:
+            for entry in result.items:
+                if entry != null and entries.has([entry.service, entry.namespace_name]):
+                    entries[[entry.service, entry.namespace_name]].append(entry)
+        page_token = null if result == null else result.next_page_token
+        if page_token == null or page_token == "":
+            break
+    # 途中のページで失敗したら前のキャッシュを残すように、全部届いてから入れ替える
+    var loaded = 0
+    var callbacks = []
+    for target in entries:
+        loaded += _gs2.replace_master_data(target[0], target[1], entries[target], callbacks)
+    for callback in callbacks:
+        callback.call()
+    return Gs2AsyncResult.new(loaded, null)
+
+
 static func dispatch(
     gs2,
     access_token

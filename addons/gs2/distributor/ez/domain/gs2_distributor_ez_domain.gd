@@ -52,3 +52,8 @@ func namespace_(
 
 func load_user_data(game_session) -> Gs2AsyncResult:
     return await _domain.load_user_data(game_session.access_token)
+
+
+# targets: Array[Gs2DistributorEzMasterDataTarget]
+func load_master_data(targets: Array) -> Gs2AsyncResult:
+    return await _domain.load_master_data(targets.map(func(v): return v.to_model()))

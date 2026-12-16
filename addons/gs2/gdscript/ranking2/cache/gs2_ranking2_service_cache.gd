@@ -143,6 +143,68 @@ static func set_list_cached(
     return false
 
 
+# ネームスペースのマスターデータを丸ごと入れ替え、明示的に消すまで残す。戻り値は入れた件数。
+# 購読者への通知は callbacks に足すので、全部入れ替えてから呼ぶ
+static func replace_master_data(
+    cache: Gs2CacheDatabase,
+    namespace_name: String,
+    entries: Array,
+    callbacks: Array
+) -> int:
+    var prefix = "ranking2:" + namespace_name + ":"
+    var loaded = 0
+    loaded += cache.replace_lists("Gs2Ranking2GlobalRankingModel", prefix, _master_data_items(entries, "globalRankingModel", func(payload):
+        var item = Gs2Ranking2GlobalRankingModel.from_dict(payload)
+        return [
+            Gs2Ranking2GlobalRankingModelCache.cache_parent_key(
+                namespace_name,
+                null
+            ),
+            Gs2Ranking2GlobalRankingModelCache.cache_key(
+                item.name
+            ),
+            item,
+        ]), callbacks)
+    loaded += cache.replace_lists("Gs2Ranking2ClusterRankingModel", prefix, _master_data_items(entries, "clusterRankingModel", func(payload):
+        var item = Gs2Ranking2ClusterRankingModel.from_dict(payload)
+        return [
+            Gs2Ranking2ClusterRankingModelCache.cache_parent_key(
+                namespace_name,
+                null
+            ),
+            Gs2Ranking2ClusterRankingModelCache.cache_key(
+                item.name
+            ),
+            item,
+        ]), callbacks)
+    loaded += cache.replace_lists("Gs2Ranking2SubscribeRankingModel", prefix, _master_data_items(entries, "subscribeRankingModel", func(payload):
+        var item = Gs2Ranking2SubscribeRankingModel.from_dict(payload)
+        return [
+            Gs2Ranking2SubscribeRankingModelCache.cache_parent_key(
+                namespace_name,
+                null
+            ),
+            Gs2Ranking2SubscribeRankingModelCache.cache_key(
+                item.name
+            ),
+            item,
+        ]), callbacks)
+    return loaded
+
+
+# 読めないモデルが混ざった種別は、欠けた一覧を全件と見せないように空にして、今までどおり問い合わせさせる
+static func _master_data_items(entries: Array, kind: String, to_item: Callable) -> Array:
+    var items = []
+    for entry in entries:
+        if entry.kind != kind:
+            continue
+        var payload = _parse(entry.payload)
+        if not payload is Dictionary:
+            return []
+        items.append(to_item.call(payload))
+    return items
+
+
 static func put_cache(
     cache: Gs2CacheDatabase,
     user_id,

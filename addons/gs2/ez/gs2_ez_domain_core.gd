@@ -60,5 +60,9 @@ func load_user_data(game_session) -> Gs2AsyncResult:
     return await _gs2.load_user_data(game_session.access_token)
 
 
+func load_master_data(targets: Array) -> Gs2AsyncResult:
+    return await service_domain("Gs2DistributorEzDomain").load_master_data(targets)
+
+
 func clear_cache() -> void:
     _gs2.clear_cache()
