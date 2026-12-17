@@ -66,6 +66,9 @@ static func extract_error(message, status_code_) -> Gs2Exception:
         request_error.component = "unknown"
         request_error.message = message
         ret.errors.append(request_error)
+    # メンテナンスも 426。どのサービスの API でも起きるので、ここで詳細を見て分ける。
+    if status_code_ == 426 and Gs2MaintenanceException.is_maintenance(ret.errors):
+        return Gs2MaintenanceException.new(ret)
     return ret
 
 

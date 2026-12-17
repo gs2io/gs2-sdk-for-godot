@@ -25,6 +25,7 @@ var user_id: Variant:
 var project_token: Variant = null
 var warnings: Variant = null
 var errors: Variant = null
+var maintenances: Variant = null
 var body: Variant = null
 var signature: Variant = null
 
@@ -66,6 +67,8 @@ func check_version(
     domain.warnings = self.warnings
     self.errors = null if result == null else result.errors
     domain.errors = self.errors
+    self.maintenances = null if result == null else result.maintenances
+    domain.maintenances = self.maintenances
     # diff +++ start
     # すべての API でバージョンチェックを強制するネームスペースでは、結果のコンテキストスタックに証明が入っている。
     # 既定にして、以後のリクエストに付ける。

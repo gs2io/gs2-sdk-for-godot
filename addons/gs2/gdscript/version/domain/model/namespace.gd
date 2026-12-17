@@ -122,6 +122,33 @@ func delete(
     return Gs2AsyncResult.new(domain, null)
 
 
+func create_maintenance_model_master(
+    request: Gs2VersionCreateMaintenanceModelMasterRequest
+) -> Gs2AsyncResult:
+    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
+    request = request.with_namespace_name(namespace_name)
+    var async_result = await Gs2VersionCreateMaintenanceModelMasterMethodCache.invoke(
+        _gs2.cache,
+        null,
+        null,
+        request,
+        func(): return await _client.create_maintenance_model_master(request)
+    )
+    if async_result.error != null:
+        return async_result
+    var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
+    var ref = null if result == null else result.item
+    var domain = Gs2VersionMaintenanceModelMasterDomain.new(
+        _gs2,
+        namespace_name,
+        (null if ref == null else ref.name)
+    )
+    return Gs2AsyncResult.new(domain, null)
+
+
 func create_version_model_master(
     request: Gs2VersionCreateVersionModelMasterRequest
 ) -> Gs2AsyncResult:
@@ -224,6 +251,119 @@ func access_token(
         _gs2,
         namespace_name,
         access_token_
+    )
+
+
+func maintenance_models(
+) -> Gs2VersionDescribeMaintenanceModelsIterator:
+    return Gs2VersionDescribeMaintenanceModelsIterator.new(
+        _gs2,
+        _client,
+        namespace_name
+    )
+
+
+func subscribe_maintenance_models(
+    callback: Callable
+) -> int:
+    return _gs2.cache.list_subscribe(
+        "Gs2VersionMaintenanceModel",
+        Gs2VersionMaintenanceModelCache.cache_parent_key(
+            namespace_name,
+            null
+        ),
+        callback
+    )
+
+
+func unsubscribe_maintenance_models(
+    callback_id: int
+) -> void:
+    _gs2.cache.list_unsubscribe(
+        "Gs2VersionMaintenanceModel",
+        Gs2VersionMaintenanceModelCache.cache_parent_key(
+            namespace_name,
+            null
+        ),
+        callback_id
+    )
+
+
+func invalidate_maintenance_models(
+) -> void:
+    _gs2.cache.clear_list_cache(
+        "Gs2VersionMaintenanceModel",
+        Gs2VersionMaintenanceModelCache.cache_parent_key(
+            namespace_name,
+            null
+        )
+    )
+func maintenance_model(
+    maintenance_name
+) -> Gs2VersionMaintenanceModelDomain:
+    return Gs2VersionMaintenanceModelDomain.new(
+        _gs2,
+        namespace_name,
+        maintenance_name
+    )
+
+
+func maintenance_model_masters(
+    name_prefix = null
+) -> Gs2VersionDescribeMaintenanceModelMastersIterator:
+    return Gs2VersionDescribeMaintenanceModelMastersIterator.new(
+        _gs2,
+        _client,
+        namespace_name,
+        name_prefix
+    )
+
+
+func subscribe_maintenance_model_masters(
+    callback: Callable,
+    name_prefix = null
+) -> int:
+    return _gs2.cache.list_subscribe(
+        "Gs2VersionMaintenanceModelMaster",
+        Gs2VersionMaintenanceModelMasterCache.cache_parent_key(
+            namespace_name,
+            null
+        ),
+        callback
+    )
+
+
+func unsubscribe_maintenance_model_masters(
+    callback_id: int,
+    name_prefix = null
+) -> void:
+    _gs2.cache.list_unsubscribe(
+        "Gs2VersionMaintenanceModelMaster",
+        Gs2VersionMaintenanceModelMasterCache.cache_parent_key(
+            namespace_name,
+            null
+        ),
+        callback_id
+    )
+
+
+func invalidate_maintenance_model_masters(
+    name_prefix = null
+) -> void:
+    _gs2.cache.clear_list_cache(
+        "Gs2VersionMaintenanceModelMaster",
+        Gs2VersionMaintenanceModelMasterCache.cache_parent_key(
+            namespace_name,
+            null
+        )
+    )
+func maintenance_model_master(
+    maintenance_name
+) -> Gs2VersionMaintenanceModelMasterDomain:
+    return Gs2VersionMaintenanceModelMasterDomain.new(
+        _gs2,
+        namespace_name,
+        maintenance_name
     )
 
 

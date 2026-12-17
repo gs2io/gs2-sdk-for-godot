@@ -373,6 +373,106 @@ func get_version_model(request: Gs2VersionGetVersionModelRequest) -> Gs2AsyncRes
     return Gs2AsyncResult.new(Gs2VersionGetVersionModelResult.from_dict(response.body), null)
 
 
+func create_maintenance_model_master(request: Gs2VersionCreateMaintenanceModelMasterRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.name != null:
+        body["name"] = request.name
+    if request.description != null:
+        body["description"] = request.description
+    if request.metadata != null:
+        body["metadata"] = request.metadata
+    if request.schedule_event_id != null:
+        body["scheduleEventId"] = request.schedule_event_id
+    if request.deny_security_policy_id != null:
+        body["denySecurityPolicyId"] = request.deny_security_policy_id
+    if request.allow_user_ids != null:
+        body["allowUserIds"] = request.allow_user_ids
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("version", "maintenanceModelMaster", "createMaintenanceModelMaster", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2VersionCreateMaintenanceModelMasterResult.from_dict(response.body), null)
+
+
+func get_maintenance_model_master(request: Gs2VersionGetMaintenanceModelMasterRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.maintenance_name != null:
+        body["maintenanceName"] = request.maintenance_name
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("version", "maintenanceModelMaster", "getMaintenanceModelMaster", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2VersionGetMaintenanceModelMasterResult.from_dict(response.body), null)
+
+
+func update_maintenance_model_master(request: Gs2VersionUpdateMaintenanceModelMasterRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.maintenance_name != null:
+        body["maintenanceName"] = request.maintenance_name
+    if request.description != null:
+        body["description"] = request.description
+    if request.metadata != null:
+        body["metadata"] = request.metadata
+    if request.schedule_event_id != null:
+        body["scheduleEventId"] = request.schedule_event_id
+    if request.deny_security_policy_id != null:
+        body["denySecurityPolicyId"] = request.deny_security_policy_id
+    if request.allow_user_ids != null:
+        body["allowUserIds"] = request.allow_user_ids
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("version", "maintenanceModelMaster", "updateMaintenanceModelMaster", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2VersionUpdateMaintenanceModelMasterResult.from_dict(response.body), null)
+
+
+func delete_maintenance_model_master(request: Gs2VersionDeleteMaintenanceModelMasterRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.maintenance_name != null:
+        body["maintenanceName"] = request.maintenance_name
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("version", "maintenanceModelMaster", "deleteMaintenanceModelMaster", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2VersionDeleteMaintenanceModelMasterResult.from_dict(response.body), null)
+
+
+func get_maintenance_model(request: Gs2VersionGetMaintenanceModelRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.maintenance_name != null:
+        body["maintenanceName"] = request.maintenance_name
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("version", "maintenanceModel", "getMaintenanceModel", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2VersionGetMaintenanceModelResult.from_dict(response.body), null)
+
+
 func accept(request: Gs2VersionAcceptRequest) -> Gs2AsyncResult:
     var body = {}
     if request.namespace_name != null:

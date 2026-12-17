@@ -15,6 +15,11 @@ class_name Gs2AccountAuthenticator
 extends RefCounted
 
 
+## バージョンチェックの時点で実施中のメンテナンス（Array[Gs2VersionEzMaintenance]）。一部の API だけを止める
+## ものも知らせる（ゲームが止めている機能を隠せる）。すべての API を止めるものがあれば、認証は
+## Gs2MaintenanceException で失敗する。
+signal maintenance_detected(maintenances: Array)
+
 var need_re_authentication: bool = false
 
 var _account_namespace_name: Variant = null
@@ -92,6 +97,11 @@ func authentication(connection: Gs2Connection, user_id: String, password: String
         )
         if version_result.error != null:
             return Gs2AsyncResult.new(null, version_result.error)
+        var maintenances: Array = []
+        if version_result.result != null and version_result.result.maintenances != null:
+            maintenances = version_result.result.maintenances
+        if not maintenances.is_empty():
+            maintenance_detected.emit(maintenances.map(func(v): return Gs2VersionEzMaintenance.from_model(v)))
         if version_result.result != null and version_result.result.errors != null \
                 and not version_result.result.errors.is_empty():
             var version_error = Gs2UnauthorizedException.new()
@@ -101,9 +111,17 @@ func authentication(connection: Gs2Connection, user_id: String, password: String
             request_error.message = "version.version.check.error.failed"
             version_error.errors.append(request_error)
             return Gs2AsyncResult.new(null, version_error)
+        if maintenances.any(func(v): return v != null and v.stops_all_apis == true):
+            var maintenance_error = Gs2MaintenanceException.new()
+            maintenance_error.status_code = 426
+            var maintenance_request_error = Gs2RequestError.new()
+            maintenance_request_error.component = "version"
+            maintenance_request_error.message = "version.maintenance.check.error.maintenance"
+            maintenance_error.errors.append(maintenance_request_error)
+            return Gs2AsyncResult.new(null, maintenance_error)
         if version_result.result != null and version_result.result.project_token != null:
             connection.update_project_token(version_result.result.project_token)
-        # すべての API でバージョンチェックを強制するネームスペースでは、結果のコンテキストスタックに証明が入っている。
+        # すべての API でバージョンチェックを強制するか、メンテナンスモデルがあるネームスペースでは、結果のコンテキストスタックに証明が入っている。
         # 認証器はドメインの外で呼ぶので、ドメインが共有するセッションに置く（ドメインは自分の既定が無いあいだ使う）。
         var new_context_stack = null if version_result.result == null else version_result.result.new_context_stack
         if new_context_stack != null and new_context_stack != "":

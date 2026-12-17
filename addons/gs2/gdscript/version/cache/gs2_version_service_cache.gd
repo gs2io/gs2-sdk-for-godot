@@ -293,6 +293,69 @@ static func put_cache(
             Gs2VersionGetVersionModelRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "describeMaintenanceModelMasters":
+        Gs2VersionDescribeMaintenanceModelMastersMethodCache.put_cache(
+            Gs2VersionDescribeMaintenanceModelMastersResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2VersionDescribeMaintenanceModelMastersRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "createMaintenanceModelMaster":
+        Gs2VersionCreateMaintenanceModelMasterMethodCache.put_cache(
+            Gs2VersionCreateMaintenanceModelMasterResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2VersionCreateMaintenanceModelMasterRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "getMaintenanceModelMaster":
+        Gs2VersionGetMaintenanceModelMasterMethodCache.put_cache(
+            Gs2VersionGetMaintenanceModelMasterResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2VersionGetMaintenanceModelMasterRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "updateMaintenanceModelMaster":
+        Gs2VersionUpdateMaintenanceModelMasterMethodCache.put_cache(
+            Gs2VersionUpdateMaintenanceModelMasterResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2VersionUpdateMaintenanceModelMasterRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "deleteMaintenanceModelMaster":
+        Gs2VersionDeleteMaintenanceModelMasterMethodCache.put_cache(
+            Gs2VersionDeleteMaintenanceModelMasterResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2VersionDeleteMaintenanceModelMasterRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "describeMaintenanceModels":
+        Gs2VersionDescribeMaintenanceModelsMethodCache.put_cache(
+            Gs2VersionDescribeMaintenanceModelsResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2VersionDescribeMaintenanceModelsRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "getMaintenanceModel":
+        Gs2VersionGetMaintenanceModelMethodCache.put_cache(
+            Gs2VersionGetMaintenanceModelResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2VersionGetMaintenanceModelRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "describeAcceptVersions":
         Gs2VersionDescribeAcceptVersionsMethodCache.put_cache(
             Gs2VersionDescribeAcceptVersionsResult.from_dict(_parse(result_payload)),

@@ -27,6 +27,9 @@ var warnings: Variant:
 var errors: Variant:
     get:
         return null if _domain.errors == null else _domain.errors.map(func(v): return Gs2VersionEzStatus.from_model(v))
+var maintenances: Variant:
+    get:
+        return null if _domain.maintenances == null else _domain.maintenances.map(func(v): return Gs2VersionEzMaintenance.from_model(v))
 var body: Variant:
     get:
         return _domain.body

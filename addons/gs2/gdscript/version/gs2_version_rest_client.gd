@@ -486,6 +486,157 @@ func get_version_model(request: Gs2VersionGetVersionModelRequest) -> Gs2AsyncRes
     return Gs2AsyncResult.new(Gs2VersionGetVersionModelResult.from_dict(response.body), null)
 
 
+func describe_maintenance_model_masters(request: Gs2VersionDescribeMaintenanceModelMastersRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "version").replace("{region}", session.region) + "/{namespaceName}/master/maintenance"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    var headers = create_authorized_headers()
+    var query_strings = {}
+    if request.context_stack != null:
+        query_strings["contextStack"] = request.context_stack
+    if request.name_prefix != null:
+        query_strings["namePrefix"] = request.name_prefix
+    if request.page_token != null:
+        query_strings["pageToken"] = request.page_token
+    if request.limit != null:
+        query_strings["limit"] = request.limit
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("GET", url, headers, query_strings, null)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2VersionDescribeMaintenanceModelMastersResult.from_dict(response.body), null)
+
+
+func create_maintenance_model_master(request: Gs2VersionCreateMaintenanceModelMasterRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "version").replace("{region}", session.region) + "/{namespaceName}/master/maintenance"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.name != null:
+        body["name"] = request.name
+    if request.description != null:
+        body["description"] = request.description
+    if request.metadata != null:
+        body["metadata"] = request.metadata
+    if request.schedule_event_id != null:
+        body["scheduleEventId"] = request.schedule_event_id
+    if request.deny_security_policy_id != null:
+        body["denySecurityPolicyId"] = request.deny_security_policy_id
+    if request.allow_user_ids != null:
+        body["allowUserIds"] = request.allow_user_ids
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2VersionCreateMaintenanceModelMasterResult.from_dict(response.body), null)
+
+
+func get_maintenance_model_master(request: Gs2VersionGetMaintenanceModelMasterRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "version").replace("{region}", session.region) + "/{namespaceName}/master/maintenance/{maintenanceName}"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{maintenanceName}", "null" if (request.maintenance_name == null or str(request.maintenance_name) == "") else str(request.maintenance_name))
+    var headers = create_authorized_headers()
+    var query_strings = {}
+    if request.context_stack != null:
+        query_strings["contextStack"] = request.context_stack
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("GET", url, headers, query_strings, null)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2VersionGetMaintenanceModelMasterResult.from_dict(response.body), null)
+
+
+func update_maintenance_model_master(request: Gs2VersionUpdateMaintenanceModelMasterRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "version").replace("{region}", session.region) + "/{namespaceName}/master/maintenance/{maintenanceName}"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{maintenanceName}", "null" if (request.maintenance_name == null or str(request.maintenance_name) == "") else str(request.maintenance_name))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.description != null:
+        body["description"] = request.description
+    if request.metadata != null:
+        body["metadata"] = request.metadata
+    if request.schedule_event_id != null:
+        body["scheduleEventId"] = request.schedule_event_id
+    if request.deny_security_policy_id != null:
+        body["denySecurityPolicyId"] = request.deny_security_policy_id
+    if request.allow_user_ids != null:
+        body["allowUserIds"] = request.allow_user_ids
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("PUT", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2VersionUpdateMaintenanceModelMasterResult.from_dict(response.body), null)
+
+
+func delete_maintenance_model_master(request: Gs2VersionDeleteMaintenanceModelMasterRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "version").replace("{region}", session.region) + "/{namespaceName}/master/maintenance/{maintenanceName}"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{maintenanceName}", "null" if (request.maintenance_name == null or str(request.maintenance_name) == "") else str(request.maintenance_name))
+    var headers = create_authorized_headers()
+    var query_strings = {}
+    if request.context_stack != null:
+        query_strings["contextStack"] = request.context_stack
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("DELETE", url, headers, query_strings, null)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2VersionDeleteMaintenanceModelMasterResult.from_dict(response.body), null)
+
+
+func describe_maintenance_models(request: Gs2VersionDescribeMaintenanceModelsRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "version").replace("{region}", session.region) + "/{namespaceName}/maintenance"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    var headers = create_authorized_headers()
+    var query_strings = {}
+    if request.context_stack != null:
+        query_strings["contextStack"] = request.context_stack
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("GET", url, headers, query_strings, null)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2VersionDescribeMaintenanceModelsResult.from_dict(response.body), null)
+
+
+func get_maintenance_model(request: Gs2VersionGetMaintenanceModelRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "version").replace("{region}", session.region) + "/{namespaceName}/maintenance/{maintenanceName}"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{maintenanceName}", "null" if (request.maintenance_name == null or str(request.maintenance_name) == "") else str(request.maintenance_name))
+    var headers = create_authorized_headers()
+    var query_strings = {}
+    if request.context_stack != null:
+        query_strings["contextStack"] = request.context_stack
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("GET", url, headers, query_strings, null)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2VersionGetMaintenanceModelResult.from_dict(response.body), null)
+
+
 func describe_accept_versions(request: Gs2VersionDescribeAcceptVersionsRequest) -> Gs2AsyncResult:
     var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "version").replace("{region}", session.region) + "/{namespaceName}/user/me/acceptVersion"
     url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
