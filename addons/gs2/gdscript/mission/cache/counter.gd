@@ -11,7 +11,6 @@
 # on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
 # express or implied. See the License for the specific language governing
 # permissions and limitations under the License.
-# deny overwrite
 class_name Gs2MissionCounterCache
 extends RefCounted
 
@@ -98,10 +97,8 @@ static func put_cache(
     namespace_name,
     user_id,
     counter_name,
-    time_offset
-    # diff +++ start
-    , keep_completes = false
-    # diff +++ end
+    time_offset,
+    keep_completes = false
 ) -> void:
     assert(user_id != null)
     var pair = get_cache(
@@ -136,18 +133,9 @@ static func put_cache(
         item,
         ttl
     )
-    # diff +++ start
-    if keep_completes:
-        return
-    cache.clear_list_cache(
-        "Gs2MissionComplete",
-        Gs2MissionCompleteCache.cache_parent_key(
-            namespace_name,
-            user_id,
-            time_offset
-        )
-    )
-    # diff +++ end
+    # A standalone counter cannot say which groups changed.
+    if not keep_completes:
+        cache.clear_list_cache("Gs2MissionComplete", Gs2MissionCompleteCache.cache_parent_key(namespace_name, user_id, time_offset))
 
 
 static func put_user_data(
@@ -163,11 +151,8 @@ static func put_user_data(
         namespace_name,
         user_id,
         item.name,
-        time_offset
-        # diff +++ start
-        # The bulk load carries the completes as well, in either order.
-        , true
-        # diff +++ end
+        time_offset,
+        true # keep_completes
     )
     return cache_parent_key(
         namespace_name,

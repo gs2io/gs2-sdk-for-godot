@@ -303,6 +303,15 @@ func put(type_name: String, parent_key: String, key: String, obj, ttl: int = 0) 
 
 
 func delete(type_name: String, parent_key: String, key: String) -> void:
+    delete_unless(type_name, parent_key, key, Callable())
+
+
+func delete_unless(type_name: String, parent_key: String, key: String, keep: Callable) -> void:
+    if keep.is_valid():
+        # get_cache() already triggers a refetch on expiry.
+        var entry = _cache.get(type_name, {}).get(parent_key, {}).get(key)
+        if entry != null and entry[1] >= now_ms() and entry[0] != null and keep.call(entry[0]):
+            return
     if _is_list_pinned(type_name, parent_key):
         # 1 件だけ消すと、欠けた一覧が期限なしで残る。一覧ごと取り直させる
         clear_list_cache(type_name, parent_key)

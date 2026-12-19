@@ -31,7 +31,8 @@ static func put_cache(
             request.namespace_name,
             user_id,
             request.counter_name,
-            time_offset
+            time_offset,
+            true # keep_completes
         )
     for item in (result.changed_completes if result.changed_completes != null else []):
         Gs2MissionCompleteCache.put_cache(

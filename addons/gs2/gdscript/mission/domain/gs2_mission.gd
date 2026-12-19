@@ -487,16 +487,14 @@ func handle_notification(
         if notification == null:
             return
         var n = notification
-        _gs2.cache.delete(
+        _gs2.cache.delete_unless(
             "Gs2MissionComplete",
-            Gs2MissionCompleteCache.cache_parent_key(
-                n.namespace_name,
-                n.user_id,
-                null
-            ),
-            Gs2MissionCompleteCache.cache_key(
-                n.group_name
-            )
+            Gs2MissionCompleteCache.cache_parent_key(n.namespace_name, n.user_id, null),
+            Gs2MissionCompleteCache.cache_key(n.group_name),
+            func(complete):
+                return (n.task_name != null and n.task_name != ""
+                    and (complete.next_reset_at == null or complete.next_reset_at > Gs2CacheDatabase.now_ms())
+                    and complete.completed_mission_task_names != null and n.task_name in complete.completed_mission_task_names)
         )
         complete_notification.emit(notification)
         return
