@@ -37,6 +37,7 @@ var formation: Gs2FormationEzDomain
 var freeze: Gs2FreezeEzDomain
 var friend: Gs2FriendEzDomain
 var gateway: Gs2GatewayEzDomain
+var global_counter: Gs2GlobalCounterEzDomain
 var grade: Gs2GradeEzDomain
 var guard: Gs2GuardEzDomain
 var guild: Gs2GuildEzDomain
@@ -96,6 +97,7 @@ func _init(connection_: Gs2Connection, distributor_namespace_name = null):
     freeze = service_domain("Gs2FreezeEzDomain")
     friend = service_domain("Gs2FriendEzDomain")
     gateway = service_domain("Gs2GatewayEzDomain")
+    global_counter = service_domain("Gs2GlobalCounterEzDomain")
     grade = service_domain("Gs2GradeEzDomain")
     guard = service_domain("Gs2GuardEzDomain")
     guild = service_domain("Gs2GuildEzDomain")

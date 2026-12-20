@@ -327,6 +327,15 @@ static func put_cache(
             Gs2StateMachineDeleteStatusByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "restoreStatusByUserId":
+        Gs2StateMachineRestoreStatusByUserIdMethodCache.put_cache(
+            Gs2StateMachineRestoreStatusByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2StateMachineRestoreStatusByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "exitStateMachine":
         Gs2StateMachineExitStateMachineMethodCache.put_cache(
             Gs2StateMachineExitStateMachineResult.from_dict(_parse(result_payload)),

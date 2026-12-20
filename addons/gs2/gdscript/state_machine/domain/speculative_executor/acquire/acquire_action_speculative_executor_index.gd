@@ -35,4 +35,13 @@ static func execute(
             access_token,
             request
         )
+    if Gs2StateMachineRestoreStatusByUserIdSpeculativeExecutor.action() == acquire_action.action:
+        var request = Gs2StateMachineRestoreStatusByUserIdRequest.from_dict(JSON.parse_string(acquire_action.request))
+        if rate_value != 1:
+            request = Gs2StateMachineStatusRestoreStatusByUserIdExecutable.rate(request, rate_value)
+        return await Gs2StateMachineRestoreStatusByUserIdSpeculativeExecutor.execute(
+            gs2,
+            access_token,
+            request
+        )
     return Gs2AsyncResult.new(null, null)

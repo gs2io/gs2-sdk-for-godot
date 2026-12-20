@@ -16,6 +16,8 @@ extends RefCounted
 
 
 static func consume_action_to_request(action: Gs2ConsumeAction):
+    if action.action == "Gs2StateMachine:DeleteStatusByUserId":
+        return Gs2StateMachineDeleteStatusByUserIdRequest.from_dict(JSON.parse_string(action.request))
     push_error("unknown action %s" % str(action.action))
     return null
 
@@ -28,5 +30,7 @@ static func verify_action_to_request(action: Gs2VerifyAction):
 static func acquire_action_to_request(action: Gs2AcquireAction):
     if action.action == "Gs2StateMachine:StartStateMachineByUserId":
         return Gs2StateMachineStartStateMachineByUserIdRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2StateMachine:RestoreStatusByUserId":
+        return Gs2StateMachineRestoreStatusByUserIdRequest.from_dict(JSON.parse_string(action.request))
     push_error("unknown action %s" % str(action.action))
     return null

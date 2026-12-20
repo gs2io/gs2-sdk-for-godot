@@ -32,6 +32,7 @@ var formation: Gs2Formation
 var freeze: Gs2Freeze
 var friend: Gs2Friend
 var gateway: Gs2Gateway
+var global_counter: Gs2GlobalCounter
 var grade: Gs2Grade
 var guard: Gs2Guard
 var guild: Gs2Guild
@@ -90,6 +91,7 @@ func _init(
     freeze = service_domain("Gs2Freeze")
     friend = service_domain("Gs2Friend")
     gateway = service_domain("Gs2Gateway")
+    global_counter = service_domain("Gs2GlobalCounter")
     grade = service_domain("Gs2Grade")
     guard = service_domain("Gs2Guard")
     guild = service_domain("Gs2Guild")

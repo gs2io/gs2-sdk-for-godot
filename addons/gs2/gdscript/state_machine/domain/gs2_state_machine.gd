@@ -259,6 +259,9 @@ func namespace_(
 static var start_state_machine_by_user_id_complete_callbacks: Array = []
 
 
+static var restore_status_by_user_id_complete_callbacks: Array = []
+
+
 func update_cache_from_stamp_sheet(
     transaction_id,
     time_offset,
@@ -280,7 +283,24 @@ func update_cache_from_stamp_sheet(
             if callback is Callable and callback.is_valid():
                 callback.call(transaction_id, request_model, result_model)
         return
+    if method == "RestoreStatusByUserId":
+        var request_model = Gs2StateMachineRestoreStatusByUserIdRequest.from_dict(JSON.parse_string(request))
+        var result_model = Gs2StateMachineRestoreStatusByUserIdResult.from_dict(JSON.parse_string(result))
+        Gs2StateMachineRestoreStatusByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in restore_status_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(transaction_id, request_model, result_model)
+        return
     pass
+
+
+static var delete_status_by_user_id_complete_callbacks: Array = []
 
 
 func update_cache_from_stamp_task(
@@ -290,6 +310,20 @@ func update_cache_from_stamp_task(
     request,
     result
 ) -> void:
+    if method == "DeleteStatusByUserId":
+        var request_model = Gs2StateMachineDeleteStatusByUserIdRequest.from_dict(JSON.parse_string(request))
+        var result_model = Gs2StateMachineDeleteStatusByUserIdResult.from_dict(JSON.parse_string(result))
+        Gs2StateMachineDeleteStatusByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in delete_status_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(task_id, request_model, result_model)
+        return
     pass
 
 
@@ -310,6 +344,20 @@ func update_cache_from_job_result(
             request_model
         )
         for callback in start_state_machine_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(job.job_id, request_model, result_model)
+        return
+    if method == "restore_status_by_user_id":
+        var request_model = Gs2StateMachineRestoreStatusByUserIdRequest.from_dict(JSON.parse_string(job.args))
+        var result_model = Gs2StateMachineRestoreStatusByUserIdResult.from_dict(JSON.parse_string(result.result))
+        Gs2StateMachineRestoreStatusByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in restore_status_by_user_id_complete_callbacks:
             if callback is Callable and callback.is_valid():
                 callback.call(job.job_id, request_model, result_model)
         return

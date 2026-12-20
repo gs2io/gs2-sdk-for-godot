@@ -61,6 +61,35 @@ func start_state_machine(
     return Gs2AsyncResult.new(domain, null)
 
 
+func restore_status(
+    request: Gs2StateMachineRestoreStatusByUserIdRequest
+) -> Gs2AsyncResult:
+    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
+    request = request.with_namespace_name(namespace_name)
+    request = request.with_user_id(user_id)
+    var async_result = await Gs2StateMachineRestoreStatusByUserIdMethodCache.invoke(
+        _gs2.cache,
+        user_id,
+        null,
+        request,
+        func(): return await _client.restore_status_by_user_id(request)
+    )
+    if async_result.error != null:
+        return async_result
+    var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, null)
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
+    var ref = null if result == null else result.item
+    var domain = Gs2StateMachineStatusDomain.new(
+        _gs2,
+        namespace_name,
+        (null if ref == null else ref.user_id),
+        (null if ref == null else ref.name)
+    )
+    return Gs2AsyncResult.new(domain, null)
+
+
 func statuses(
     status = null,
     time_offset_token = null

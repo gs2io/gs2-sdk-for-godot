@@ -678,6 +678,32 @@ func delete_status_by_user_id(request: Gs2StateMachineDeleteStatusByUserIdReques
     return Gs2AsyncResult.new(Gs2StateMachineDeleteStatusByUserIdResult.from_dict(response.body), null)
 
 
+func restore_status_by_user_id(request: Gs2StateMachineRestoreStatusByUserIdRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "state-machine").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/status/restore"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.status != null:
+        body["status"] = request.status.to_dict()
+    if request.ttl_at != null:
+        body["ttlAt"] = request.ttl_at
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2StateMachineRestoreStatusByUserIdResult.from_dict(response.body), null)
+
+
 func exit_state_machine(request: Gs2StateMachineExitStateMachineRequest) -> Gs2AsyncResult:
     var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "state-machine").replace("{region}", session.region) + "/{namespaceName}/user/me/status/{statusName}/exit"
     url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
@@ -721,3 +747,43 @@ func exit_state_machine_by_user_id(request: Gs2StateMachineExitStateMachineByUse
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2StateMachineExitStateMachineByUserIdResult.from_dict(response.body), null)
+
+
+func restore_status_by_stamp_sheet(request: Gs2StateMachineRestoreStatusByStampSheetRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "state-machine").replace("{region}", session.region) + "/stamp/status/restore"
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.stamp_sheet != null:
+        body["stampSheet"] = request.stamp_sheet
+    if request.key_id != null:
+        body["keyId"] = request.key_id
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2StateMachineRestoreStatusByStampSheetResult.from_dict(response.body), null)
+
+
+func delete_status_by_stamp_task(request: Gs2StateMachineDeleteStatusByStampTaskRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "state-machine").replace("{region}", session.region) + "/stamp/status/delete"
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.stamp_task != null:
+        body["stampTask"] = request.stamp_task
+    if request.key_id != null:
+        body["keyId"] = request.key_id
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2StateMachineDeleteStatusByStampTaskResult.from_dict(response.body), null)
