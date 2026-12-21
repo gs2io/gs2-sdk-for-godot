@@ -91,3 +91,76 @@ func vote_multiple(namespace_name, signed_ballots = null, game_results = null, k
     if async_result.error != null:
         return Gs2AsyncResult.new(null, async_result.error)
     return Gs2AsyncResult.new(null if async_result.result == null else Gs2SeasonRatingEzVoteMultipleResult.from_model(async_result.result), null)
+
+
+func get_participation(game_session, namespace_name, season_name) -> Gs2AsyncResult:
+    var request_action = func():
+        var request = Gs2SeasonRatingGetParticipationRequest.new()
+        request.namespace_name = namespace_name
+        request.season_name = season_name
+        request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
+        return await _rest_client.get_participation(request)
+    var async_result = await _connection.run(game_session, request_action)
+    if async_result.error != null:
+        return Gs2AsyncResult.new(null, async_result.error)
+    return Gs2AsyncResult.new(null if async_result.result == null else Gs2SeasonRatingEzGetParticipationResult.from_model(async_result.result), null)
+
+
+func list_participations(game_session, namespace_name, page_token = null, limit = null) -> Gs2AsyncResult:
+    var request_action = func():
+        var request = Gs2SeasonRatingDescribeParticipationsRequest.new()
+        request.namespace_name = namespace_name
+        request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
+        request.page_token = page_token
+        request.limit = limit
+        return await _rest_client.describe_participations(request)
+    var async_result = await _connection.run(game_session, request_action)
+    if async_result.error != null:
+        return Gs2AsyncResult.new(null, async_result.error)
+    return Gs2AsyncResult.new(null if async_result.result == null else Gs2SeasonRatingEzListParticipationsResult.from_model(async_result.result), null)
+
+
+func get_received_season_reward(game_session, namespace_name, season_name) -> Gs2AsyncResult:
+    var request_action = func():
+        var request = Gs2SeasonRatingGetReceivedSeasonRewardRequest.new()
+        request.namespace_name = namespace_name
+        request.season_name = season_name
+        request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
+        return await _rest_client.get_received_season_reward(request)
+    var async_result = await _connection.run(game_session, request_action)
+    if async_result.error != null:
+        return Gs2AsyncResult.new(null, async_result.error)
+    return Gs2AsyncResult.new(null if async_result.result == null else Gs2SeasonRatingEzGetReceivedSeasonRewardResult.from_model(async_result.result), null)
+
+
+func list_received_season_rewards(game_session, namespace_name, page_token = null, limit = null) -> Gs2AsyncResult:
+    var request_action = func():
+        var request = Gs2SeasonRatingDescribeReceivedSeasonRewardsRequest.new()
+        request.namespace_name = namespace_name
+        request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
+        request.page_token = page_token
+        request.limit = limit
+        return await _rest_client.describe_received_season_rewards(request)
+    var async_result = await _connection.run(game_session, request_action)
+    if async_result.error != null:
+        return Gs2AsyncResult.new(null, async_result.error)
+    return Gs2AsyncResult.new(null if async_result.result == null else Gs2SeasonRatingEzListReceivedSeasonRewardsResult.from_model(async_result.result), null)
+
+
+func receive_season_reward(game_session, namespace_name, season_name, config = null) -> Gs2AsyncResult:
+    var request_action = func():
+        var request = Gs2SeasonRatingReceiveSeasonRewardRequest.new()
+        request.namespace_name = namespace_name
+        request.season_name = season_name
+        request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
+        request.config = null if config == null else config.map(func(v): return null if v == null else v.to_model())
+        return await _rest_client.receive_season_reward(request)
+    var async_result = await _connection.run(game_session, request_action)
+    if async_result.error != null:
+        return Gs2AsyncResult.new(null, async_result.error)
+    return Gs2AsyncResult.new(null if async_result.result == null else Gs2SeasonRatingEzReceiveSeasonRewardResult.from_model(async_result.result), null)

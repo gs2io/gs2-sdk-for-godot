@@ -20,6 +20,7 @@ var raise_rank_bonus = null
 var entry_fee = null
 var minimum_change_point = null
 var maximum_change_point = null
+var reward_acquire_actions = null
 
 
 func with_metadata(v) -> Gs2SeasonRatingTierModel:
@@ -47,6 +48,11 @@ func with_maximum_change_point(v) -> Gs2SeasonRatingTierModel:
     return self
 
 
+func with_reward_acquire_actions(v) -> Gs2SeasonRatingTierModel:
+    reward_acquire_actions = v
+    return self
+
+
 static func from_dict(data) -> Gs2SeasonRatingTierModel:
     if data == null:
         return null
@@ -56,6 +62,7 @@ static func from_dict(data) -> Gs2SeasonRatingTierModel:
     ret.entry_fee = null if data.get("entryFee") == null else int(data.get("entryFee"))
     ret.minimum_change_point = null if data.get("minimumChangePoint") == null else int(data.get("minimumChangePoint"))
     ret.maximum_change_point = null if data.get("maximumChangePoint") == null else int(data.get("maximumChangePoint"))
+    ret.reward_acquire_actions = null if data.get("rewardAcquireActions") == null else data.get("rewardAcquireActions").map(func(v): return Gs2AcquireAction.from_dict(v))
     return ret
 
 
@@ -66,4 +73,5 @@ func to_dict() -> Dictionary:
     ret["entryFee"] = entry_fee
     ret["minimumChangePoint"] = minimum_change_point
     ret["maximumChangePoint"] = maximum_change_point
+    ret["rewardAcquireActions"] = null if reward_acquire_actions == null else reward_acquire_actions.map(func(v): return null if v == null else v.to_dict())
     return ret

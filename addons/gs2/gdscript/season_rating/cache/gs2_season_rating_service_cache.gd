@@ -33,6 +33,28 @@ static func put_user_data(
     kind: String,
     payload
 ):
+    if kind == "participation":
+        var item = Gs2SeasonRatingParticipation.from_dict(_parse(payload))
+        if item == null:
+            return null
+        return Gs2SeasonRatingParticipationCache.put_user_data(
+            item,
+            cache,
+            namespace_name,
+            user_id,
+            time_offset
+        )
+    if kind == "receivedSeasonReward":
+        var item = Gs2SeasonRatingReceivedSeasonReward.from_dict(_parse(payload))
+        if item == null:
+            return null
+        return Gs2SeasonRatingReceivedSeasonRewardCache.put_user_data(
+            item,
+            cache,
+            namespace_name,
+            user_id,
+            time_offset
+        )
     return null
 
 
@@ -42,6 +64,12 @@ static func set_list_cached(
     kind: String,
     parent_key: String
 ) -> bool:
+    if kind == "participation":
+        cache.set_list_cached("Gs2SeasonRatingParticipation", parent_key)
+        return true
+    if kind == "receivedSeasonReward":
+        cache.set_list_cached("Gs2SeasonRatingReceivedSeasonReward", parent_key)
+        return true
     return false
 
 
@@ -403,6 +431,105 @@ static func put_cache(
             user_id,
             null,
             Gs2SeasonRatingCommitVoteRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "describeParticipations":
+        Gs2SeasonRatingDescribeParticipationsMethodCache.put_cache(
+            Gs2SeasonRatingDescribeParticipationsResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2SeasonRatingDescribeParticipationsRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "describeParticipationsByUserId":
+        Gs2SeasonRatingDescribeParticipationsByUserIdMethodCache.put_cache(
+            Gs2SeasonRatingDescribeParticipationsByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2SeasonRatingDescribeParticipationsByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "getParticipation":
+        Gs2SeasonRatingGetParticipationMethodCache.put_cache(
+            Gs2SeasonRatingGetParticipationResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2SeasonRatingGetParticipationRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "getParticipationByUserId":
+        Gs2SeasonRatingGetParticipationByUserIdMethodCache.put_cache(
+            Gs2SeasonRatingGetParticipationByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2SeasonRatingGetParticipationByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "describeReceivedSeasonRewards":
+        Gs2SeasonRatingDescribeReceivedSeasonRewardsMethodCache.put_cache(
+            Gs2SeasonRatingDescribeReceivedSeasonRewardsResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2SeasonRatingDescribeReceivedSeasonRewardsRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "describeReceivedSeasonRewardsByUserId":
+        Gs2SeasonRatingDescribeReceivedSeasonRewardsByUserIdMethodCache.put_cache(
+            Gs2SeasonRatingDescribeReceivedSeasonRewardsByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2SeasonRatingDescribeReceivedSeasonRewardsByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "getReceivedSeasonReward":
+        Gs2SeasonRatingGetReceivedSeasonRewardMethodCache.put_cache(
+            Gs2SeasonRatingGetReceivedSeasonRewardResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2SeasonRatingGetReceivedSeasonRewardRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "getReceivedSeasonRewardByUserId":
+        Gs2SeasonRatingGetReceivedSeasonRewardByUserIdMethodCache.put_cache(
+            Gs2SeasonRatingGetReceivedSeasonRewardByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2SeasonRatingGetReceivedSeasonRewardByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "receiveSeasonReward":
+        Gs2SeasonRatingReceiveSeasonRewardMethodCache.put_cache(
+            Gs2SeasonRatingReceiveSeasonRewardResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2SeasonRatingReceiveSeasonRewardRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "receiveSeasonRewardByUserId":
+        Gs2SeasonRatingReceiveSeasonRewardByUserIdMethodCache.put_cache(
+            Gs2SeasonRatingReceiveSeasonRewardByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2SeasonRatingReceiveSeasonRewardByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "markSeasonRewardReceivedByUserId":
+        Gs2SeasonRatingMarkSeasonRewardReceivedByUserIdMethodCache.put_cache(
+            Gs2SeasonRatingMarkSeasonRewardReceivedByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2SeasonRatingMarkSeasonRewardReceivedByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
     pass

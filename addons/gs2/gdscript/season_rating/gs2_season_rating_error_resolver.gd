@@ -15,5 +15,20 @@ class_name Gs2SeasonRatingErrorResolver
 extends RefCounted
 
 
-static func resolve(_method: String, error: Gs2Exception) -> Gs2Exception:
+static func resolve(method: String, error: Gs2Exception) -> Gs2Exception:
+    if error == null:
+        return null
+    match method:
+        "ReceiveSeasonReward", "ReceiveSeasonRewardByUserId":
+            if error.has_error_code("seasonRating.reward.seasonNotEnded"):
+                return Gs2SeasonRatingSeasonNotEndedException.new(error)
+            elif error.has_error_code("seasonRating.reward.notParticipated"):
+                return Gs2SeasonRatingNotParticipatedException.new(error)
+            elif error.has_error_code("seasonRating.reward.alreadyReceived"):
+                return Gs2SeasonRatingRewardAlreadyReceivedException.new(error)
+            elif error.has_error_code("seasonRating.reward.noReward"):
+                return Gs2SeasonRatingNoRewardException.new(error)
+        "MarkSeasonRewardReceivedByUserId":
+            if error.has_error_code("seasonRating.reward.alreadyReceived"):
+                return Gs2SeasonRatingRewardAlreadyReceivedException.new(error)
     return error

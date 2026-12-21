@@ -18,6 +18,9 @@ extends RefCounted
 var _domain: Gs2SeasonRatingUserAccessTokenDomain
 var _game_session: Variant
 var _connection: Gs2Connection
+var next_page_token: Variant:
+    get:
+        return _domain.next_page_token
 var namespace_name: Variant:
     get:
         return null if _domain == null else _domain.namespace_name
@@ -36,6 +39,56 @@ func _init(
     _connection = connection
 
 
+func participations(
+) -> Gs2SeasonRatingEzListParticipationsIterator:
+    return Gs2SeasonRatingEzListParticipationsIterator.new(
+        _domain,
+        _game_session,
+        _connection
+    )
+
+
+func subscribe_participations(
+    callback: Callable
+) -> int:
+    return _domain.subscribe_participations(
+        func(items): callback.call([] if items == null else items.map(func(v): return Gs2SeasonRatingEzParticipation.from_model(v)))
+    )
+
+
+func unsubscribe_participations(
+    callback_id: int
+) -> void:
+    _domain.unsubscribe_participations(
+        callback_id
+    )
+
+
+func received_season_rewards(
+) -> Gs2SeasonRatingEzListReceivedSeasonRewardsIterator:
+    return Gs2SeasonRatingEzListReceivedSeasonRewardsIterator.new(
+        _domain,
+        _game_session,
+        _connection
+    )
+
+
+func subscribe_received_season_rewards(
+    callback: Callable
+) -> int:
+    return _domain.subscribe_received_season_rewards(
+        func(items): callback.call([] if items == null else items.map(func(v): return Gs2SeasonRatingEzReceivedSeasonReward.from_model(v)))
+    )
+
+
+func unsubscribe_received_season_rewards(
+    callback_id: int
+) -> void:
+    _domain.unsubscribe_received_season_rewards(
+        callback_id
+    )
+
+
 func ballot(
     season_name,
     session_name,
@@ -48,6 +101,30 @@ func ballot(
             session_name,
             number_of_player,
             key_id
+        ),
+        _game_session,
+        _connection
+    )
+
+
+func participation(
+    season_name
+) -> Gs2SeasonRatingEzParticipationGameSessionDomain:
+    return Gs2SeasonRatingEzParticipationGameSessionDomain.new(
+        _domain.participation(
+            season_name
+        ),
+        _game_session,
+        _connection
+    )
+
+
+func received_season_reward(
+    season_name
+) -> Gs2SeasonRatingEzReceivedSeasonRewardGameSessionDomain:
+    return Gs2SeasonRatingEzReceivedSeasonRewardGameSessionDomain.new(
+        _domain.received_season_reward(
+            season_name
         ),
         _game_session,
         _connection

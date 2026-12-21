@@ -279,106 +279,6 @@ func delete_match_session(request: Gs2SeasonRatingDeleteMatchSessionRequest) -> 
     return Gs2AsyncResult.new(Gs2SeasonRatingDeleteMatchSessionResult.from_dict(response.body), null)
 
 
-func create_season_model_master(request: Gs2SeasonRatingCreateSeasonModelMasterRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.name != null:
-        body["name"] = request.name
-    if request.description != null:
-        body["description"] = request.description
-    if request.metadata != null:
-        body["metadata"] = request.metadata
-    if request.tiers != null:
-        body["tiers"] = request.tiers.map(func(v): return null if v == null else v.to_dict())
-    if request.experience_model_id != null:
-        body["experienceModelId"] = request.experience_model_id
-    if request.challenge_period_event_id != null:
-        body["challengePeriodEventId"] = request.challenge_period_event_id
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("seasonRating", "seasonModelMaster", "createSeasonModelMaster", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2SeasonRatingCreateSeasonModelMasterResult.from_dict(response.body), null)
-
-
-func get_season_model_master(request: Gs2SeasonRatingGetSeasonModelMasterRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.season_name != null:
-        body["seasonName"] = request.season_name
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("seasonRating", "seasonModelMaster", "getSeasonModelMaster", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2SeasonRatingGetSeasonModelMasterResult.from_dict(response.body), null)
-
-
-func update_season_model_master(request: Gs2SeasonRatingUpdateSeasonModelMasterRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.season_name != null:
-        body["seasonName"] = request.season_name
-    if request.description != null:
-        body["description"] = request.description
-    if request.metadata != null:
-        body["metadata"] = request.metadata
-    if request.tiers != null:
-        body["tiers"] = request.tiers.map(func(v): return null if v == null else v.to_dict())
-    if request.experience_model_id != null:
-        body["experienceModelId"] = request.experience_model_id
-    if request.challenge_period_event_id != null:
-        body["challengePeriodEventId"] = request.challenge_period_event_id
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("seasonRating", "seasonModelMaster", "updateSeasonModelMaster", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2SeasonRatingUpdateSeasonModelMasterResult.from_dict(response.body), null)
-
-
-func delete_season_model_master(request: Gs2SeasonRatingDeleteSeasonModelMasterRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.season_name != null:
-        body["seasonName"] = request.season_name
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("seasonRating", "seasonModelMaster", "deleteSeasonModelMaster", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2SeasonRatingDeleteSeasonModelMasterResult.from_dict(response.body), null)
-
-
-func get_season_model(request: Gs2SeasonRatingGetSeasonModelRequest) -> Gs2AsyncResult:
-    var body = {}
-    if request.namespace_name != null:
-        body["namespaceName"] = request.namespace_name
-    if request.season_name != null:
-        body["seasonName"] = request.season_name
-    if request.context_stack != null:
-        body["contextStack"] = request.context_stack
-    if request.dry_run:
-        body["xGs2DryRun"] = "true"
-    var response = await session.send("seasonRating", "seasonModel", "getSeasonModel", body)
-    if response.error != null:
-        return Gs2AsyncResult.new(null, response.error)
-    return Gs2AsyncResult.new(Gs2SeasonRatingGetSeasonModelResult.from_dict(response.body), null)
-
-
 func pre_update_current_season_model_master(request: Gs2SeasonRatingPreUpdateCurrentSeasonModelMasterRequest) -> Gs2AsyncResult:
     var body = {}
     if request.namespace_name != null:
@@ -451,3 +351,105 @@ func commit_vote(request: Gs2SeasonRatingCommitVoteRequest) -> Gs2AsyncResult:
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2SeasonRatingCommitVoteResult.from_dict(response.body), null)
+
+
+func get_participation(request: Gs2SeasonRatingGetParticipationRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.access_token != null:
+        body["accessToken"] = request.access_token
+    if request.season_name != null:
+        body["seasonName"] = request.season_name
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.access_token != null:
+        body["xGs2AccessToken"] = request.access_token
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("seasonRating", "participation", "getParticipation", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2SeasonRatingGetParticipationResult.from_dict(response.body), null)
+
+
+func get_participation_by_user_id(request: Gs2SeasonRatingGetParticipationByUserIdRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.user_id != null:
+        body["userId"] = request.user_id
+    if request.season_name != null:
+        body["seasonName"] = request.season_name
+    if request.time_offset_token != null:
+        body["timeOffsetToken"] = request.time_offset_token
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("seasonRating", "participation", "getParticipationByUserId", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2SeasonRatingGetParticipationByUserIdResult.from_dict(response.body), null)
+
+
+func get_received_season_reward(request: Gs2SeasonRatingGetReceivedSeasonRewardRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.access_token != null:
+        body["accessToken"] = request.access_token
+    if request.season_name != null:
+        body["seasonName"] = request.season_name
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.access_token != null:
+        body["xGs2AccessToken"] = request.access_token
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("seasonRating", "receivedSeasonReward", "getReceivedSeasonReward", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2SeasonRatingGetReceivedSeasonRewardResult.from_dict(response.body), null)
+
+
+func get_received_season_reward_by_user_id(request: Gs2SeasonRatingGetReceivedSeasonRewardByUserIdRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.user_id != null:
+        body["userId"] = request.user_id
+    if request.season_name != null:
+        body["seasonName"] = request.season_name
+    if request.time_offset_token != null:
+        body["timeOffsetToken"] = request.time_offset_token
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("seasonRating", "receivedSeasonReward", "getReceivedSeasonRewardByUserId", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2SeasonRatingGetReceivedSeasonRewardByUserIdResult.from_dict(response.body), null)
+
+
+func mark_season_reward_received_by_user_id(request: Gs2SeasonRatingMarkSeasonRewardReceivedByUserIdRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.user_id != null:
+        body["userId"] = request.user_id
+    if request.season_name != null:
+        body["seasonName"] = request.season_name
+    if request.time_offset_token != null:
+        body["timeOffsetToken"] = request.time_offset_token
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("seasonRating", "receivedSeasonReward", "markSeasonRewardReceivedByUserId", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, Gs2SeasonRatingErrorResolver.resolve("MarkSeasonRewardReceivedByUserId", response.error))
+    return Gs2AsyncResult.new(Gs2SeasonRatingMarkSeasonRewardReceivedByUserIdResult.from_dict(response.body), null)

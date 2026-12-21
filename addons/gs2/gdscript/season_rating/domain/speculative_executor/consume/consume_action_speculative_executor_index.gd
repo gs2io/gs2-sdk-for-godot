@@ -26,4 +26,13 @@ static func execute(
     action_string = action_string.replace("{ownerId}", "" if gs2.rest_session.owner_id == null else gs2.rest_session.owner_id)
     action_string = action_string.replace("{userId}", "" if access_token == null or access_token.user_id == null else access_token.user_id)
     consume_action.action = action_string
+    if Gs2SeasonRatingMarkSeasonRewardReceivedByUserIdSpeculativeExecutor.action() == consume_action.action:
+        var request = Gs2SeasonRatingMarkSeasonRewardReceivedByUserIdRequest.from_dict(JSON.parse_string(consume_action.request))
+        if rate_value != 1:
+            request = Gs2SeasonRatingReceivedSeasonRewardMarkSeasonRewardReceivedByUserIdExecutable.rate(request, rate_value)
+        return await Gs2SeasonRatingMarkSeasonRewardReceivedByUserIdSpeculativeExecutor.execute(
+            gs2,
+            access_token,
+            request
+        )
     return Gs2AsyncResult.new(null, null)

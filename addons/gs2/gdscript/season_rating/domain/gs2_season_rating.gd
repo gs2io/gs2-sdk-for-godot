@@ -266,6 +266,9 @@ func update_cache_from_stamp_sheet(
     pass
 
 
+static var mark_season_reward_received_by_user_id_complete_callbacks: Array = []
+
+
 func update_cache_from_stamp_task(
     task_id,
     time_offset,
@@ -273,6 +276,20 @@ func update_cache_from_stamp_task(
     request,
     result
 ) -> void:
+    if method == "MarkSeasonRewardReceivedByUserId":
+        var request_model = Gs2SeasonRatingMarkSeasonRewardReceivedByUserIdRequest.from_dict(JSON.parse_string(request))
+        var result_model = Gs2SeasonRatingMarkSeasonRewardReceivedByUserIdResult.from_dict(JSON.parse_string(result))
+        Gs2SeasonRatingMarkSeasonRewardReceivedByUserIdMethodCache.put_cache(
+            result_model,
+            _gs2.cache,
+            request_model.user_id,
+            time_offset,
+            request_model
+        )
+        for callback in mark_season_reward_received_by_user_id_complete_callbacks:
+            if callback is Callable and callback.is_valid():
+                callback.call(task_id, request_model, result_model)
+        return
     pass
 
 
