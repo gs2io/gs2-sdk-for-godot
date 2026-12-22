@@ -36,5 +36,7 @@ static func acquire_action_to_request(action: Gs2AcquireAction):
         return Gs2SerialKeyRevertUseByUserIdRequest.from_dict(JSON.parse_string(action.request))
     if action.action == "Gs2SerialKey:IssueOnce":
         return Gs2SerialKeyIssueOnceRequest.from_dict(JSON.parse_string(action.request))
+    if action.action == "Gs2SerialKey:AcquireCampaignRewardByUserId":
+        return Gs2SerialKeyAcquireCampaignRewardByUserIdRequest.from_dict(JSON.parse_string(action.request))
     push_error("unknown action %s" % str(action.action))
     return null

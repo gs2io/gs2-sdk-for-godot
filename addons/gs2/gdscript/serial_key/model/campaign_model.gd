@@ -19,6 +19,7 @@ var campaign_id = null
 var name = null
 var metadata = null
 var enable_campaign_code = null
+var acquire_actions = null
 
 
 func with_campaign_id(v) -> Gs2SerialKeyCampaignModel:
@@ -38,6 +39,11 @@ func with_metadata(v) -> Gs2SerialKeyCampaignModel:
 
 func with_enable_campaign_code(v) -> Gs2SerialKeyCampaignModel:
     enable_campaign_code = v
+    return self
+
+
+func with_acquire_actions(v) -> Gs2SerialKeyCampaignModel:
+    acquire_actions = v
     return self
 
 
@@ -93,6 +99,7 @@ static func from_dict(data) -> Gs2SerialKeyCampaignModel:
     ret.name = null if data.get("name") == null else str(data.get("name"))
     ret.metadata = null if data.get("metadata") == null else str(data.get("metadata"))
     ret.enable_campaign_code = null if data.get("enableCampaignCode") == null else bool(data.get("enableCampaignCode"))
+    ret.acquire_actions = null if data.get("acquireActions") == null else data.get("acquireActions").map(func(v): return Gs2AcquireAction.from_dict(v))
     return ret
 
 
@@ -102,4 +109,5 @@ func to_dict() -> Dictionary:
     ret["name"] = name
     ret["metadata"] = metadata
     ret["enableCampaignCode"] = enable_campaign_code
+    ret["acquireActions"] = null if acquire_actions == null else acquire_actions.map(func(v): return null if v == null else v.to_dict())
     return ret

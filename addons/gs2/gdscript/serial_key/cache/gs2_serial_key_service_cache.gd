@@ -295,6 +295,15 @@ static func put_cache(
             Gs2SerialKeyRevertUseByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "acquireCampaignRewardByUserId":
+        Gs2SerialKeyAcquireCampaignRewardByUserIdMethodCache.put_cache(
+            Gs2SerialKeyAcquireCampaignRewardByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2SerialKeyAcquireCampaignRewardByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "invalidateSerialKey":
         Gs2SerialKeyInvalidateSerialKeyMethodCache.put_cache(
             Gs2SerialKeyInvalidateSerialKeyResult.from_dict(_parse(result_payload)),

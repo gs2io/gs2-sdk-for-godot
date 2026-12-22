@@ -583,6 +583,30 @@ func revert_use_by_user_id(request: Gs2SerialKeyRevertUseByUserIdRequest) -> Gs2
     return Gs2AsyncResult.new(Gs2SerialKeyRevertUseByUserIdResult.from_dict(response.body), null)
 
 
+func acquire_campaign_reward_by_user_id(request: Gs2SerialKeyAcquireCampaignRewardByUserIdRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "serial-key").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/serialKey/campaign/reward/acquire"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.code != null:
+        body["code"] = request.code
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, Gs2SerialKeyErrorResolver.resolve("AcquireCampaignRewardByUserId", response.error))
+    return Gs2AsyncResult.new(Gs2SerialKeyAcquireCampaignRewardByUserIdResult.from_dict(response.body), null)
+
+
 func invalidate_serial_key(request: Gs2SerialKeyInvalidateSerialKeyRequest) -> Gs2AsyncResult:
     var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "serial-key").replace("{region}", session.region) + "/{namespaceName}/serialKey/{code}/invalidate"
     url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
@@ -699,6 +723,26 @@ func issue_once_by_stamp_sheet(request: Gs2SerialKeyIssueOnceByStampSheetRequest
     return Gs2AsyncResult.new(Gs2SerialKeyIssueOnceByStampSheetResult.from_dict(response.body), null)
 
 
+func acquire_campaign_reward_by_stamp_sheet(request: Gs2SerialKeyAcquireCampaignRewardByStampSheetRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "serial-key").replace("{region}", session.region) + "/stamp/serialKey/campaign/reward/acquire"
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.stamp_sheet != null:
+        body["stampSheet"] = request.stamp_sheet
+    if request.key_id != null:
+        body["keyId"] = request.key_id
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2SerialKeyAcquireCampaignRewardByStampSheetResult.from_dict(response.body), null)
+
+
 func describe_campaign_models(request: Gs2SerialKeyDescribeCampaignModelsRequest) -> Gs2AsyncResult:
     var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "serial-key").replace("{region}", session.region) + "/{namespaceName}/campaign"
     url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
@@ -772,6 +816,8 @@ func create_campaign_model_master(request: Gs2SerialKeyCreateCampaignModelMaster
         body["metadata"] = request.metadata
     if request.enable_campaign_code != null:
         body["enableCampaignCode"] = request.enable_campaign_code
+    if request.acquire_actions != null:
+        body["acquireActions"] = request.acquire_actions.map(func(v): return null if v == null else v.to_dict())
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.dry_run:
@@ -814,6 +860,8 @@ func update_campaign_model_master(request: Gs2SerialKeyUpdateCampaignModelMaster
         body["metadata"] = request.metadata
     if request.enable_campaign_code != null:
         body["enableCampaignCode"] = request.enable_campaign_code
+    if request.acquire_actions != null:
+        body["acquireActions"] = request.acquire_actions.map(func(v): return null if v == null else v.to_dict())
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.dry_run:

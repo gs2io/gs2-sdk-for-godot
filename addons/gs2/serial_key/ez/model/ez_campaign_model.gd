@@ -18,6 +18,7 @@ extends RefCounted
 var name = null
 var metadata = null
 var enable_campaign_code = false
+var acquire_actions = []
 
 
 func with_name(v) -> Gs2SerialKeyEzCampaignModel:
@@ -35,11 +36,17 @@ func with_enable_campaign_code(v) -> Gs2SerialKeyEzCampaignModel:
     return self
 
 
+func with_acquire_actions(v) -> Gs2SerialKeyEzCampaignModel:
+    acquire_actions = v
+    return self
+
+
 func to_model() -> Gs2SerialKeyCampaignModel:
     var ret = Gs2SerialKeyCampaignModel.new()
     ret.name = name
     ret.metadata = metadata
     ret.enable_campaign_code = enable_campaign_code
+    ret.acquire_actions = null if acquire_actions == null else acquire_actions.map(func(v): return null if v == null else v.to_model())
     return ret
 
 
@@ -48,4 +55,5 @@ static func from_model(model) -> Gs2SerialKeyEzCampaignModel:
     ret.name = model.name
     ret.metadata = model.metadata
     ret.enable_campaign_code = false if model.enable_campaign_code == null else model.enable_campaign_code
+    ret.acquire_actions = [] if model.acquire_actions == null else model.acquire_actions.map(func(v): return Gs2EzAcquireAction.from_model(v))
     return ret

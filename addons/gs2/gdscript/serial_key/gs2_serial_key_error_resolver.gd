@@ -29,6 +29,13 @@ static func resolve(method: String, error: Gs2Exception) -> Gs2Exception:
                 return Gs2SerialKeyCodeNotFoundException.new(error)
             elif error.has_error_code("code.failedAttempt.locked"):
                 return Gs2SerialKeyTooManyFailedAttemptsException.new(error)
+        "AcquireCampaignRewardByUserId":
+            if error.has_error_code("code.code.notFound"):
+                return Gs2SerialKeyCodeNotFoundException.new(error)
+            elif error.has_error_code("code.campaignCode.disabled"):
+                return Gs2SerialKeyCampaignCodeDisabledException.new(error)
+            elif error.has_error_code("campaign.acquireActions.empty"):
+                return Gs2SerialKeyNoCampaignRewardException.new(error)
         "InvalidateSerialKey", "ActivateSerialKey":
             if error.has_error_code("code.status.invalid"):
                 return Gs2SerialKeyAlreadyUsedException.new(error)
