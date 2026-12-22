@@ -14,6 +14,10 @@
 class_name Gs2SeasonRatingEzDomain
 extends RefCounted
 
+signal change_rating_notification(
+    notification: Gs2SeasonRatingChangeRatingNotification
+)
+
 
 var _domain: Gs2SeasonRating
 var _connection: Gs2Connection
@@ -23,6 +27,9 @@ func _init(
 ):
     _domain = ez.gs2.season_rating
     _connection = ez.connection
+    _domain.change_rating_notification.connect(
+        func(notification): change_rating_notification.emit(notification)
+    )
 
 
 func namespace_(

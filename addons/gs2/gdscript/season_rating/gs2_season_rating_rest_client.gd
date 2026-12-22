@@ -51,6 +51,8 @@ func create_namespace(request: Gs2SeasonRatingCreateNamespaceRequest) -> Gs2Asyn
         body["transactionSetting"] = request.transaction_setting.to_dict()
     if request.transaction_setting_v2 != null:
         body["transactionSettingV2"] = request.transaction_setting_v2.to_dict()
+    if request.change_rating_notification != null:
+        body["changeRatingNotification"] = request.change_rating_notification.to_dict()
     if request.log_setting != null:
         body["logSetting"] = request.log_setting.to_dict()
     if request.request_id != null:
@@ -110,6 +112,8 @@ func update_namespace(request: Gs2SeasonRatingUpdateNamespaceRequest) -> Gs2Asyn
         body["transactionSetting"] = request.transaction_setting.to_dict()
     if request.transaction_setting_v2 != null:
         body["transactionSettingV2"] = request.transaction_setting_v2.to_dict()
+    if request.change_rating_notification != null:
+        body["changeRatingNotification"] = request.change_rating_notification.to_dict()
     if request.log_setting != null:
         body["logSetting"] = request.log_setting.to_dict()
     if request.request_id != null:

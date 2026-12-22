@@ -14,6 +14,10 @@
 class_name Gs2SeasonRating
 extends RefCounted
 
+signal change_rating_notification(
+    notification: Gs2SeasonRatingChangeRatingNotification
+)
+
 
 
 var _gs2: Gs2DomainCore
@@ -307,4 +311,20 @@ func handle_notification(
     payload
 ) -> void:
     var data = JSON.parse_string(payload) if payload is String else payload
+    if action == "ChangeRatingNotification":
+        var notification: Gs2SeasonRatingChangeRatingNotification = Gs2SeasonRatingChangeRatingNotification.from_dict(data)
+        if notification == null:
+            return
+        # シーズンのポイントは GS2-Experience のステータスにあるので、そのキャッシュを消す
+        var n = notification
+        Gs2ExperienceStatusCache.delete_cache(
+            _gs2.cache,
+            n.experience_namespace_name,
+            n.user_id,
+            n.experience_name,
+            n.property_id,
+            null
+        )
+        change_rating_notification.emit(notification)
+        return
     pass
