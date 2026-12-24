@@ -20,6 +20,7 @@ var user_id = null
 var type = null
 var user_identifier = null
 var password = null
+var revocable = null
 var created_at = null
 var expires_at = null
 var failed_attempts = null
@@ -48,6 +49,11 @@ func with_user_identifier(v) -> Gs2AccountTakeOver:
 
 func with_password(v) -> Gs2AccountTakeOver:
     password = v
+    return self
+
+
+func with_revocable(v) -> Gs2AccountTakeOver:
+    revocable = v
     return self
 
 
@@ -135,6 +141,7 @@ static func from_dict(data) -> Gs2AccountTakeOver:
     ret.type = null if data.get("type") == null else int(data.get("type"))
     ret.user_identifier = null if data.get("userIdentifier") == null else str(data.get("userIdentifier"))
     ret.password = null if data.get("password") == null else str(data.get("password"))
+    ret.revocable = null if data.get("revocable") == null else bool(data.get("revocable"))
     ret.created_at = null if data.get("createdAt") == null else int(data.get("createdAt"))
     ret.expires_at = null if data.get("expiresAt") == null else int(data.get("expiresAt"))
     ret.failed_attempts = null if data.get("failedAttempts") == null else int(data.get("failedAttempts"))
@@ -149,6 +156,7 @@ func to_dict() -> Dictionary:
     ret["type"] = type
     ret["userIdentifier"] = user_identifier
     ret["password"] = password
+    ret["revocable"] = revocable
     ret["createdAt"] = created_at
     ret["expiresAt"] = expires_at
     ret["failedAttempts"] = failed_attempts

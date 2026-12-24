@@ -18,6 +18,7 @@ extends Gs2Request
 var namespace_name = null
 var user_id = null
 var property_id = null
+var expected_revision = null
 var time_offset_token = null
 var duplication_avoider = null
 
@@ -34,6 +35,11 @@ func with_user_id(v) -> Gs2SkillTreeMarkResetByUserIdRequest:
 
 func with_property_id(v) -> Gs2SkillTreeMarkResetByUserIdRequest:
     property_id = v
+    return self
+
+
+func with_expected_revision(v) -> Gs2SkillTreeMarkResetByUserIdRequest:
+    expected_revision = v
     return self
 
 
@@ -54,6 +60,7 @@ static func from_dict(data) -> Gs2SkillTreeMarkResetByUserIdRequest:
     ret.namespace_name = null if data.get("namespaceName") == null else str(data.get("namespaceName"))
     ret.user_id = null if data.get("userId") == null else str(data.get("userId"))
     ret.property_id = null if data.get("propertyId") == null else str(data.get("propertyId"))
+    ret.expected_revision = null if data.get("expectedRevision") == null else int(data.get("expectedRevision"))
     ret.time_offset_token = null if data.get("timeOffsetToken") == null else str(data.get("timeOffsetToken"))
     return ret
 
@@ -63,5 +70,6 @@ func to_dict() -> Dictionary:
     ret["namespaceName"] = namespace_name
     ret["userId"] = user_id
     ret["propertyId"] = property_id
+    ret["expectedRevision"] = expected_revision
     ret["timeOffsetToken"] = time_offset_token
     return ret

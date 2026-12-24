@@ -313,6 +313,15 @@ static func put_cache(
             Gs2AccountCancelDeletionByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "executeDeletion":
+        Gs2AccountExecuteDeletionMethodCache.put_cache(
+            Gs2AccountExecuteDeletionResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2AccountExecuteDeletionRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "executeDeletionByUserId":
         Gs2AccountExecuteDeletionByUserIdMethodCache.put_cache(
             Gs2AccountExecuteDeletionByUserIdResult.from_dict(_parse(result_payload)),
@@ -428,6 +437,24 @@ static func put_cache(
             user_id,
             null,
             Gs2AccountUpdateTakeOverByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "updateTakeOverOpenIdConnect":
+        Gs2AccountUpdateTakeOverOpenIdConnectMethodCache.put_cache(
+            Gs2AccountUpdateTakeOverOpenIdConnectResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2AccountUpdateTakeOverOpenIdConnectRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "updateTakeOverOpenIdConnectByUserId":
+        Gs2AccountUpdateTakeOverOpenIdConnectByUserIdMethodCache.put_cache(
+            Gs2AccountUpdateTakeOverOpenIdConnectByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2AccountUpdateTakeOverOpenIdConnectByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
     if method == "deleteTakeOver":
@@ -608,6 +635,33 @@ static func put_cache(
             user_id,
             null,
             Gs2AccountDeleteDataOwnerByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "describeRevocationResults":
+        Gs2AccountDescribeRevocationResultsMethodCache.put_cache(
+            Gs2AccountDescribeRevocationResultsResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2AccountDescribeRevocationResultsRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "describeRevocationResultsByUserId":
+        Gs2AccountDescribeRevocationResultsByUserIdMethodCache.put_cache(
+            Gs2AccountDescribeRevocationResultsByUserIdResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2AccountDescribeRevocationResultsByUserIdRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "getRevocationResult":
+        Gs2AccountGetRevocationResultMethodCache.put_cache(
+            Gs2AccountGetRevocationResultResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2AccountGetRevocationResultRequest.from_dict(_parse(request_payload))
         )
         return
     if method == "describeTakeOverTypeModels":

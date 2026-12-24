@@ -338,6 +338,42 @@ static func put_cache(
             Gs2Ranking2CheckImportUserDataByUserIdRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "describeIgnoreUsers":
+        Gs2Ranking2DescribeIgnoreUsersMethodCache.put_cache(
+            Gs2Ranking2DescribeIgnoreUsersResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2Ranking2DescribeIgnoreUsersRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "getIgnoreUser":
+        Gs2Ranking2GetIgnoreUserMethodCache.put_cache(
+            Gs2Ranking2GetIgnoreUserResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2Ranking2GetIgnoreUserRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "addIgnoreUser":
+        Gs2Ranking2AddIgnoreUserMethodCache.put_cache(
+            Gs2Ranking2AddIgnoreUserResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2Ranking2AddIgnoreUserRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "deleteIgnoreUser":
+        Gs2Ranking2DeleteIgnoreUserMethodCache.put_cache(
+            Gs2Ranking2DeleteIgnoreUserResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2Ranking2DeleteIgnoreUserRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "describeGlobalRankingModels":
         Gs2Ranking2DescribeGlobalRankingModelsMethodCache.put_cache(
             Gs2Ranking2DescribeGlobalRankingModelsResult.from_dict(_parse(result_payload)),

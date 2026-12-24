@@ -19,6 +19,7 @@ var namespace_name = null
 var access_token = null
 var type = null
 var id_token = null
+var authorization_code = null
 var duplication_avoider = null
 
 
@@ -42,6 +43,11 @@ func with_id_token(v) -> Gs2AccountCreateTakeOverOpenIdConnectRequest:
     return self
 
 
+func with_authorization_code(v) -> Gs2AccountCreateTakeOverOpenIdConnectRequest:
+    authorization_code = v
+    return self
+
+
 func with_duplication_avoider(v) -> Gs2AccountCreateTakeOverOpenIdConnectRequest:
     duplication_avoider = v
     return self
@@ -55,6 +61,7 @@ static func from_dict(data) -> Gs2AccountCreateTakeOverOpenIdConnectRequest:
     ret.access_token = null if data.get("accessToken") == null else str(data.get("accessToken"))
     ret.type = null if data.get("type") == null else int(data.get("type"))
     ret.id_token = null if data.get("idToken") == null else str(data.get("idToken"))
+    ret.authorization_code = null if data.get("authorizationCode") == null else str(data.get("authorizationCode"))
     return ret
 
 
@@ -64,4 +71,5 @@ func to_dict() -> Dictionary:
     ret["accessToken"] = access_token
     ret["type"] = type
     ret["idToken"] = id_token
+    ret["authorizationCode"] = authorization_code
     return ret

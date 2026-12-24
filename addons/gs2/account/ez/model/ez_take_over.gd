@@ -18,6 +18,7 @@ extends RefCounted
 var user_id = null
 var type = 0
 var user_identifier = null
+var revocable = false
 var created_at = 0
 var expires_at = 0
 
@@ -37,6 +38,11 @@ func with_user_identifier(v) -> Gs2AccountEzTakeOver:
     return self
 
 
+func with_revocable(v) -> Gs2AccountEzTakeOver:
+    revocable = v
+    return self
+
+
 func with_created_at(v) -> Gs2AccountEzTakeOver:
     created_at = v
     return self
@@ -52,6 +58,7 @@ func to_model() -> Gs2AccountTakeOver:
     ret.user_id = user_id
     ret.type = type
     ret.user_identifier = user_identifier
+    ret.revocable = revocable
     ret.created_at = created_at
     ret.expires_at = expires_at
     return ret
@@ -62,6 +69,7 @@ static func from_model(model) -> Gs2AccountEzTakeOver:
     ret.user_id = model.user_id
     ret.type = 0 if model.type == null else model.type
     ret.user_identifier = model.user_identifier
+    ret.revocable = false if model.revocable == null else model.revocable
     ret.created_at = 0 if model.created_at == null else model.created_at
     ret.expires_at = 0 if model.expires_at == null else model.expires_at
     return ret

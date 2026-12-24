@@ -75,6 +75,8 @@ func create_namespace(request: Gs2AccountCreateNamespaceRequest) -> Gs2AsyncResu
         body["cancelDeletionScript"] = request.cancel_deletion_script.to_dict()
     if request.execute_deletion_script != null:
         body["executeDeletionScript"] = request.execute_deletion_script.to_dict()
+    if request.revocation_setting != null:
+        body["revocationSetting"] = request.revocation_setting.to_dict()
     if request.log_setting != null:
         body["logSetting"] = request.log_setting.to_dict()
     if request.request_id != null:
@@ -156,6 +158,8 @@ func update_namespace(request: Gs2AccountUpdateNamespaceRequest) -> Gs2AsyncResu
         body["cancelDeletionScript"] = request.cancel_deletion_script.to_dict()
     if request.execute_deletion_script != null:
         body["executeDeletionScript"] = request.execute_deletion_script.to_dict()
+    if request.revocation_setting != null:
+        body["revocationSetting"] = request.revocation_setting.to_dict()
     if request.log_setting != null:
         body["logSetting"] = request.log_setting.to_dict()
     if request.request_id != null:
@@ -671,6 +675,27 @@ func cancel_deletion_by_user_id(request: Gs2AccountCancelDeletionByUserIdRequest
     return Gs2AsyncResult.new(Gs2AccountCancelDeletionByUserIdResult.from_dict(response.body), null)
 
 
+func execute_deletion(request: Gs2AccountExecuteDeletionRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "account").replace("{region}", session.region) + "/{namespaceName}/account/me/deletion/execute"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.access_token != null:
+        headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2AccountExecuteDeletionResult.from_dict(response.body), null)
+
+
 func execute_deletion_by_user_id(request: Gs2AccountExecuteDeletionByUserIdRequest) -> Gs2AsyncResult:
     var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "account").replace("{region}", session.region) + "/{namespaceName}/account/{userId}/deletion/execute"
     url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
@@ -847,6 +872,8 @@ func create_take_over_open_id_connect(request: Gs2AccountCreateTakeOverOpenIdCon
         body["type"] = request.type
     if request.id_token != null:
         body["idToken"] = request.id_token
+    if request.authorization_code != null:
+        body["authorizationCode"] = request.authorization_code
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.access_token != null:
@@ -873,6 +900,8 @@ func create_take_over_open_id_connect_and_by_user_id(request: Gs2AccountCreateTa
         body["type"] = request.type
     if request.id_token != null:
         body["idToken"] = request.id_token
+    if request.authorization_code != null:
+        body["authorizationCode"] = request.authorization_code
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:
@@ -979,6 +1008,59 @@ func update_take_over_by_user_id(request: Gs2AccountUpdateTakeOverByUserIdReques
     if response.error != null:
         return Gs2AsyncResult.new(null, Gs2AccountErrorResolver.resolve("UpdateTakeOverByUserId", response.error))
     return Gs2AsyncResult.new(Gs2AccountUpdateTakeOverByUserIdResult.from_dict(response.body), null)
+
+
+func update_take_over_open_id_connect(request: Gs2AccountUpdateTakeOverOpenIdConnectRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "account").replace("{region}", session.region) + "/{namespaceName}/account/me/takeover/type/{type}/openIdConnect"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{type}", "null" if (request.type == null or str(request.type) == "") else str(request.type))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.id_token != null:
+        body["idToken"] = request.id_token
+    if request.authorization_code != null:
+        body["authorizationCode"] = request.authorization_code
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.access_token != null:
+        headers["X-GS2-ACCESS-TOKEN"] = request.access_token
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("PUT", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2AccountUpdateTakeOverOpenIdConnectResult.from_dict(response.body), null)
+
+
+func update_take_over_open_id_connect_by_user_id(request: Gs2AccountUpdateTakeOverOpenIdConnectByUserIdRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "account").replace("{region}", session.region) + "/{namespaceName}/account/{userId}/takeover/type/{type}/openIdConnect"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    url = url.replace("{type}", "null" if (request.type == null or str(request.type) == "") else str(request.type))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.id_token != null:
+        body["idToken"] = request.id_token
+    if request.authorization_code != null:
+        body["authorizationCode"] = request.authorization_code
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.duplication_avoider != null:
+        headers["X-GS2-DUPLICATION-AVOIDER"] = request.duplication_avoider
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("PUT", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2AccountUpdateTakeOverOpenIdConnectByUserIdResult.from_dict(response.body), null)
 
 
 func delete_take_over(request: Gs2AccountDeleteTakeOverRequest) -> Gs2AsyncResult:
@@ -1423,6 +1505,69 @@ func delete_data_owner_by_user_id(request: Gs2AccountDeleteDataOwnerByUserIdRequ
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2AccountDeleteDataOwnerByUserIdResult.from_dict(response.body), null)
+
+
+func describe_revocation_results(request: Gs2AccountDescribeRevocationResultsRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "account").replace("{region}", session.region) + "/{namespaceName}/revocation/result"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    var headers = create_authorized_headers()
+    var query_strings = {}
+    if request.context_stack != null:
+        query_strings["contextStack"] = request.context_stack
+    if request.page_token != null:
+        query_strings["pageToken"] = request.page_token
+    if request.limit != null:
+        query_strings["limit"] = request.limit
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("GET", url, headers, query_strings, null)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2AccountDescribeRevocationResultsResult.from_dict(response.body), null)
+
+
+func describe_revocation_results_by_user_id(request: Gs2AccountDescribeRevocationResultsByUserIdRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "account").replace("{region}", session.region) + "/{namespaceName}/account/{userId}/revocation/result"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    var headers = create_authorized_headers()
+    var query_strings = {}
+    if request.context_stack != null:
+        query_strings["contextStack"] = request.context_stack
+    if request.page_token != null:
+        query_strings["pageToken"] = request.page_token
+    if request.limit != null:
+        query_strings["limit"] = request.limit
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("GET", url, headers, query_strings, null)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2AccountDescribeRevocationResultsByUserIdResult.from_dict(response.body), null)
+
+
+func get_revocation_result(request: Gs2AccountGetRevocationResultRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "account").replace("{region}", session.region) + "/{namespaceName}/revocation/result/{scheduleKey}"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{scheduleKey}", "null" if (request.schedule_key == null or str(request.schedule_key) == "") else str(request.schedule_key))
+    var headers = create_authorized_headers()
+    var query_strings = {}
+    if request.context_stack != null:
+        query_strings["contextStack"] = request.context_stack
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("GET", url, headers, query_strings, null)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2AccountGetRevocationResultResult.from_dict(response.body), null)
 
 
 func describe_take_over_type_models(request: Gs2AccountDescribeTakeOverTypeModelsRequest) -> Gs2AsyncResult:

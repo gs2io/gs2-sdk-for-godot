@@ -923,6 +923,8 @@ func delete_progress_by_user_id(request: Gs2QuestDeleteProgressByUserIdRequest) 
     var query_strings = {}
     if request.context_stack != null:
         query_strings["contextStack"] = request.context_stack
+    if request.transaction_id != null:
+        query_strings["transactionId"] = request.transaction_id
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:

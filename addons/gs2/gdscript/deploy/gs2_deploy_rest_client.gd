@@ -81,6 +81,8 @@ func create_stack(request: Gs2DeployCreateStackRequest) -> Gs2AsyncResult:
         body["template"] = request.template
     if request.upload_token != null:
         body["uploadToken"] = request.upload_token
+    if request.parameters != null:
+        body["parameters"] = request.parameters.map(func(v): return null if v == null else v.to_dict())
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.dry_run:
@@ -103,6 +105,8 @@ func create_stack_from_git_hub(request: Gs2DeployCreateStackFromGitHubRequest) -
         body["description"] = request.description
     if request.checkout_setting != null:
         body["checkoutSetting"] = request.checkout_setting.to_dict()
+    if request.parameters != null:
+        body["parameters"] = request.parameters.map(func(v): return null if v == null else v.to_dict())
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.dry_run:
@@ -242,6 +246,8 @@ func update_stack(request: Gs2DeployUpdateStackRequest) -> Gs2AsyncResult:
         body["template"] = request.template
     if request.upload_token != null:
         body["uploadToken"] = request.upload_token
+    if request.parameters != null:
+        body["parameters"] = request.parameters.map(func(v): return null if v == null else v.to_dict())
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.dry_run:
@@ -295,6 +301,8 @@ func change_set(request: Gs2DeployChangeSetRequest) -> Gs2AsyncResult:
         body["template"] = request.template
     if request.upload_token != null:
         body["uploadToken"] = request.upload_token
+    if request.parameters != null:
+        body["parameters"] = request.parameters.map(func(v): return null if v == null else v.to_dict())
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.dry_run:
@@ -316,6 +324,8 @@ func update_stack_from_git_hub(request: Gs2DeployUpdateStackFromGitHubRequest) -
         body["description"] = request.description
     if request.checkout_setting != null:
         body["checkoutSetting"] = request.checkout_setting.to_dict()
+    if request.parameters != null:
+        body["parameters"] = request.parameters.map(func(v): return null if v == null else v.to_dict())
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.dry_run:

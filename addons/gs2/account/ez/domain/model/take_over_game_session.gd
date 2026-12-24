@@ -70,13 +70,15 @@ func add_take_over_setting(
         _connection
     ), null)
 func add_take_over_setting_open_id_connect(
-    id_token
+    id_token,
+    authorization_code = null
 ) -> Gs2AsyncResult:
     var async_result = await _connection.run(
         _game_session,
         func(): return await _domain.create_open_id_connect(
             Gs2AccountCreateTakeOverOpenIdConnectRequest.new()
                 .with_id_token(id_token)
+                .with_authorization_code(authorization_code)
         )
     )
     if async_result.error != null:

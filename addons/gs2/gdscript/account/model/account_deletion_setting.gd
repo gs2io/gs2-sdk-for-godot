@@ -18,6 +18,7 @@ extends RefCounted
 var grace_period_minutes = null
 var login_during_grace_period = null
 var clean_user_data_scope = null
+var allow_immediate_deletion = null
 
 
 func with_grace_period_minutes(v) -> Gs2AccountAccountDeletionSetting:
@@ -35,6 +36,11 @@ func with_clean_user_data_scope(v) -> Gs2AccountAccountDeletionSetting:
     return self
 
 
+func with_allow_immediate_deletion(v) -> Gs2AccountAccountDeletionSetting:
+    allow_immediate_deletion = v
+    return self
+
+
 static func from_dict(data) -> Gs2AccountAccountDeletionSetting:
     if data == null:
         return null
@@ -42,6 +48,7 @@ static func from_dict(data) -> Gs2AccountAccountDeletionSetting:
     ret.grace_period_minutes = null if data.get("gracePeriodMinutes") == null else int(data.get("gracePeriodMinutes"))
     ret.login_during_grace_period = null if data.get("loginDuringGracePeriod") == null else str(data.get("loginDuringGracePeriod"))
     ret.clean_user_data_scope = null if data.get("cleanUserDataScope") == null else str(data.get("cleanUserDataScope"))
+    ret.allow_immediate_deletion = null if data.get("allowImmediateDeletion") == null else bool(data.get("allowImmediateDeletion"))
     return ret
 
 
@@ -50,4 +57,5 @@ func to_dict() -> Dictionary:
     ret["gracePeriodMinutes"] = grace_period_minutes
     ret["loginDuringGracePeriod"] = login_during_grace_period
     ret["cleanUserDataScope"] = clean_user_data_scope
+    ret["allowImmediateDeletion"] = allow_immediate_deletion
     return ret

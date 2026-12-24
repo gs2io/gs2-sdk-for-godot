@@ -20,6 +20,9 @@ var name = null
 var description = null
 var transaction_setting = null
 var transaction_setting_v2 = null
+var put_global_ranking_score_script = null
+var put_cluster_ranking_score_script = null
+var put_subscribe_ranking_score_script = null
 var log_setting = null
 var created_at = null
 var updated_at = null
@@ -48,6 +51,21 @@ func with_transaction_setting(v) -> Gs2Ranking2Namespace:
 
 func with_transaction_setting_v2(v) -> Gs2Ranking2Namespace:
     transaction_setting_v2 = v
+    return self
+
+
+func with_put_global_ranking_score_script(v) -> Gs2Ranking2Namespace:
+    put_global_ranking_score_script = v
+    return self
+
+
+func with_put_cluster_ranking_score_script(v) -> Gs2Ranking2Namespace:
+    put_cluster_ranking_score_script = v
+    return self
+
+
+func with_put_subscribe_ranking_score_script(v) -> Gs2Ranking2Namespace:
+    put_subscribe_ranking_score_script = v
     return self
 
 
@@ -113,6 +131,9 @@ static func from_dict(data) -> Gs2Ranking2Namespace:
     ret.description = null if data.get("description") == null else str(data.get("description"))
     ret.transaction_setting = null if data.get("transactionSetting") == null else Gs2Ranking2TransactionSetting.from_dict(data.get("transactionSetting"))
     ret.transaction_setting_v2 = null if data.get("transactionSettingV2") == null else Gs2Ranking2TransactionSettingV2.from_dict(data.get("transactionSettingV2"))
+    ret.put_global_ranking_score_script = null if data.get("putGlobalRankingScoreScript") == null else Gs2Ranking2ScriptSetting.from_dict(data.get("putGlobalRankingScoreScript"))
+    ret.put_cluster_ranking_score_script = null if data.get("putClusterRankingScoreScript") == null else Gs2Ranking2ScriptSetting.from_dict(data.get("putClusterRankingScoreScript"))
+    ret.put_subscribe_ranking_score_script = null if data.get("putSubscribeRankingScoreScript") == null else Gs2Ranking2ScriptSetting.from_dict(data.get("putSubscribeRankingScoreScript"))
     ret.log_setting = null if data.get("logSetting") == null else Gs2Ranking2LogSetting.from_dict(data.get("logSetting"))
     ret.created_at = null if data.get("createdAt") == null else int(data.get("createdAt"))
     ret.updated_at = null if data.get("updatedAt") == null else int(data.get("updatedAt"))
@@ -127,6 +148,9 @@ func to_dict() -> Dictionary:
     ret["description"] = description
     ret["transactionSetting"] = null if transaction_setting == null else transaction_setting.to_dict()
     ret["transactionSettingV2"] = null if transaction_setting_v2 == null else transaction_setting_v2.to_dict()
+    ret["putGlobalRankingScoreScript"] = null if put_global_ranking_score_script == null else put_global_ranking_score_script.to_dict()
+    ret["putClusterRankingScoreScript"] = null if put_cluster_ranking_score_script == null else put_cluster_ranking_score_script.to_dict()
+    ret["putSubscribeRankingScoreScript"] = null if put_subscribe_ranking_score_script == null else put_subscribe_ranking_score_script.to_dict()
     ret["logSetting"] = null if log_setting == null else log_setting.to_dict()
     ret["createdAt"] = created_at
     ret["updatedAt"] = updated_at

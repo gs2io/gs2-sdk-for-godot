@@ -17,6 +17,7 @@ extends RefCounted
 
 var configuration_path = null
 var client_id = null
+var allowed_client_ids = null
 var client_secret = null
 var apple_team_id = null
 var apple_key_id = null
@@ -33,6 +34,11 @@ func with_configuration_path(v) -> Gs2AccountOpenIdConnectSetting:
 
 func with_client_id(v) -> Gs2AccountOpenIdConnectSetting:
     client_id = v
+    return self
+
+
+func with_allowed_client_ids(v) -> Gs2AccountOpenIdConnectSetting:
+    allowed_client_ids = v
     return self
 
 
@@ -77,6 +83,7 @@ static func from_dict(data) -> Gs2AccountOpenIdConnectSetting:
     var ret = Gs2AccountOpenIdConnectSetting.new()
     ret.configuration_path = null if data.get("configurationPath") == null else str(data.get("configurationPath"))
     ret.client_id = null if data.get("clientId") == null else str(data.get("clientId"))
+    ret.allowed_client_ids = null if data.get("allowedClientIds") == null else data.get("allowedClientIds").map(func(v): return str(v))
     ret.client_secret = null if data.get("clientSecret") == null else str(data.get("clientSecret"))
     ret.apple_team_id = null if data.get("appleTeamId") == null else str(data.get("appleTeamId"))
     ret.apple_key_id = null if data.get("appleKeyId") == null else str(data.get("appleKeyId"))
@@ -91,6 +98,7 @@ func to_dict() -> Dictionary:
     var ret = {}
     ret["configurationPath"] = configuration_path
     ret["clientId"] = client_id
+    ret["allowedClientIds"] = allowed_client_ids
     ret["clientSecret"] = client_secret
     ret["appleTeamId"] = apple_team_id
     ret["appleKeyId"] = apple_key_id

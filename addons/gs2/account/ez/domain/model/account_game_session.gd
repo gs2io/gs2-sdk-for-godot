@@ -73,6 +73,21 @@ func request_deletion(
         _game_session,
         _connection
     ), null)
+func execute_deletion(
+) -> Gs2AsyncResult:
+    var async_result = await _connection.run(
+        _game_session,
+        func(): return await _domain.execute_deletion(
+            Gs2AccountExecuteDeletionRequest.new()
+        )
+    )
+    if async_result.error != null:
+        return async_result
+    return Gs2AsyncResult.new(Gs2AccountEzAccountGameSessionDomain.new(
+        async_result.result,
+        _game_session,
+        _connection
+    ), null)
 func issue_take_over_code(
     type
 ) -> Gs2AsyncResult:
@@ -81,6 +96,27 @@ func issue_take_over_code(
         func(): return await _domain.issue_take_over_code(
             Gs2AccountIssueTakeOverCodeRequest.new()
                 .with_type(type)
+        )
+    )
+    if async_result.error != null:
+        return async_result
+    return Gs2AsyncResult.new(Gs2AccountEzTakeOverGameSessionDomain.new(
+        async_result.result,
+        _game_session,
+        _connection
+    ), null)
+func update_take_over_setting_open_id_connect(
+    type,
+    id_token,
+    authorization_code = null
+) -> Gs2AsyncResult:
+    var async_result = await _connection.run(
+        _game_session,
+        func(): return await _domain.update_take_over_open_id_connect(
+            Gs2AccountUpdateTakeOverOpenIdConnectRequest.new()
+                .with_type(type)
+                .with_id_token(id_token)
+                .with_authorization_code(authorization_code)
         )
     )
     if async_result.error != null:

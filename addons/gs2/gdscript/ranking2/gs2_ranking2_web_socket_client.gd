@@ -25,6 +25,12 @@ func create_namespace(request: Gs2Ranking2CreateNamespaceRequest) -> Gs2AsyncRes
         body["transactionSetting"] = request.transaction_setting.to_dict()
     if request.transaction_setting_v2 != null:
         body["transactionSettingV2"] = request.transaction_setting_v2.to_dict()
+    if request.put_global_ranking_score_script != null:
+        body["putGlobalRankingScoreScript"] = request.put_global_ranking_score_script.to_dict()
+    if request.put_cluster_ranking_score_script != null:
+        body["putClusterRankingScoreScript"] = request.put_cluster_ranking_score_script.to_dict()
+    if request.put_subscribe_ranking_score_script != null:
+        body["putSubscribeRankingScoreScript"] = request.put_subscribe_ranking_score_script.to_dict()
     if request.log_setting != null:
         body["logSetting"] = request.log_setting.to_dict()
     if request.context_stack != null:
@@ -75,6 +81,12 @@ func update_namespace(request: Gs2Ranking2UpdateNamespaceRequest) -> Gs2AsyncRes
         body["transactionSetting"] = request.transaction_setting.to_dict()
     if request.transaction_setting_v2 != null:
         body["transactionSettingV2"] = request.transaction_setting_v2.to_dict()
+    if request.put_global_ranking_score_script != null:
+        body["putGlobalRankingScoreScript"] = request.put_global_ranking_score_script.to_dict()
+    if request.put_cluster_ranking_score_script != null:
+        body["putClusterRankingScoreScript"] = request.put_cluster_ranking_score_script.to_dict()
+    if request.put_subscribe_ranking_score_script != null:
+        body["putSubscribeRankingScoreScript"] = request.put_subscribe_ranking_score_script.to_dict()
     if request.log_setting != null:
         body["logSetting"] = request.log_setting.to_dict()
     if request.context_stack != null:
@@ -227,6 +239,60 @@ func check_import_user_data_by_user_id(request: Gs2Ranking2CheckImportUserDataBy
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2Ranking2CheckImportUserDataByUserIdResult.from_dict(response.body), null)
+
+
+func get_ignore_user(request: Gs2Ranking2GetIgnoreUserRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.user_id != null:
+        body["userId"] = request.user_id
+    if request.time_offset_token != null:
+        body["timeOffsetToken"] = request.time_offset_token
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("ranking2", "ignoreUser", "getIgnoreUser", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2Ranking2GetIgnoreUserResult.from_dict(response.body), null)
+
+
+func add_ignore_user(request: Gs2Ranking2AddIgnoreUserRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.user_id != null:
+        body["userId"] = request.user_id
+    if request.time_offset_token != null:
+        body["timeOffsetToken"] = request.time_offset_token
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("ranking2", "ignoreUser", "addIgnoreUser", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2Ranking2AddIgnoreUserResult.from_dict(response.body), null)
+
+
+func delete_ignore_user(request: Gs2Ranking2DeleteIgnoreUserRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.user_id != null:
+        body["userId"] = request.user_id
+    if request.time_offset_token != null:
+        body["timeOffsetToken"] = request.time_offset_token
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("ranking2", "ignoreUser", "deleteIgnoreUser", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2Ranking2DeleteIgnoreUserResult.from_dict(response.body), null)
 
 
 func put_global_ranking_score(request: Gs2Ranking2PutGlobalRankingScoreRequest) -> Gs2AsyncResult:

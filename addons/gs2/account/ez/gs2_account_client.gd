@@ -62,6 +62,19 @@ func create(namespace_name) -> Gs2AsyncResult:
     return Gs2AsyncResult.new(null if async_result.result == null else Gs2AccountEzCreateResult.from_model(async_result.result), null)
 
 
+func execute_deletion(game_session, namespace_name) -> Gs2AsyncResult:
+    var request_action = func():
+        var request = Gs2AccountExecuteDeletionRequest.new()
+        request.namespace_name = namespace_name
+        request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
+        return await _rest_client.execute_deletion(request)
+    var async_result = await _connection.run(game_session, request_action)
+    if async_result.error != null:
+        return Gs2AsyncResult.new(null, async_result.error)
+    return Gs2AsyncResult.new(null if async_result.result == null else Gs2AccountEzExecuteDeletionResult.from_model(async_result.result), null)
+
+
 func preview_take_over(namespace_name, type, user_identifier, password) -> Gs2AsyncResult:
     var request_action = func():
         var request = Gs2AccountPreviewTakeOverRequest.new()
@@ -118,7 +131,7 @@ func add_take_over_setting(game_session, namespace_name, type, user_identifier, 
     return Gs2AsyncResult.new(null if async_result.result == null else Gs2AccountEzAddTakeOverSettingResult.from_model(async_result.result), null)
 
 
-func add_take_over_setting_open_id_connect(game_session, namespace_name, type, id_token) -> Gs2AsyncResult:
+func add_take_over_setting_open_id_connect(game_session, namespace_name, type, id_token, authorization_code = null) -> Gs2AsyncResult:
     var request_action = func():
         var request = Gs2AccountCreateTakeOverOpenIdConnectRequest.new()
         request.namespace_name = namespace_name
@@ -126,6 +139,7 @@ func add_take_over_setting_open_id_connect(game_session, namespace_name, type, i
         request.context_stack = _connection.rest_session.default_context_stack
         request.type = type
         request.id_token = id_token
+        request.authorization_code = authorization_code
         return await _rest_client.create_take_over_open_id_connect(request)
     var async_result = await _connection.run(game_session, request_action)
     if async_result.error != null:
@@ -243,6 +257,22 @@ func update_take_over_setting(game_session, namespace_name, type, old_password, 
     if async_result.error != null:
         return Gs2AsyncResult.new(null, async_result.error)
     return Gs2AsyncResult.new(null if async_result.result == null else Gs2AccountEzUpdateTakeOverSettingResult.from_model(async_result.result), null)
+
+
+func update_take_over_setting_open_id_connect(game_session, namespace_name, type, id_token, authorization_code = null) -> Gs2AsyncResult:
+    var request_action = func():
+        var request = Gs2AccountUpdateTakeOverOpenIdConnectRequest.new()
+        request.namespace_name = namespace_name
+        request.access_token = game_session.access_token.token
+        request.context_stack = _connection.rest_session.default_context_stack
+        request.type = type
+        request.id_token = id_token
+        request.authorization_code = authorization_code
+        return await _rest_client.update_take_over_open_id_connect(request)
+    var async_result = await _connection.run(game_session, request_action)
+    if async_result.error != null:
+        return Gs2AsyncResult.new(null, async_result.error)
+    return Gs2AsyncResult.new(null if async_result.result == null else Gs2AccountEzUpdateTakeOverSettingOpenIdConnectResult.from_model(async_result.result), null)
 
 
 func add_platform_id_setting(game_session, namespace_name, type, user_identifier) -> Gs2AsyncResult:

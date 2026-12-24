@@ -51,6 +51,12 @@ func create_namespace(request: Gs2Ranking2CreateNamespaceRequest) -> Gs2AsyncRes
         body["transactionSetting"] = request.transaction_setting.to_dict()
     if request.transaction_setting_v2 != null:
         body["transactionSettingV2"] = request.transaction_setting_v2.to_dict()
+    if request.put_global_ranking_score_script != null:
+        body["putGlobalRankingScoreScript"] = request.put_global_ranking_score_script.to_dict()
+    if request.put_cluster_ranking_score_script != null:
+        body["putClusterRankingScoreScript"] = request.put_cluster_ranking_score_script.to_dict()
+    if request.put_subscribe_ranking_score_script != null:
+        body["putSubscribeRankingScoreScript"] = request.put_subscribe_ranking_score_script.to_dict()
     if request.log_setting != null:
         body["logSetting"] = request.log_setting.to_dict()
     if request.request_id != null:
@@ -110,6 +116,12 @@ func update_namespace(request: Gs2Ranking2UpdateNamespaceRequest) -> Gs2AsyncRes
         body["transactionSetting"] = request.transaction_setting.to_dict()
     if request.transaction_setting_v2 != null:
         body["transactionSettingV2"] = request.transaction_setting_v2.to_dict()
+    if request.put_global_ranking_score_script != null:
+        body["putGlobalRankingScoreScript"] = request.put_global_ranking_score_script.to_dict()
+    if request.put_cluster_ranking_score_script != null:
+        body["putClusterRankingScoreScript"] = request.put_cluster_ranking_score_script.to_dict()
+    if request.put_subscribe_ranking_score_script != null:
+        body["putSubscribeRankingScoreScript"] = request.put_subscribe_ranking_score_script.to_dict()
     if request.log_setting != null:
         body["logSetting"] = request.log_setting.to_dict()
     if request.request_id != null:
@@ -289,6 +301,87 @@ func check_import_user_data_by_user_id(request: Gs2Ranking2CheckImportUserDataBy
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2Ranking2CheckImportUserDataByUserIdResult.from_dict(response.body), null)
+
+
+func describe_ignore_users(request: Gs2Ranking2DescribeIgnoreUsersRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "ranking2").replace("{region}", session.region) + "/{namespaceName}/ignore/user"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    var headers = create_authorized_headers()
+    var query_strings = {}
+    if request.context_stack != null:
+        query_strings["contextStack"] = request.context_stack
+    if request.page_token != null:
+        query_strings["pageToken"] = request.page_token
+    if request.limit != null:
+        query_strings["limit"] = request.limit
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("GET", url, headers, query_strings, null)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2Ranking2DescribeIgnoreUsersResult.from_dict(response.body), null)
+
+
+func get_ignore_user(request: Gs2Ranking2GetIgnoreUserRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "ranking2").replace("{region}", session.region) + "/{namespaceName}/ignore/user/{userId}"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    var headers = create_authorized_headers()
+    var query_strings = {}
+    if request.context_stack != null:
+        query_strings["contextStack"] = request.context_stack
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("GET", url, headers, query_strings, null)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2Ranking2GetIgnoreUserResult.from_dict(response.body), null)
+
+
+func add_ignore_user(request: Gs2Ranking2AddIgnoreUserRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "ranking2").replace("{region}", session.region) + "/{namespaceName}/ignore/user/{userId}"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("PUT", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2Ranking2AddIgnoreUserResult.from_dict(response.body), null)
+
+
+func delete_ignore_user(request: Gs2Ranking2DeleteIgnoreUserRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "ranking2").replace("{region}", session.region) + "/{namespaceName}/ignore/user/{userId}"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    url = url.replace("{userId}", "null" if (request.user_id == null or str(request.user_id) == "") else str(request.user_id))
+    var headers = create_authorized_headers()
+    var query_strings = {}
+    if request.context_stack != null:
+        query_strings["contextStack"] = request.context_stack
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.time_offset_token != null:
+        headers["X-GS2-TIME-OFFSET-TOKEN"] = request.time_offset_token
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("DELETE", url, headers, query_strings, null)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2Ranking2DeleteIgnoreUserResult.from_dict(response.body), null)
 
 
 func describe_global_ranking_models(request: Gs2Ranking2DescribeGlobalRankingModelsRequest) -> Gs2AsyncResult:
@@ -637,7 +730,7 @@ func delete_global_ranking_score_by_user_id(request: Gs2Ranking2DeleteGlobalRank
 
 
 func verify_global_ranking_score(request: Gs2Ranking2VerifyGlobalRankingScoreRequest) -> Gs2AsyncResult:
-    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "ranking2").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/score/global/{rankingName}/verify/{verifyType}"
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "ranking2").replace("{region}", session.region) + "/{namespaceName}/user/me/score/global/{rankingName}/verify/{verifyType}"
     url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
     url = url.replace("{rankingName}", "null" if (request.ranking_name == null or str(request.ranking_name) == "") else str(request.ranking_name))
     url = url.replace("{verifyType}", "null" if (request.verify_type == null or str(request.verify_type) == "") else str(request.verify_type))
@@ -1441,7 +1534,7 @@ func delete_cluster_ranking_score_by_user_id(request: Gs2Ranking2DeleteClusterRa
 
 
 func verify_cluster_ranking_score(request: Gs2Ranking2VerifyClusterRankingScoreRequest) -> Gs2AsyncResult:
-    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "ranking2").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/score/cluster/{rankingName}/{clusterName}/verify/{verifyType}"
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "ranking2").replace("{region}", session.region) + "/{namespaceName}/user/me/score/cluster/{rankingName}/{clusterName}/verify/{verifyType}"
     url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
     url = url.replace("{rankingName}", "null" if (request.ranking_name == null or str(request.ranking_name) == "") else str(request.ranking_name))
     url = url.replace("{clusterName}", "null" if (request.cluster_name == null or str(request.cluster_name) == "") else str(request.cluster_name))
@@ -2335,7 +2428,7 @@ func delete_subscribe_ranking_score_by_user_id(request: Gs2Ranking2DeleteSubscri
 
 
 func verify_subscribe_ranking_score(request: Gs2Ranking2VerifySubscribeRankingScoreRequest) -> Gs2AsyncResult:
-    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "ranking2").replace("{region}", session.region) + "/{namespaceName}/user/{userId}/score/subscribe/{rankingName}/verify/{verifyType}"
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "ranking2").replace("{region}", session.region) + "/{namespaceName}/user/me/score/subscribe/{rankingName}/verify/{verifyType}"
     url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
     url = url.replace("{rankingName}", "null" if (request.ranking_name == null or str(request.ranking_name) == "") else str(request.ranking_name))
     url = url.replace("{verifyType}", "null" if (request.verify_type == null or str(request.verify_type) == "") else str(request.verify_type))

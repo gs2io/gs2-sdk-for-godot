@@ -65,6 +65,29 @@ func request_deletion(
     return Gs2AsyncResult.new(domain, null)
 
 
+func execute_deletion(
+    request: Gs2AccountExecuteDeletionRequest
+) -> Gs2AsyncResult:
+    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
+    request = request.with_namespace_name(namespace_name)
+    request = request.with_access_token(null if access_token == null else access_token.token)
+    var async_result = await Gs2AccountExecuteDeletionMethodCache.invoke(
+        _gs2.cache,
+        user_id,
+        (null if access_token == null else access_token.time_offset),
+        request,
+        func(): return await _client.execute_deletion(request)
+    )
+    if async_result.error != null:
+        return async_result
+    var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
+    var domain = self
+    return Gs2AsyncResult.new(domain, null)
+
+
 func issue_take_over_code(
     request: Gs2AccountIssueTakeOverCodeRequest
 ) -> Gs2AsyncResult:
@@ -92,6 +115,35 @@ func issue_take_over_code(
         (null if ref == null else ref.type)
     )
     domain.password = null if result == null else result.password
+    return Gs2AsyncResult.new(domain, null)
+
+
+func update_take_over_open_id_connect(
+    request: Gs2AccountUpdateTakeOverOpenIdConnectRequest
+) -> Gs2AsyncResult:
+    request = request.with_context_stack(_gs2.default_context_stack if request.context_stack == null or request.context_stack == "" else request.context_stack)
+    request = request.with_namespace_name(namespace_name)
+    request = request.with_access_token(null if access_token == null else access_token.token)
+    var async_result = await Gs2AccountUpdateTakeOverOpenIdConnectMethodCache.invoke(
+        _gs2.cache,
+        user_id,
+        (null if access_token == null else access_token.time_offset),
+        request,
+        func(): return await _client.update_take_over_open_id_connect(request)
+    )
+    if async_result.error != null:
+        return async_result
+    var result = async_result.result
+    var script_transaction_error = _gs2.update_cache_from_script_transaction_results(null if result == null else result.metadata, (null if access_token == null else access_token.time_offset))
+    if script_transaction_error != null:
+        return Gs2AsyncResult.new(null, script_transaction_error)
+    var ref = null if result == null else result.item
+    var domain = Gs2AccountTakeOverAccessTokenDomain.new(
+        _gs2,
+        namespace_name,
+        access_token,
+        (null if ref == null else ref.type)
+    )
     return Gs2AsyncResult.new(domain, null)
 
 

@@ -1017,6 +1017,8 @@ func delete_progress_by_user_id(request: Gs2EnhanceDeleteProgressByUserIdRequest
     var query_strings = {}
     if request.context_stack != null:
         query_strings["contextStack"] = request.context_stack
+    if request.progress_name != null:
+        query_strings["progressName"] = request.progress_name
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:

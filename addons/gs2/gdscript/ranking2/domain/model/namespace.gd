@@ -507,6 +507,60 @@ func cluster_ranking_model(
     )
 
 
+func ignore_users(
+) -> Gs2Ranking2DescribeIgnoreUsersIterator:
+    return Gs2Ranking2DescribeIgnoreUsersIterator.new(
+        _gs2,
+        _client,
+        namespace_name
+    )
+
+
+func subscribe_ignore_users(
+    callback: Callable
+) -> int:
+    return _gs2.cache.list_subscribe(
+        "Gs2Ranking2IgnoreUser",
+        Gs2Ranking2IgnoreUserCache.cache_parent_key(
+            namespace_name,
+            null
+        ),
+        callback
+    )
+
+
+func unsubscribe_ignore_users(
+    callback_id: int
+) -> void:
+    _gs2.cache.list_unsubscribe(
+        "Gs2Ranking2IgnoreUser",
+        Gs2Ranking2IgnoreUserCache.cache_parent_key(
+            namespace_name,
+            null
+        ),
+        callback_id
+    )
+
+
+func invalidate_ignore_users(
+) -> void:
+    _gs2.cache.clear_list_cache(
+        "Gs2Ranking2IgnoreUser",
+        Gs2Ranking2IgnoreUserCache.cache_parent_key(
+            namespace_name,
+            null
+        )
+    )
+func ignore_user(
+    user_id
+) -> Gs2Ranking2IgnoreUserDomain:
+    return Gs2Ranking2IgnoreUserDomain.new(
+        _gs2,
+        namespace_name,
+        user_id
+    )
+
+
 func cluster_ranking_model_masters(
     name_prefix = null
 ) -> Gs2Ranking2DescribeClusterRankingModelMastersIterator:

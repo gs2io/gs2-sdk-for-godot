@@ -32,6 +32,7 @@ var account_deletion_setting = null
 var request_deletion_script = null
 var cancel_deletion_script = null
 var execute_deletion_script = null
+var revocation_setting = null
 var log_setting = null
 var created_at = null
 var updated_at = null
@@ -123,6 +124,11 @@ func with_execute_deletion_script(v) -> Gs2AccountNamespace:
     return self
 
 
+func with_revocation_setting(v) -> Gs2AccountNamespace:
+    revocation_setting = v
+    return self
+
+
 func with_log_setting(v) -> Gs2AccountNamespace:
     log_setting = v
     return self
@@ -197,6 +203,7 @@ static func from_dict(data) -> Gs2AccountNamespace:
     ret.request_deletion_script = null if data.get("requestDeletionScript") == null else Gs2AccountScriptSetting.from_dict(data.get("requestDeletionScript"))
     ret.cancel_deletion_script = null if data.get("cancelDeletionScript") == null else Gs2AccountScriptSetting.from_dict(data.get("cancelDeletionScript"))
     ret.execute_deletion_script = null if data.get("executeDeletionScript") == null else Gs2AccountScriptSetting.from_dict(data.get("executeDeletionScript"))
+    ret.revocation_setting = null if data.get("revocationSetting") == null else Gs2AccountRevocationSetting.from_dict(data.get("revocationSetting"))
     ret.log_setting = null if data.get("logSetting") == null else Gs2AccountLogSetting.from_dict(data.get("logSetting"))
     ret.created_at = null if data.get("createdAt") == null else int(data.get("createdAt"))
     ret.updated_at = null if data.get("updatedAt") == null else int(data.get("updatedAt"))
@@ -223,6 +230,7 @@ func to_dict() -> Dictionary:
     ret["requestDeletionScript"] = null if request_deletion_script == null else request_deletion_script.to_dict()
     ret["cancelDeletionScript"] = null if cancel_deletion_script == null else cancel_deletion_script.to_dict()
     ret["executeDeletionScript"] = null if execute_deletion_script == null else execute_deletion_script.to_dict()
+    ret["revocationSetting"] = null if revocation_setting == null else revocation_setting.to_dict()
     ret["logSetting"] = null if log_setting == null else log_setting.to_dict()
     ret["createdAt"] = created_at
     ret["updatedAt"] = updated_at

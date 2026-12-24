@@ -381,6 +381,26 @@ func cancel_deletion_by_user_id(request: Gs2AccountCancelDeletionByUserIdRequest
     return Gs2AsyncResult.new(Gs2AccountCancelDeletionByUserIdResult.from_dict(response.body), null)
 
 
+func execute_deletion(request: Gs2AccountExecuteDeletionRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.access_token != null:
+        body["accessToken"] = request.access_token
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.access_token != null:
+        body["xGs2AccessToken"] = request.access_token
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("account", "account", "executeDeletion", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2AccountExecuteDeletionResult.from_dict(response.body), null)
+
+
 func execute_deletion_by_user_id(request: Gs2AccountExecuteDeletionByUserIdRequest) -> Gs2AsyncResult:
     var body = {}
     if request.namespace_name != null:
@@ -503,6 +523,8 @@ func create_take_over_open_id_connect(request: Gs2AccountCreateTakeOverOpenIdCon
         body["type"] = request.type
     if request.id_token != null:
         body["idToken"] = request.id_token
+    if request.authorization_code != null:
+        body["authorizationCode"] = request.authorization_code
     if request.context_stack != null:
         body["contextStack"] = request.context_stack
     if request.access_token != null:
@@ -527,6 +549,8 @@ func create_take_over_open_id_connect_and_by_user_id(request: Gs2AccountCreateTa
         body["type"] = request.type
     if request.id_token != null:
         body["idToken"] = request.id_token
+    if request.authorization_code != null:
+        body["authorizationCode"] = request.authorization_code
     if request.time_offset_token != null:
         body["timeOffsetToken"] = request.time_offset_token
     if request.context_stack != null:
@@ -631,6 +655,58 @@ func update_take_over_by_user_id(request: Gs2AccountUpdateTakeOverByUserIdReques
     if response.error != null:
         return Gs2AsyncResult.new(null, Gs2AccountErrorResolver.resolve("UpdateTakeOverByUserId", response.error))
     return Gs2AsyncResult.new(Gs2AccountUpdateTakeOverByUserIdResult.from_dict(response.body), null)
+
+
+func update_take_over_open_id_connect(request: Gs2AccountUpdateTakeOverOpenIdConnectRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.access_token != null:
+        body["accessToken"] = request.access_token
+    if request.type != null:
+        body["type"] = request.type
+    if request.id_token != null:
+        body["idToken"] = request.id_token
+    if request.authorization_code != null:
+        body["authorizationCode"] = request.authorization_code
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.access_token != null:
+        body["xGs2AccessToken"] = request.access_token
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("account", "takeOver", "updateTakeOverOpenIdConnect", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2AccountUpdateTakeOverOpenIdConnectResult.from_dict(response.body), null)
+
+
+func update_take_over_open_id_connect_by_user_id(request: Gs2AccountUpdateTakeOverOpenIdConnectByUserIdRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.user_id != null:
+        body["userId"] = request.user_id
+    if request.type != null:
+        body["type"] = request.type
+    if request.id_token != null:
+        body["idToken"] = request.id_token
+    if request.authorization_code != null:
+        body["authorizationCode"] = request.authorization_code
+    if request.time_offset_token != null:
+        body["timeOffsetToken"] = request.time_offset_token
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.duplication_avoider != null:
+        body["xGs2DuplicationAvoider"] = request.duplication_avoider
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("account", "takeOver", "updateTakeOverOpenIdConnectByUserId", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2AccountUpdateTakeOverOpenIdConnectByUserIdResult.from_dict(response.body), null)
 
 
 func delete_take_over(request: Gs2AccountDeleteTakeOverRequest) -> Gs2AsyncResult:
@@ -1009,6 +1085,22 @@ func delete_data_owner_by_user_id(request: Gs2AccountDeleteDataOwnerByUserIdRequ
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
     return Gs2AsyncResult.new(Gs2AccountDeleteDataOwnerByUserIdResult.from_dict(response.body), null)
+
+
+func get_revocation_result(request: Gs2AccountGetRevocationResultRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.schedule_key != null:
+        body["scheduleKey"] = request.schedule_key
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("account", "revocationResult", "getRevocationResult", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2AccountGetRevocationResultResult.from_dict(response.body), null)
 
 
 func pre_update_current_model_master(request: Gs2AccountPreUpdateCurrentModelMasterRequest) -> Gs2AsyncResult:

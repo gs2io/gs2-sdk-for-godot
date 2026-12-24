@@ -17,6 +17,7 @@ extends Gs2Request
 
 var namespace_name = null
 var user_id = null
+var progress_name = null
 var time_offset_token = null
 var duplication_avoider = null
 
@@ -28,6 +29,11 @@ func with_namespace_name(v) -> Gs2EnhanceDeleteProgressByUserIdRequest:
 
 func with_user_id(v) -> Gs2EnhanceDeleteProgressByUserIdRequest:
     user_id = v
+    return self
+
+
+func with_progress_name(v) -> Gs2EnhanceDeleteProgressByUserIdRequest:
+    progress_name = v
     return self
 
 
@@ -47,6 +53,7 @@ static func from_dict(data) -> Gs2EnhanceDeleteProgressByUserIdRequest:
     var ret = Gs2EnhanceDeleteProgressByUserIdRequest.new()
     ret.namespace_name = null if data.get("namespaceName") == null else str(data.get("namespaceName"))
     ret.user_id = null if data.get("userId") == null else str(data.get("userId"))
+    ret.progress_name = null if data.get("progressName") == null else str(data.get("progressName"))
     ret.time_offset_token = null if data.get("timeOffsetToken") == null else str(data.get("timeOffsetToken"))
     return ret
 
@@ -55,5 +62,6 @@ func to_dict() -> Dictionary:
     var ret = {}
     ret["namespaceName"] = namespace_name
     ret["userId"] = user_id
+    ret["progressName"] = progress_name
     ret["timeOffsetToken"] = time_offset_token
     return ret

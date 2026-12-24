@@ -472,6 +472,112 @@ func take_over_type_model_master(
     )
 
 
+func revocation_results(
+) -> Gs2AccountDescribeRevocationResultsIterator:
+    return Gs2AccountDescribeRevocationResultsIterator.new(
+        _gs2,
+        _client,
+        namespace_name
+    )
+
+
+func subscribe_revocation_results(
+    callback: Callable
+) -> int:
+    return _gs2.cache.list_subscribe(
+        "Gs2AccountRevocationResult",
+        Gs2AccountRevocationResultCache.cache_parent_key(
+            namespace_name,
+            null
+        ),
+        callback
+    )
+
+
+func unsubscribe_revocation_results(
+    callback_id: int
+) -> void:
+    _gs2.cache.list_unsubscribe(
+        "Gs2AccountRevocationResult",
+        Gs2AccountRevocationResultCache.cache_parent_key(
+            namespace_name,
+            null
+        ),
+        callback_id
+    )
+
+
+func invalidate_revocation_results(
+) -> void:
+    _gs2.cache.clear_list_cache(
+        "Gs2AccountRevocationResult",
+        Gs2AccountRevocationResultCache.cache_parent_key(
+            namespace_name,
+            null
+        )
+    )
+
+
+func describe_revocation_results_by_user_id(
+    time_offset_token = null
+) -> Gs2AccountDescribeRevocationResultsByUserIdIterator:
+    return Gs2AccountDescribeRevocationResultsByUserIdIterator.new(
+        _gs2,
+        _client,
+        namespace_name,
+        null,
+        time_offset_token
+    )
+
+
+func subscribe_describe_revocation_results_by_user_id(
+    callback: Callable,
+    user_id
+) -> int:
+    return _gs2.cache.list_subscribe(
+        "Gs2AccountRevocationResult",
+        Gs2AccountRevocationResultCache.cache_parent_key(
+            namespace_name,
+            null
+        ),
+        callback
+    )
+
+
+func unsubscribe_describe_revocation_results_by_user_id(
+    callback_id: int,
+    user_id
+) -> void:
+    _gs2.cache.list_unsubscribe(
+        "Gs2AccountRevocationResult",
+        Gs2AccountRevocationResultCache.cache_parent_key(
+            namespace_name,
+            null
+        ),
+        callback_id
+    )
+
+
+func invalidate_describe_revocation_results_by_user_id(
+    user_id
+) -> void:
+    _gs2.cache.clear_list_cache(
+        "Gs2AccountRevocationResult",
+        Gs2AccountRevocationResultCache.cache_parent_key(
+            namespace_name,
+            null
+        )
+    )
+func revocation_result(
+    schedule_key
+) -> Gs2AccountRevocationResultDomain:
+    return Gs2AccountRevocationResultDomain.new(
+        _gs2,
+        namespace_name,
+        schedule_key
+    )
+
+
 func model() -> Gs2AsyncResult:
     var pair = Gs2AccountNamespaceCache.get_cache(
         _gs2.cache,

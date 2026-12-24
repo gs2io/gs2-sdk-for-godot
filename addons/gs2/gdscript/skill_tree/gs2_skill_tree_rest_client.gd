@@ -723,6 +723,8 @@ func mark_reset_by_user_id(request: Gs2SkillTreeMarkResetByUserIdRequest) -> Gs2
     var body = {}
     if request.context_stack != null:
         body["contextStack"] = request.context_stack
+    if request.expected_revision != null:
+        body["expectedRevision"] = request.expected_revision
     if request.request_id != null:
         headers["X-GS2-REQUEST-ID"] = request.request_id
     if request.duplication_avoider != null:

@@ -19,6 +19,7 @@ var namespace_name = null
 var user_id = null
 var type = null
 var id_token = null
+var authorization_code = null
 var time_offset_token = null
 var duplication_avoider = null
 
@@ -43,6 +44,11 @@ func with_id_token(v) -> Gs2AccountCreateTakeOverOpenIdConnectAndByUserIdRequest
     return self
 
 
+func with_authorization_code(v) -> Gs2AccountCreateTakeOverOpenIdConnectAndByUserIdRequest:
+    authorization_code = v
+    return self
+
+
 func with_time_offset_token(v) -> Gs2AccountCreateTakeOverOpenIdConnectAndByUserIdRequest:
     time_offset_token = v
     return self
@@ -61,6 +67,7 @@ static func from_dict(data) -> Gs2AccountCreateTakeOverOpenIdConnectAndByUserIdR
     ret.user_id = null if data.get("userId") == null else str(data.get("userId"))
     ret.type = null if data.get("type") == null else int(data.get("type"))
     ret.id_token = null if data.get("idToken") == null else str(data.get("idToken"))
+    ret.authorization_code = null if data.get("authorizationCode") == null else str(data.get("authorizationCode"))
     ret.time_offset_token = null if data.get("timeOffsetToken") == null else str(data.get("timeOffsetToken"))
     return ret
 
@@ -71,5 +78,6 @@ func to_dict() -> Dictionary:
     ret["userId"] = user_id
     ret["type"] = type
     ret["idToken"] = id_token
+    ret["authorizationCode"] = authorization_code
     ret["timeOffsetToken"] = time_offset_token
     return ret

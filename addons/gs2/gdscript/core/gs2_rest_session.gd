@@ -65,8 +65,10 @@ func open() -> Gs2AsyncResult:
     _opening = false
     if response.error != null:
         return Gs2AsyncResult.new(null, response.error)
-    if response.body != null:
-        credential.project_token = response.body.get("access_token")
+    var token = response.body.get("access_token") if response.body is Dictionary else null
+    if not (token is String) or token == "":
+        return Gs2AsyncResult.new(null, Gs2Exception.extract_error("core.network.response.failed", 0))
+    credential.project_token = token
     owner_id = credential.client_id
     return Gs2AsyncResult.new(null, null)
 
@@ -242,7 +244,7 @@ func _request_raw(
 
 
 ## 接続済みの client で 1 往復する。戻り値は [応答, 書き込んだか]。
-## 応答が null なのは応答を受け取る前に接続が切れたとき。
+## 応答が null なのは応答を最後まで受け取る前に接続が切れたとき。
 func _exchange(
     connection_key: String,
     client: HTTPClient,
@@ -275,17 +277,23 @@ func _exchange(
         var lower = header.to_lower()
         if lower.begins_with("connection:") and lower.contains("close"):
             reusable = false
+    # 長さの分かる本文は、途中で切れたことを見分けられる（分からない本文は、接続が閉じたところが終わり）
+    var has_body_end = client.is_response_chunked() or client.get_response_body_length() >= 0
     var body_bytes = PackedByteArray()
     while client.get_status() == HTTPClient.STATUS_BODY:
         if Time.get_ticks_msec() > deadline:
             client.close()
             return [Gs2RestResponse.network_error("core.network.timeout"), true]
-        client.poll()
+        # poll() は呼ばない。サーバーが送り終えて閉じた接続では、届いている本文を読む前に接続エラーになる。
+        # 受信と切断の検出は read_response_body_chunk() が行う
         var chunk = client.read_response_body_chunk()
         if chunk.size() == 0:
             await Engine.get_main_loop().process_frame
         else:
             body_bytes.append_array(chunk)
+    if has_body_end and client.get_status() != HTTPClient.STATUS_CONNECTED:
+        client.close()
+        return [null, true]
     if reusable and client.get_status() == HTTPClient.STATUS_CONNECTED:
         _put_idle_connection(connection_key, client)
     else:

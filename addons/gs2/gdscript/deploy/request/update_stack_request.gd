@@ -20,6 +20,7 @@ var description = null
 var mode = null
 var template = null
 var upload_token = null
+var parameters = null
 
 
 func with_stack_name(v) -> Gs2DeployUpdateStackRequest:
@@ -47,6 +48,11 @@ func with_upload_token(v) -> Gs2DeployUpdateStackRequest:
     return self
 
 
+func with_parameters(v) -> Gs2DeployUpdateStackRequest:
+    parameters = v
+    return self
+
+
 static func from_dict(data) -> Gs2DeployUpdateStackRequest:
     if data == null:
         return null
@@ -56,6 +62,7 @@ static func from_dict(data) -> Gs2DeployUpdateStackRequest:
     ret.mode = null if data.get("mode") == null else str(data.get("mode"))
     ret.template = null if data.get("template") == null else str(data.get("template"))
     ret.upload_token = null if data.get("uploadToken") == null else str(data.get("uploadToken"))
+    ret.parameters = null if data.get("parameters") == null else data.get("parameters").map(func(v): return Gs2DeployStackParameter.from_dict(v))
     return ret
 
 
@@ -66,4 +73,5 @@ func to_dict() -> Dictionary:
     ret["mode"] = mode
     ret["template"] = template
     ret["uploadToken"] = upload_token
+    ret["parameters"] = null if parameters == null else parameters.map(func(v): return null if v == null else v.to_dict())
     return ret
