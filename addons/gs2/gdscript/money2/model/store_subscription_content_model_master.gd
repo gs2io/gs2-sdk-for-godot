@@ -21,6 +21,7 @@ var description = null
 var metadata = null
 var schedule_namespace_id = null
 var trigger_name = null
+var trigger_start_mode = null
 var reallocate_span_days = null
 var trigger_extend_mode = null
 var rollup_hour = null
@@ -58,6 +59,11 @@ func with_schedule_namespace_id(v) -> Gs2Money2StoreSubscriptionContentModelMast
 
 func with_trigger_name(v) -> Gs2Money2StoreSubscriptionContentModelMaster:
     trigger_name = v
+    return self
+
+
+func with_trigger_start_mode(v) -> Gs2Money2StoreSubscriptionContentModelMaster:
+    trigger_start_mode = v
     return self
 
 
@@ -155,6 +161,7 @@ static func from_dict(data) -> Gs2Money2StoreSubscriptionContentModelMaster:
     ret.metadata = null if data.get("metadata") == null else str(data.get("metadata"))
     ret.schedule_namespace_id = null if data.get("scheduleNamespaceId") == null else str(data.get("scheduleNamespaceId"))
     ret.trigger_name = null if data.get("triggerName") == null else str(data.get("triggerName"))
+    ret.trigger_start_mode = null if data.get("triggerStartMode") == null else str(data.get("triggerStartMode"))
     ret.reallocate_span_days = null if data.get("reallocateSpanDays") == null else int(data.get("reallocateSpanDays"))
     ret.trigger_extend_mode = null if data.get("triggerExtendMode") == null else str(data.get("triggerExtendMode"))
     ret.rollup_hour = null if data.get("rollupHour") == null else int(data.get("rollupHour"))
@@ -174,6 +181,7 @@ func to_dict() -> Dictionary:
     ret["metadata"] = metadata
     ret["scheduleNamespaceId"] = schedule_namespace_id
     ret["triggerName"] = trigger_name
+    ret["triggerStartMode"] = trigger_start_mode
     ret["reallocateSpanDays"] = reallocate_span_days
     ret["triggerExtendMode"] = trigger_extend_mode
     ret["rollupHour"] = rollup_hour

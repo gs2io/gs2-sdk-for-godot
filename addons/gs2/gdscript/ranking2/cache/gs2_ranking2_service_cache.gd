@@ -374,6 +374,24 @@ static func put_cache(
             Gs2Ranking2DeleteIgnoreUserRequest.from_dict(_parse(request_payload))
         )
         return
+    if method == "describeRankingResets":
+        Gs2Ranking2DescribeRankingResetsMethodCache.put_cache(
+            Gs2Ranking2DescribeRankingResetsResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2Ranking2DescribeRankingResetsRequest.from_dict(_parse(request_payload))
+        )
+        return
+    if method == "resetRanking":
+        Gs2Ranking2ResetRankingMethodCache.put_cache(
+            Gs2Ranking2ResetRankingResult.from_dict(_parse(result_payload)),
+            cache,
+            user_id,
+            null,
+            Gs2Ranking2ResetRankingRequest.from_dict(_parse(request_payload))
+        )
+        return
     if method == "describeGlobalRankingModels":
         Gs2Ranking2DescribeGlobalRankingModelsMethodCache.put_cache(
             Gs2Ranking2DescribeGlobalRankingModelsResult.from_dict(_parse(result_payload)),

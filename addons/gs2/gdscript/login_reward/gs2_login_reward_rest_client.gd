@@ -339,6 +339,8 @@ func create_bonus_model_master(request: Gs2LoginRewardCreateBonusModelMasterRequ
         body["resetHour"] = request.reset_hour
     if request.repeat != null:
         body["repeat"] = request.repeat
+    if request.reset_on_missed_day != null:
+        body["resetOnMissedDay"] = request.reset_on_missed_day
     if request.rewards != null:
         body["rewards"] = request.rewards.map(func(v): return null if v == null else v.to_dict())
     if request.missed_receive_relief != null:
@@ -395,6 +397,8 @@ func update_bonus_model_master(request: Gs2LoginRewardUpdateBonusModelMasterRequ
         body["resetHour"] = request.reset_hour
     if request.repeat != null:
         body["repeat"] = request.repeat
+    if request.reset_on_missed_day != null:
+        body["resetOnMissedDay"] = request.reset_on_missed_day
     if request.rewards != null:
         body["rewards"] = request.rewards.map(func(v): return null if v == null else v.to_dict())
     if request.missed_receive_relief != null:

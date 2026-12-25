@@ -385,6 +385,8 @@ func create_store_subscription_content_model_master(request: Gs2Money2CreateStor
         body["triggerExtendMode"] = request.trigger_extend_mode
     if request.rollup_hour != null:
         body["rollupHour"] = request.rollup_hour
+    if request.trigger_start_mode != null:
+        body["triggerStartMode"] = request.trigger_start_mode
     if request.reallocate_span_days != null:
         body["reallocateSpanDays"] = request.reallocate_span_days
     if request.apple_app_store != null:
@@ -435,6 +437,8 @@ func update_store_subscription_content_model_master(request: Gs2Money2UpdateStor
         body["triggerExtendMode"] = request.trigger_extend_mode
     if request.rollup_hour != null:
         body["rollupHour"] = request.rollup_hour
+    if request.trigger_start_mode != null:
+        body["triggerStartMode"] = request.trigger_start_mode
     if request.reallocate_span_days != null:
         body["reallocateSpanDays"] = request.reallocate_span_days
     if request.apple_app_store != null:

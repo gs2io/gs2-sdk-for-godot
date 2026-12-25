@@ -561,6 +561,64 @@ func ignore_user(
     )
 
 
+func ranking_resets(
+) -> Gs2Ranking2DescribeRankingResetsIterator:
+    return Gs2Ranking2DescribeRankingResetsIterator.new(
+        _gs2,
+        _client,
+        namespace_name
+    )
+
+
+func subscribe_ranking_resets(
+    callback: Callable
+) -> int:
+    return _gs2.cache.list_subscribe(
+        "Gs2Ranking2RankingReset",
+        Gs2Ranking2RankingResetCache.cache_parent_key(
+            namespace_name,
+            null
+        ),
+        callback
+    )
+
+
+func unsubscribe_ranking_resets(
+    callback_id: int
+) -> void:
+    _gs2.cache.list_unsubscribe(
+        "Gs2Ranking2RankingReset",
+        Gs2Ranking2RankingResetCache.cache_parent_key(
+            namespace_name,
+            null
+        ),
+        callback_id
+    )
+
+
+func invalidate_ranking_resets(
+) -> void:
+    _gs2.cache.clear_list_cache(
+        "Gs2Ranking2RankingReset",
+        Gs2Ranking2RankingResetCache.cache_parent_key(
+            namespace_name,
+            null
+        )
+    )
+func ranking_reset(
+    ranking_type,
+    ranking_name,
+    season
+) -> Gs2Ranking2RankingResetDomain:
+    return Gs2Ranking2RankingResetDomain.new(
+        _gs2,
+        namespace_name,
+        ranking_type,
+        ranking_name,
+        season
+    )
+
+
 func cluster_ranking_model_masters(
     name_prefix = null
 ) -> Gs2Ranking2DescribeClusterRankingModelMastersIterator:

@@ -384,6 +384,50 @@ func delete_ignore_user(request: Gs2Ranking2DeleteIgnoreUserRequest) -> Gs2Async
     return Gs2AsyncResult.new(Gs2Ranking2DeleteIgnoreUserResult.from_dict(response.body), null)
 
 
+func describe_ranking_resets(request: Gs2Ranking2DescribeRankingResetsRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "ranking2").replace("{region}", session.region) + "/{namespaceName}/reset"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    var headers = create_authorized_headers()
+    var query_strings = {}
+    if request.context_stack != null:
+        query_strings["contextStack"] = request.context_stack
+    if request.page_token != null:
+        query_strings["pageToken"] = request.page_token
+    if request.limit != null:
+        query_strings["limit"] = request.limit
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("GET", url, headers, query_strings, null)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2Ranking2DescribeRankingResetsResult.from_dict(response.body), null)
+
+
+func reset_ranking(request: Gs2Ranking2ResetRankingRequest) -> Gs2AsyncResult:
+    var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "ranking2").replace("{region}", session.region) + "/{namespaceName}/reset"
+    url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))
+    var headers = create_authorized_headers()
+    var body = {}
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.ranking_type != null:
+        body["rankingType"] = request.ranking_type
+    if request.ranking_name != null:
+        body["rankingName"] = request.ranking_name
+    if request.season != null:
+        body["season"] = request.season
+    if request.request_id != null:
+        headers["X-GS2-REQUEST-ID"] = request.request_id
+    if request.dry_run:
+        headers["X-GS2-DRY-RUN"] = "true"
+    var response = await session.send("POST", url, headers, {}, body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2Ranking2ResetRankingResult.from_dict(response.body), null)
+
+
 func describe_global_ranking_models(request: Gs2Ranking2DescribeGlobalRankingModelsRequest) -> Gs2AsyncResult:
     var url = Gs2Constant.ENDPOINT_HOST.replace("{service}", "ranking2").replace("{region}", session.region) + "/{namespaceName}/model/global"
     url = url.replace("{namespaceName}", "null" if (request.namespace_name == null or str(request.namespace_name) == "") else str(request.namespace_name))

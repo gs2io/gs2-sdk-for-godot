@@ -19,6 +19,7 @@ var namespace_id = null
 var name = null
 var description = null
 var version = null
+var max_pattern_count = null
 var log_setting = null
 var created_at = null
 var updated_at = null
@@ -42,6 +43,11 @@ func with_description(v) -> Gs2NewsNamespace:
 
 func with_version(v) -> Gs2NewsNamespace:
     version = v
+    return self
+
+
+func with_max_pattern_count(v) -> Gs2NewsNamespace:
+    max_pattern_count = v
     return self
 
 
@@ -106,6 +112,7 @@ static func from_dict(data) -> Gs2NewsNamespace:
     ret.name = null if data.get("name") == null else str(data.get("name"))
     ret.description = null if data.get("description") == null else str(data.get("description"))
     ret.version = null if data.get("version") == null else str(data.get("version"))
+    ret.max_pattern_count = null if data.get("maxPatternCount") == null else int(data.get("maxPatternCount"))
     ret.log_setting = null if data.get("logSetting") == null else Gs2NewsLogSetting.from_dict(data.get("logSetting"))
     ret.created_at = null if data.get("createdAt") == null else int(data.get("createdAt"))
     ret.updated_at = null if data.get("updatedAt") == null else int(data.get("updatedAt"))
@@ -119,6 +126,7 @@ func to_dict() -> Dictionary:
     ret["name"] = name
     ret["description"] = description
     ret["version"] = version
+    ret["maxPatternCount"] = max_pattern_count
     ret["logSetting"] = null if log_setting == null else log_setting.to_dict()
     ret["createdAt"] = created_at
     ret["updatedAt"] = updated_at

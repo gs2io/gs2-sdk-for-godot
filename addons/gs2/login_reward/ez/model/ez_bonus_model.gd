@@ -21,6 +21,7 @@ var mode = null
 var period_event_id = null
 var reset_hour = 0
 var repeat = null
+var reset_on_missed_day = null
 var rewards = []
 var missed_receive_relief = null
 var missed_receive_relief_verify_actions = []
@@ -57,6 +58,11 @@ func with_repeat(v) -> Gs2LoginRewardEzBonusModel:
     return self
 
 
+func with_reset_on_missed_day(v) -> Gs2LoginRewardEzBonusModel:
+    reset_on_missed_day = v
+    return self
+
+
 func with_rewards(v) -> Gs2LoginRewardEzBonusModel:
     rewards = v
     return self
@@ -85,6 +91,7 @@ func to_model() -> Gs2LoginRewardBonusModel:
     ret.period_event_id = period_event_id
     ret.reset_hour = reset_hour
     ret.repeat = repeat
+    ret.reset_on_missed_day = reset_on_missed_day
     ret.rewards = null if rewards == null else rewards.map(func(v): return null if v == null else v.to_model())
     ret.missed_receive_relief = missed_receive_relief
     ret.missed_receive_relief_verify_actions = null if missed_receive_relief_verify_actions == null else missed_receive_relief_verify_actions.map(func(v): return null if v == null else v.to_model())
@@ -100,6 +107,7 @@ static func from_model(model) -> Gs2LoginRewardEzBonusModel:
     ret.period_event_id = model.period_event_id
     ret.reset_hour = 0 if model.reset_hour == null else model.reset_hour
     ret.repeat = model.repeat
+    ret.reset_on_missed_day = model.reset_on_missed_day
     ret.rewards = [] if model.rewards == null else model.rewards.map(func(v): return Gs2LoginRewardEzReward.from_model(v))
     ret.missed_receive_relief = model.missed_receive_relief
     ret.missed_receive_relief_verify_actions = [] if model.missed_receive_relief_verify_actions == null else model.missed_receive_relief_verify_actions.map(func(v): return Gs2EzVerifyAction.from_model(v))

@@ -17,6 +17,7 @@ extends Gs2Request
 
 var namespace_name = null
 var description = null
+var max_pattern_count = null
 var log_setting = null
 
 
@@ -27,6 +28,11 @@ func with_namespace_name(v) -> Gs2NewsUpdateNamespaceRequest:
 
 func with_description(v) -> Gs2NewsUpdateNamespaceRequest:
     description = v
+    return self
+
+
+func with_max_pattern_count(v) -> Gs2NewsUpdateNamespaceRequest:
+    max_pattern_count = v
     return self
 
 
@@ -41,6 +47,7 @@ static func from_dict(data) -> Gs2NewsUpdateNamespaceRequest:
     var ret = Gs2NewsUpdateNamespaceRequest.new()
     ret.namespace_name = null if data.get("namespaceName") == null else str(data.get("namespaceName"))
     ret.description = null if data.get("description") == null else str(data.get("description"))
+    ret.max_pattern_count = null if data.get("maxPatternCount") == null else int(data.get("maxPatternCount"))
     ret.log_setting = null if data.get("logSetting") == null else Gs2NewsLogSetting.from_dict(data.get("logSetting"))
     return ret
 
@@ -49,5 +56,6 @@ func to_dict() -> Dictionary:
     var ret = {}
     ret["namespaceName"] = namespace_name
     ret["description"] = description
+    ret["maxPatternCount"] = max_pattern_count
     ret["logSetting"] = null if log_setting == null else log_setting.to_dict()
     return ret

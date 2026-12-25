@@ -28,6 +28,7 @@ var subscribe_script = null
 var renew_script = null
 var unsubscribe_script = null
 var take_over_script = null
+var refund_script = null
 var change_subscription_status_notification = null
 var log_setting = null
 
@@ -97,6 +98,11 @@ func with_take_over_script(v) -> Gs2Money2UpdateNamespaceRequest:
     return self
 
 
+func with_refund_script(v) -> Gs2Money2UpdateNamespaceRequest:
+    refund_script = v
+    return self
+
+
 func with_change_subscription_status_notification(v) -> Gs2Money2UpdateNamespaceRequest:
     change_subscription_status_notification = v
     return self
@@ -124,6 +130,7 @@ static func from_dict(data) -> Gs2Money2UpdateNamespaceRequest:
     ret.renew_script = null if data.get("renewScript") == null else str(data.get("renewScript"))
     ret.unsubscribe_script = null if data.get("unsubscribeScript") == null else str(data.get("unsubscribeScript"))
     ret.take_over_script = null if data.get("takeOverScript") == null else Gs2Money2ScriptSetting.from_dict(data.get("takeOverScript"))
+    ret.refund_script = null if data.get("refundScript") == null else str(data.get("refundScript"))
     ret.change_subscription_status_notification = null if data.get("changeSubscriptionStatusNotification") == null else Gs2Money2NotificationSetting.from_dict(data.get("changeSubscriptionStatusNotification"))
     ret.log_setting = null if data.get("logSetting") == null else Gs2Money2LogSetting.from_dict(data.get("logSetting"))
     return ret
@@ -144,6 +151,7 @@ func to_dict() -> Dictionary:
     ret["renewScript"] = renew_script
     ret["unsubscribeScript"] = unsubscribe_script
     ret["takeOverScript"] = null if take_over_script == null else take_over_script.to_dict()
+    ret["refundScript"] = refund_script
     ret["changeSubscriptionStatusNotification"] = null if change_subscription_status_notification == null else change_subscription_status_notification.to_dict()
     ret["logSetting"] = null if log_setting == null else log_setting.to_dict()
     return ret

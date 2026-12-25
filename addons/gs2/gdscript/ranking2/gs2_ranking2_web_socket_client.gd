@@ -295,6 +295,26 @@ func delete_ignore_user(request: Gs2Ranking2DeleteIgnoreUserRequest) -> Gs2Async
     return Gs2AsyncResult.new(Gs2Ranking2DeleteIgnoreUserResult.from_dict(response.body), null)
 
 
+func reset_ranking(request: Gs2Ranking2ResetRankingRequest) -> Gs2AsyncResult:
+    var body = {}
+    if request.namespace_name != null:
+        body["namespaceName"] = request.namespace_name
+    if request.ranking_type != null:
+        body["rankingType"] = request.ranking_type
+    if request.ranking_name != null:
+        body["rankingName"] = request.ranking_name
+    if request.season != null:
+        body["season"] = request.season
+    if request.context_stack != null:
+        body["contextStack"] = request.context_stack
+    if request.dry_run:
+        body["xGs2DryRun"] = "true"
+    var response = await session.send("ranking2", "rankingReset", "resetRanking", body)
+    if response.error != null:
+        return Gs2AsyncResult.new(null, response.error)
+    return Gs2AsyncResult.new(Gs2Ranking2ResetRankingResult.from_dict(response.body), null)
+
+
 func put_global_ranking_score(request: Gs2Ranking2PutGlobalRankingScoreRequest) -> Gs2AsyncResult:
     var body = {}
     if request.namespace_name != null:

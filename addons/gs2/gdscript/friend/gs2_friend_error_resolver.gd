@@ -27,9 +27,11 @@ static func resolve(method: String, error: Gs2Exception) -> Gs2Exception:
                 return Gs2FriendAlreadyFollowingException.new(error)
             elif error.has_error_code("friend.blackList.targetUserId.blocked"):
                 return Gs2FriendBlockedByBlackListException.new(error)
-        "AddFriend", "AddFriendByUserId":
+        "AddFriend", "AddFriendByUserId", "AcceptRequest", "AcceptRequestByUserId":
             if error.has_error_code("friend.friend.targetUserId.duplicate"):
                 return Gs2FriendAlreadyFriendException.new(error)
+            elif error.has_error_code("friend.blackList.targetUserId.blocked"):
+                return Gs2FriendBlockedByBlackListException.new(error)
         "SendRequest", "SendRequestByUserId":
             if error.has_error_code("friend.sendFriendRequest.targetUserId.self"):
                 return Gs2FriendSendRequestToSelfException.new(error)
@@ -37,11 +39,6 @@ static func resolve(method: String, error: Gs2Exception) -> Gs2Exception:
                 return Gs2FriendSendRequestCapacityFullException.new(error)
             elif error.has_error_code("friend.sendFriendRequest.targetUserId.duplicate"):
                 return Gs2FriendDuplicateFriendRequestException.new(error)
-            elif error.has_error_code("friend.blackList.targetUserId.blocked"):
-                return Gs2FriendBlockedByBlackListException.new(error)
-        "AcceptRequest", "AcceptRequestByUserId":
-            if error.has_error_code("friend.friend.targetUserId.duplicate"):
-                return Gs2FriendAlreadyFriendException.new(error)
             elif error.has_error_code("friend.blackList.targetUserId.blocked"):
                 return Gs2FriendBlockedByBlackListException.new(error)
     return error

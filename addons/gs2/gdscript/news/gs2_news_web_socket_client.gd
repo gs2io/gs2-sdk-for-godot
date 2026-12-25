@@ -21,6 +21,8 @@ func create_namespace(request: Gs2NewsCreateNamespaceRequest) -> Gs2AsyncResult:
         body["name"] = request.name
     if request.description != null:
         body["description"] = request.description
+    if request.max_pattern_count != null:
+        body["maxPatternCount"] = request.max_pattern_count
     if request.log_setting != null:
         body["logSetting"] = request.log_setting.to_dict()
     if request.context_stack != null:
@@ -67,6 +69,8 @@ func update_namespace(request: Gs2NewsUpdateNamespaceRequest) -> Gs2AsyncResult:
         body["namespaceName"] = request.namespace_name
     if request.description != null:
         body["description"] = request.description
+    if request.max_pattern_count != null:
+        body["maxPatternCount"] = request.max_pattern_count
     if request.log_setting != null:
         body["logSetting"] = request.log_setting.to_dict()
     if request.context_stack != null:

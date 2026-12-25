@@ -22,6 +22,7 @@ var received_steps = null
 var last_received_at = null
 var receivable = null
 var next_receivable_at = null
+var streak_broken = null
 var created_at = null
 var updated_at = null
 var revision = null
@@ -59,6 +60,11 @@ func with_receivable(v) -> Gs2LoginRewardReceiveStatus:
 
 func with_next_receivable_at(v) -> Gs2LoginRewardReceiveStatus:
     next_receivable_at = v
+    return self
+
+
+func with_streak_broken(v) -> Gs2LoginRewardReceiveStatus:
+    streak_broken = v
     return self
 
 
@@ -143,6 +149,7 @@ static func from_dict(data) -> Gs2LoginRewardReceiveStatus:
     ret.last_received_at = null if data.get("lastReceivedAt") == null else int(data.get("lastReceivedAt"))
     ret.receivable = null if data.get("receivable") == null else bool(data.get("receivable"))
     ret.next_receivable_at = null if data.get("nextReceivableAt") == null else int(data.get("nextReceivableAt"))
+    ret.streak_broken = null if data.get("streakBroken") == null else bool(data.get("streakBroken"))
     ret.created_at = null if data.get("createdAt") == null else int(data.get("createdAt"))
     ret.updated_at = null if data.get("updatedAt") == null else int(data.get("updatedAt"))
     ret.revision = null if data.get("revision") == null else int(data.get("revision"))
@@ -158,6 +165,7 @@ func to_dict() -> Dictionary:
     ret["lastReceivedAt"] = last_received_at
     ret["receivable"] = receivable
     ret["nextReceivableAt"] = next_receivable_at
+    ret["streakBroken"] = streak_broken
     ret["createdAt"] = created_at
     ret["updatedAt"] = updated_at
     ret["revision"] = revision

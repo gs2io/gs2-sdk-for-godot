@@ -23,6 +23,7 @@ var mode = null
 var period_event_id = null
 var reset_hour = null
 var repeat = null
+var reset_on_missed_day = null
 var rewards = null
 var missed_receive_relief = null
 var missed_receive_relief_verify_actions = null
@@ -69,6 +70,11 @@ func with_repeat(v) -> Gs2LoginRewardCreateBonusModelMasterRequest:
     return self
 
 
+func with_reset_on_missed_day(v) -> Gs2LoginRewardCreateBonusModelMasterRequest:
+    reset_on_missed_day = v
+    return self
+
+
 func with_rewards(v) -> Gs2LoginRewardCreateBonusModelMasterRequest:
     rewards = v
     return self
@@ -101,6 +107,7 @@ static func from_dict(data) -> Gs2LoginRewardCreateBonusModelMasterRequest:
     ret.period_event_id = null if data.get("periodEventId") == null else str(data.get("periodEventId"))
     ret.reset_hour = null if data.get("resetHour") == null else int(data.get("resetHour"))
     ret.repeat = null if data.get("repeat") == null else str(data.get("repeat"))
+    ret.reset_on_missed_day = null if data.get("resetOnMissedDay") == null else str(data.get("resetOnMissedDay"))
     ret.rewards = null if data.get("rewards") == null else data.get("rewards").map(func(v): return Gs2LoginRewardReward.from_dict(v))
     ret.missed_receive_relief = null if data.get("missedReceiveRelief") == null else str(data.get("missedReceiveRelief"))
     ret.missed_receive_relief_verify_actions = null if data.get("missedReceiveReliefVerifyActions") == null else data.get("missedReceiveReliefVerifyActions").map(func(v): return Gs2VerifyAction.from_dict(v))
@@ -118,6 +125,7 @@ func to_dict() -> Dictionary:
     ret["periodEventId"] = period_event_id
     ret["resetHour"] = reset_hour
     ret["repeat"] = repeat
+    ret["resetOnMissedDay"] = reset_on_missed_day
     ret["rewards"] = null if rewards == null else rewards.map(func(v): return null if v == null else v.to_dict())
     ret["missedReceiveRelief"] = missed_receive_relief
     ret["missedReceiveReliefVerifyActions"] = null if missed_receive_relief_verify_actions == null else missed_receive_relief_verify_actions.map(func(v): return null if v == null else v.to_dict())

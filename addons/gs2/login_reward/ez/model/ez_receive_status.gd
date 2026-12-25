@@ -20,6 +20,7 @@ var received_steps = []
 var last_received_at = 0
 var receivable = false
 var next_receivable_at = 0
+var streak_broken = false
 
 
 func with_bonus_model_name(v) -> Gs2LoginRewardEzReceiveStatus:
@@ -47,6 +48,11 @@ func with_next_receivable_at(v) -> Gs2LoginRewardEzReceiveStatus:
     return self
 
 
+func with_streak_broken(v) -> Gs2LoginRewardEzReceiveStatus:
+    streak_broken = v
+    return self
+
+
 func to_model() -> Gs2LoginRewardReceiveStatus:
     var ret = Gs2LoginRewardReceiveStatus.new()
     ret.bonus_model_name = bonus_model_name
@@ -54,6 +60,7 @@ func to_model() -> Gs2LoginRewardReceiveStatus:
     ret.last_received_at = last_received_at
     ret.receivable = receivable
     ret.next_receivable_at = next_receivable_at
+    ret.streak_broken = streak_broken
     return ret
 
 
@@ -64,4 +71,5 @@ static func from_model(model) -> Gs2LoginRewardEzReceiveStatus:
     ret.last_received_at = 0 if model.last_received_at == null else model.last_received_at
     ret.receivable = false if model.receivable == null else model.receivable
     ret.next_receivable_at = 0 if model.next_receivable_at == null else model.next_receivable_at
+    ret.streak_broken = false if model.streak_broken == null else model.streak_broken
     return ret
